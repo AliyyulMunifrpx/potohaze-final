@@ -1,0 +1,475 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  SUPER_ADMIN
+  USER
+}
+
+enum BookingStatus {
+  INQUIRY
+  PENDING_DP
+  CONFIRMED
+  COMPLETED
+  CANCELLED
+}
+
+enum PaymentType {
+  DP
+  INSTALLMENT
+  FULL
+}
+
+enum Plan {
+  NONE // baru daftar, belum pilih trial / masukin token
+  TRIAL
+  PRO
+}
+
+enum SubscriptionOrderStatus {
+  PENDING // order dibuat / menunggu bayar
+  PAID // lunas, masa PRO sudah ditambahkan
+  FAILED // ditolak (deny / failure), masih bisa dicoba lagi di Snap yang sama
+  EXPIRED // kedaluwarsa tanpa bayar
+  CANCELLED // dibatalkan
+  NEEDS_REVIEW // perlu dicek manual: nominal gateway beda dengan order, atau status berubah setelah PAID (refund dll)
+}
+
+model user {
+  id                     String                  @id @default(uuid())
+  name                   String
+  email                  String
+  supabase_id            String                  @unique
+  role                   Role                    @default(USER)
+  is_active              Boolean                 @default(true)
+  business_name          String?
+  last_login_at          DateTime?
+  created_at             DateTime                @default(now())
+  updated_at             DateTime                @default(now()) @updatedAt
+  avatar_path            String? // path objek di bucket Supabase Storage (PROFILE_BUCKET), untuk menghapus file lama
+  avatar_url             String?
+  plan                   Plan                    @default(NONE)
+  trial_ends_at          DateTime?
+  pro_ends_at            DateTime? // plan PRO + null = permanen
+  timezone               String                  @default("Asia/Jakarta")
+  subscription_order     subscription_order[]
+  bookings               booking[]
+  booking_packages       bookingPackage[]
+  additional_costs       additionalCost[]
+  workflows              workflow[]
+  company_profile        companyProfile?
+  compro_asset           comproAsset[]
+  checklistTemplateItems checklistTemplateItem[]
+  customers              customer[]
+  business               business?
+  bank_accounts          bankAccount[]
+  chat_templates         chatTemplate[]
+  modal_template_item    modalTemplateItem[]
+
+  @@index([email])
+}
+
+// ---------- Master paket ----------
+
+model bookingPackage {
+  id            String        @id @default(uuid())
+  user_id       String
+  name          String
+  price         Int
+  is_active     Boolean       @default(true)
+  tag           String? // "Recommended", "Best Seller", dst. 
+  created_at    DateTime      @default(now())
+  updated_at    DateTime      @default(now()) @updatedAt
+  user          user          @relation(fields: [user_id], references: [id])
+  package_items packageItem[]
+  bookings      booking[]
+
+  @@index([user_id])
+}
+
+model packageItem {
+  id                 String         @id @default(uuid())
+  booking_package_id String
+  name               String
+  note               String?
+  order              Int            @default(0)
+  is_active          Boolean        @default(true)
+  bookingPackage     bookingPackage @relation(fields: [booking_package_id], references: [id], onDelete: Cascade)
+
+  @@index([booking_package_id])
+}
+
+// ---------- Booking ----------
+
+model booking {
+  id            String        @id @default(ulid())
+  user_id       String
+  name          String
+  whatsapp      String
+  client_source String
+  status        BookingStatus @default(INQUIRY)
+
+  // paket dipilih dari master, tapi nama & harganya di-snapshot supaya
+  // booking lama nggak berubah kalau master paket diedit / dihapus
+  package_id           String?
+  package_name         String
+  package_price        Int
+  // package_price + total biaya tambahan; dihitung server, nggak pernah dikirim client
+  total_price          Int
+  dp_amount            Int? // DP yang diminta ke klien (rupiah); null = belum ditentukan
+  number_of_people     Int
+  session_type         String
+  university_or_agency String
+  start_at             DateTime // simpan UTC, tampilkan WIB/WITA/WIT di frontend
+  end_at               DateTime
+  location             String
+  photographer_name    String
+  editor_name          String
+  note                 String?  @db.Text
+  deadline             DateTime
+  created_at           DateTime @default(now())
+  updated_at           DateTime @default(now()) @updatedAt
+  tracking_token       String?  @unique // token acak di link publik; null = belum pernah diaktifkan
+  tracking_enabled     Boolean  @default(false)
+
+  user                    user                    @relation(fields: [user_id], references: [id])
+  booking_package         bookingPackage?         @relation(fields: [package_id], references: [id], onDelete: SetNull)
+  payment                 payment[]
+  additional_cost_booking additionalCostBooking[]
+  workflow_booking        workflowBooking[]
+  checklist_item          bookingChecklistItem[]
+  customer                customer?               @relation(fields: [customer_id], references: [id], onDelete: SetNull)
+  customer_id             String?
+  gallery                 bookingGallery?
+  modal_item              bookingModalItem[]
+
+  // 3) Tambahkan 2 model di bawah ini, lalu `
+  @@index([customer_id])
+  @@index([user_id, start_at])
+  @@index([user_id, status])
+  @@index([package_id])
+}
+
+model payment {
+  id         String      @id @default(uuid())
+  payment_no String
+  booking_id String
+  payment_at DateTime
+  paid       Int // sisa tagihan dihitung: booking.total_price - sum(paid)
+  note       String?     @db.Text
+  type       PaymentType
+  booking    booking     @relation(fields: [booking_id], references: [id], onDelete: Cascade)
+
+  @@unique([booking_id, payment_no])
+  @@index([booking_id])
+}
+
+// ---------- Biaya tambahan ----------
+
+model additionalCost {
+  id                      String                  @id @default(uuid())
+  user_id                 String
+  name                    String
+  user                    user                    @relation(fields: [user_id], references: [id])
+  additional_cost_booking additionalCostBooking[]
+
+  @@index([user_id])
+}
+
+model additionalCostBooking {
+  id                 String   @id @default(uuid())
+  price              Int
+  note               String?  @db.Text
+  additional_cost_id String
+  booking_id         String
+  created_at         DateTime @default(now())
+
+  additionalCost additionalCost @relation(fields: [additional_cost_id], references: [id])
+  booking        booking        @relation(fields: [booking_id], references: [id], onDelete: Cascade)
+
+  @@unique([additional_cost_id, booking_id])
+  @@index([additional_cost_id])
+  @@index([booking_id])
+}
+
+// ---------- Workflow ----------
+
+model workflow {
+  id               String            @id @default(uuid())
+  user_id          String
+  name             String
+  order            Int
+  user             user              @relation(fields: [user_id], references: [id])
+  workflow_booking workflowBooking[]
+
+  @@index([user_id])
+}
+
+model workflowBooking {
+  id          String    @id @default(uuid())
+  deadline    DateTime?
+  finish_at   DateTime?
+  workflow_id String
+  booking_id  String
+
+  workflow workflow @relation(fields: [workflow_id], references: [id])
+  booking  booking  @relation(fields: [booking_id], references: [id], onDelete: Cascade)
+
+  @@unique([workflow_id, booking_id])
+  @@index([workflow_id])
+  @@index([booking_id])
+}
+
+// Template dikelola super admin. `schema` = daftar field yang boleh diisi user
+// (lihat docs/compro/template-schema.md). Menambah template = isi baris baru di sini,
+// tanpa ubah kode backend.
+model comproTemplate {
+  id             String   @id @default(uuid())
+  key            String   @unique // dipakai frontend memilih komponen tampilan: "minimalis", "brutalism"
+  name           String
+  description    String?  @db.Text
+  preview_url    String?
+  pro_required   Boolean  @default(false) // true = hanya akun trial / PRO aktif
+  schema         Json
+  schema_version Int      @default(1)
+  is_active      Boolean  @default(true)
+  sort_order     Int      @default(0)
+  created_at     DateTime @default(now())
+  updated_at     DateTime @default(now()) @updatedAt
+
+  profiles companyProfile[]
+}
+
+// 1 akun = 1 compro. `content` = draft yang diedit; `published_content` = salinan yang tayang.
+model companyProfile {
+  id                     String    @id @default(uuid())
+  user_id                String    @unique
+  template_id            String
+  slug                   String    @unique
+  is_published           Boolean   @default(false)
+  content                Json      @default("{}")
+  published_content      Json?
+  published_template_key String?
+  published_at           DateTime?
+  created_at             DateTime  @default(now())
+  updated_at             DateTime  @default(now()) @updatedAt
+
+  user     user           @relation(fields: [user_id], references: [id])
+  template comproTemplate @relation(fields: [template_id], references: [id])
+
+  @@index([template_id])
+}
+
+// Foto / logo yang diunggah user (file di Supabase Storage, bucket publik).
+model comproAsset {
+  id           String   @id @default(uuid())
+  user_id      String
+  path         String   @unique
+  content_type String
+  size         Int
+  created_at   DateTime @default(now())
+
+  user user @relation(fields: [user_id], references: [id])
+
+  @@index([user_id])
+}
+
+model checklistTemplateItem {
+  id         String   @id @default(uuid())
+  user_id    String
+  title      String
+  order      Int
+  created_at DateTime @default(now())
+
+  user user @relation(fields: [user_id], references: [id])
+
+  @@index([user_id])
+}
+
+// Checklist milik satu booking (salinan, bebas diubah tanpa mempengaruhi template).
+model bookingChecklistItem {
+  id         String    @id @default(uuid())
+  booking_id String
+  title      String
+  order      Int
+  is_done    Boolean   @default(false)
+  done_at    DateTime?
+  created_at DateTime  @default(now())
+
+  booking booking @relation(fields: [booking_id], references: [id], onDelete: Cascade)
+
+  @@index([booking_id])
+}
+
+model customer {
+  id           String   @id @default(uuid())
+  user_id      String
+  name         String
+  whatsapp     String? // dinormalisasi: "08xxxxxxxxxx" (atau "+kodenegara..."); unik per user
+  email        String?
+  instagram    String? // username saja, tanpa "@", huruf kecil
+  address      String?  @db.Text // alamat tempat tinggal (bukan asal klien)
+  source       String? // asal klien: "Instagram", "Teman", "Walk-in", dst
+  organization String? // kampus / instansi / perusahaan
+  note         String?  @db.Text
+  created_at   DateTime @default(now())
+  updated_at   DateTime @default(now()) @updatedAt
+
+  user     user      @relation(fields: [user_id], references: [id])
+  bookings booking[]
+
+  // NULL boleh banyak (klien tanpa nomor WA), nomor yang sama dalam satu user ditolak
+  @@unique([user_id, whatsapp])
+  @@index([user_id, created_at])
+  @@index([user_id, name])
+}
+
+model bookingGallery {
+  id              String    @id @default(uuid())
+  booking_id      String    @unique
+  drive_url       String
+  drive_folder_id String?
+  quota           Int?
+  duration_days   Int       @default(7)
+  opens_at        DateTime?
+  select_until    DateTime?
+  selected_items  Json?
+  selected_at     DateTime?
+  created_at      DateTime  @default(now())
+  updated_at      DateTime  @default(now()) @updatedAt
+
+  booking booking @relation(fields: [booking_id], references: [id], onDelete: Cascade)
+}
+
+model business {
+  id          String   @id @default(uuid())
+  user_id     String   @unique
+  instagram   String? // handle tanpa @, mis. "hann.photo"
+  facebook    String? // URL halaman facebook (https)
+  tiktok      String? // handle tanpa @
+  whatsapp    String? // nomor yang sudah dirapikan, mis. "081234567890" / "+14155550123"
+  address     String?
+  google_link String? // link Google Maps / Google Business
+  logo_path   String? // path di bucket Supabase Storage (PROFILE_BUCKET), untuk menghapus file lama
+  logo_url    String? // URL publik logo
+  created_at  DateTime @default(now())
+  updated_at  DateTime @default(now()) @updatedAt
+
+  user user @relation(fields: [user_id], references: [id], onDelete: Cascade)
+}
+
+model collageTemplate {
+  id           String   @id @default(uuid())
+  key          String   @unique // pengenal tetap template, mis. "grid-2x2", "polaroid-trio"
+  name         String
+  description  String?  @db.Text
+  preview_url  String? // thumbnail statis untuk daftar sebelum user memasukkan foto
+  pro_required Boolean  @default(false) // true = hanya akun trial / PRO aktif
+  fields       Json // opsi yang bisa diubah user (teks, warna, ...). Lihat docs/collage/template-format.md
+  layout       Json // kanvas + elemen (foto, teks, kotak). Lihat docs/collage/template-format.md
+  is_active    Boolean  @default(true)
+  sort_order   Int      @default(0)
+  created_at   DateTime @default(now())
+  updated_at   DateTime @default(now()) @updatedAt
+
+  @@index([is_active, sort_order])
+}
+
+model bankAccount {
+  id             String   @id @default(uuid())
+  user_id        String
+  bank_name      String // "BCA", "Mandiri", "DANA", ...
+  account_number String // string, supaya angka 0 di depan tidak hilang
+  account_name   String // atas nama
+  sort_order     Int      @default(0)
+  created_at     DateTime @default(now())
+  updated_at     DateTime @default(now()) @updatedAt
+
+  user user @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@index([user_id, sort_order])
+}
+
+// Template pesan chat (WhatsApp) ke klien.
+// user_id null = template bawaan buatan super admin (muncul untuk semua user, hanya baca).
+// kind = "DP_REQUEST" | "FOLLOW_UP" | ... (daftar ada di src/config/chat-template.js, tanpa enum DB
+// supaya menambah jenis tombol baru tidak butuh migration).
+model chatTemplate {
+  id         String   @id @default(uuid())
+  user_id    String?
+  kind       String
+  name       String
+  body       String   @db.Text
+  is_active  Boolean  @default(true)
+  sort_order Int      @default(0)
+  created_at DateTime @default(now())
+  updated_at DateTime @default(now()) @updatedAt
+
+  user user? @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@index([user_id, kind])
+}
+
+// Template modal milik user (bensin, tiket masuk, sewa kostum, ...): disalin ke setiap booking baru.
+// amount = nominal bawaan (rupiah), boleh 0.
+model modalTemplateItem {
+  id         String   @id @default(uuid())
+  user_id    String
+  name       String
+  amount     Int      @default(0)
+  order      Int
+  created_at DateTime @default(now())
+
+  user user @relation(fields: [user_id], references: [id])
+
+  @@index([user_id])
+}
+
+// Modal milik satu booking (salinan, bebas diubah tanpa mempengaruhi template).
+model bookingModalItem {
+  id         String   @id @default(uuid())
+  booking_id String
+  name       String
+  amount     Int
+  order      Int
+  created_at DateTime @default(now())
+
+  booking booking @relation(fields: [booking_id], references: [id], onDelete: Cascade)
+
+  @@index([booking_id])
+}
+
+model subscription_order {
+  id                      String                  @id
+  user_id                 String
+  plan_code               String
+  days                    Int
+  amount                  Int
+  status                  SubscriptionOrderStatus @default(PENDING)
+  snap_token              String?
+  redirect_url            String?
+  expires_at              DateTime // batas halaman Snap (bukan batas bayar VA yang sudah terlanjur dibuat)
+  payment_type            String?
+  midtrans_transaction_id String?
+  paid_at                 DateTime?
+  applied_ends_at         DateTime? // pro_ends_at user setelah order ini dihitung; null = nggak diterapkan (akun sudah PRO permanen)
+  last_synced_at          DateTime?
+  created_at              DateTime                @default(now())
+  updated_at              DateTime                @default(now()) @updatedAt
+
+  user user @relation(fields: [user_id], references: [id])
+
+  @@index([user_id, status])
+  @@index([user_id, created_at])
+  @@index([status, created_at])
+}

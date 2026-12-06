@@ -1,0 +1,19 @@
+# POST /api/company-profile/publish
+
+**Auth**: cookie. **Plan**: tidak dicek (akun free juga boleh; hanya template PRO yang dibatasi, lihat [overview](../overview.md#template-free-dan-pro-pro_required)).
+
+
+Validasi draft secara **ketat** (field wajib harus terisi), lalu salin ke versi yang tayang. Tanpa body. Boleh dipanggil berulang untuk memperbarui halaman publik.
+
+Key di draft yang sudah nggak ada di schema (field dihapus super admin) dibuang otomatis.
+
+## Response 200
+
+Objek compro dengan `is_published: true`, `has_unpublished_changes: false`.
+
+## Error
+
+| Status | Code |
+|---|---|
+| 400 | `COMPANY_PROFILE_INCOMPLETE`: `details.errors[] = { path, type, limit? }`, mis. `{ "path": "sections.hero.title", "type": "any.required" }`. Tampilkan di field terkait |
+| 404 | `COMPANY_PROFILE_NOT_FOUND` |

@@ -1,0 +1,63 @@
+{
+  "key": "grid-polos-4",
+  "name": "Grid Polos 4 Foto",
+  "description": "Empat foto sama besar, tanpa teks",
+  "preview_url": null,
+  "pro_required": true,
+  "sort_order": 1,
+  "fields": [
+    {
+      "key": "bg",
+      "type": "color",
+      "label": "Warna latar",
+      "default": "#ffffff"
+    }
+  ],
+  "layout": {
+    "canvas": {
+      "width": 1080,
+      "height": 1080,
+      "background": {
+        "bind": "bg"
+      }
+    },
+    "elements": [
+      {
+        "id": "a",
+        "type": "photo",
+        "slot": 1,
+        "x": 2,
+        "y": 2,
+        "w": 47,
+        "h": 47
+      },
+      {
+        "id": "b",
+        "type": "photo",
+        "slot": 2,
+        "x": 51,
+        "y": 2,
+        "w": 47,
+        "h": 47
+      },
+      {
+        "id": "c",
+        "type": "photo",
+        "slot": 3,
+        "x": 2,
+        "y": 51,
+        "w": 47,
+        "h": 47
+      },
+      {
+        "id": "d",
+        "type": "photo",
+        "slot": 4,
+        "x": 51,
+        "y": 51,
+        "w": 47,
+        "h": 47
+      }
+    ]
+  }
+}

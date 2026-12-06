@@ -1,0 +1,156 @@
+{
+  "theme": [
+    {
+      "key": "primary_color",
+      "type": "color",
+      "label": "Warna utama",
+      "default": "#111111"
+    },
+    {
+      "key": "font",
+      "type": "select",
+      "label": "Font",
+      "options": [
+        {
+          "value": "sans",
+          "label": "Sans-serif"
+        },
+        {
+          "value": "serif",
+          "label": "Serif"
+        }
+      ],
+      "default": "sans"
+    },
+    {
+      "key": "logo",
+      "type": "image",
+      "label": "Logo"
+    }
+  ],
+  "sections": [
+    {
+      "key": "hero",
+      "label": "Bagian atas",
+      "fields": [
+        {
+          "key": "title",
+          "type": "text",
+          "label": "Judul",
+          "required": true,
+          "max_length": 80
+        },
+        {
+          "key": "subtitle",
+          "type": "textarea",
+          "label": "Sub judul",
+          "max_length": 300
+        },
+        {
+          "key": "cover",
+          "type": "image",
+          "label": "Foto sampul",
+          "required": true
+        }
+      ]
+    },
+    {
+      "key": "about",
+      "label": "Tentang kami",
+      "fields": [
+        {
+          "key": "body",
+          "type": "textarea",
+          "label": "Cerita",
+          "max_length": 2000
+        }
+      ]
+    },
+    {
+      "key": "gallery",
+      "label": "Galeri",
+      "fields": [
+        {
+          "key": "items",
+          "type": "list",
+          "label": "Foto",
+          "max": 12,
+          "fields": [
+            {
+              "key": "image",
+              "type": "image",
+              "label": "Foto",
+              "required": true
+            },
+            {
+              "key": "caption",
+              "type": "text",
+              "label": "Keterangan",
+              "max_length": 80
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "packages",
+      "label": "Paket",
+      "fields": [
+        {
+          "key": "items",
+          "type": "list",
+          "label": "Daftar paket",
+          "max": 6,
+          "fields": [
+            {
+              "key": "name",
+              "type": "text",
+              "label": "Nama paket",
+              "required": true,
+              "max_length": 60
+            },
+            {
+              "key": "price_text",
+              "type": "text",
+              "label": "Harga (teks)",
+              "max_length": 40
+            },
+            {
+              "key": "description",
+              "type": "textarea",
+              "label": "Isi paket",
+              "max_length": 500
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "contact",
+      "label": "Kontak",
+      "fields": [
+        {
+          "key": "whatsapp",
+          "type": "phone",
+          "label": "WhatsApp"
+        },
+        {
+          "key": "email",
+          "type": "email",
+          "label": "Email"
+        },
+        {
+          "key": "instagram",
+          "type": "url",
+          "label": "Link Instagram"
+        },
+        {
+          "key": "address",
+          "type": "textarea",
+          "label": "Alamat",
+          "max_length": 300
+        }
+      ]
+    }
+  ]
+}
