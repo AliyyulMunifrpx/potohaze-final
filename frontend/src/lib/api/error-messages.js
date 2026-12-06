@@ -1,0 +1,193 @@
+import { formatRupiah } from "../format.js";
+
+export const DEFAULT_ERROR_MESSAGE = "Terjadi kesalahan. Silakan coba lagi.";
+
+const ERROR_MESSAGES = {
+  // Auth & akun
+  EMAIL_ALREADY_EXIST:
+    "Email sudah terdaftar. Silakan gunakan email lain atau masuk.",
+  EMAIL_NOT_VERIVIED:
+    "Email belum diverifikasi. Silakan periksa kotak masuk email Anda.",
+  INCORRECT_EMAIL_OR_PASSWORD: "Email atau kata sandi salah.",
+
+  // Plan (endpoint tulis dicek plan, endpoint baca tidak)
+  PLAN_NOT_SELECTED:
+    "Anda belum memilih paket langganan. Pilih paket dulu untuk bisa mengubah data.",
+  TRIAL_EXPIRED: "Masa trial sudah berakhir. Upgrade ke Pro untuk melanjutkan.",
+  PLAN_EXPIRED:
+    "Langganan Pro sudah berakhir. Perpanjang untuk bisa mengubah data.",
+
+  // Booking
+  BOOKING_NOT_FOUND: "Booking tidak ditemukan. Mungkin sudah dihapus.",
+  CUSTOMER_NOT_FOUND: "Klien tidak ditemukan. Mungkin sudah dihapus.",
+  CUSTOMER_INCOMPLETE:
+    "Data klien belum lengkap. Lengkapi nomor WhatsApp dan asal klien dulu.",
+  PACKAGE_NOT_FOUND: "Paket tidak ditemukan.",
+  PACKAGE_INACTIVE:
+    "Paket ini nonaktif dan tidak bisa dipilih. Pilih paket lain.",
+  ADDITIONAL_COST_NOT_FOUND: "Jenis biaya tambahan tidak ditemukan.",
+  BOOKING_ADDITIONAL_COST_NOT_FOUND:
+    "Biaya tambahan itu tidak ada di booking ini.",
+  ADDITIONAL_COST_ALREADY_ADDED:
+    "Jenis biaya ini sudah ada di booking. Ubah yang sudah ada.",
+  DUPLICATE_ADDITIONAL_COST:
+    "Ada jenis biaya tambahan yang dipilih dua kali. Gabungkan jadi satu.",
+  INVALID_TIME_RANGE: "Jam selesai harus setelah jam mulai.",
+  INVALID_DEADLINE: "Deadline harus setelah jam selesai.",
+  TOTAL_PRICE_TOO_LARGE: "Total harga terlalu besar. Kurangi nominalnya.",
+  BOOKING_HAS_PAYMENTS:
+    "Booking ini sudah punya pembayaran sehingga tidak bisa dihapus. Hapus pembayarannya dulu atau ubah status menjadi Dibatalkan.",
+  CUSTOMER_LIMIT_REACHED:
+    "Kuota klien akun gratis sudah habis. Pilih klien yang sudah ada, hapus klien, atau upgrade ke Pro.",
+  NAME_REQUIRED: "Nama wajib diisi untuk klien baru.",
+  WORKFLOW_BOOKING_NOT_FOUND: "Tahap workflow tidak ditemukan di booking ini.",
+
+  // Template chat
+  CHAT_TEMPLATE_NOT_FOUND:
+    "Template chat tidak ditemukan. Mungkin sudah dihapus.",
+  CHAT_TEMPLATE_READONLY:
+    "Template bawaan tidak bisa diubah atau dihapus. Salin jadi template baru.",
+
+  // Pembayaran & DP
+  PAYMENT_NOT_FOUND:
+    "Pembayaran tidak ditemukan. Datanya mungkin sudah berubah, muat ulang dulu.",
+  DP_AMOUNT_NOT_SET:
+    'Booking ini belum punya DP yang diminta. Isi "DP yang Diminta" di detail booking dulu, atau pilih tipe Cicilan / Pelunasan.',
+};
+
+/*
+  Pesan yang memuat angka dari `details` di respons error. Setiap fungsi harus
+  tetap menghasilkan kalimat utuh walaupun details kosong.
+*/
+const rp = (value) => (typeof value === "number" ? formatRupiah(value) : null);
+
+const withAmount = (text, label, value) =>
+  rp(value) ? `${text} ${label} ${rp(value)}.` : text;
+
+const DYNAMIC_MESSAGES = {
+  PAYMENT_EXCEEDS_REMAINING: (d) =>
+    withAmount("Nominal melebihi sisa tagihan.", "Maksimal", d?.remaining),
+
+  DP_EXCEEDS_LIMIT: (d) =>
+    withAmount(
+      "Total DP melebihi DP yang diminta.",
+      "Sisa DP yang boleh dibayar:",
+      d?.remaining_dp,
+    ),
+
+  INSTALLMENT_EXCEEDS_LIMIT: (d) =>
+    withAmount(
+      "Melebihi jatah cicilan. DP yang belum dibayar harus dicatat sebagai tipe DP.",
+      "Sisa jatah cicilan:",
+      d?.remaining_installment,
+    ),
+
+  DP_EXCEEDS_TOTAL: (d) =>
+    withAmount(
+      "DP yang diminta tidak boleh melebihi total booking.",
+      "Total booking:",
+      d?.total_price,
+    ),
+
+  DP_BELOW_PAID: (d) =>
+    withAmount(
+      "DP yang diminta tidak boleh di bawah DP yang sudah dibayar.",
+      "DP terbayar:",
+      d?.dp_paid,
+    ),
+
+  DP_AMOUNT_TOO_HIGH: (d) =>
+    withAmount(
+      "DP terlalu besar karena jatah cicilan jadi lebih kecil dari cicilan yang sudah dibayar.",
+      "DP maksimal:",
+      d?.max_dp_amount,
+    ),
+
+  CHAT_TEMPLATE_LIMIT_REACHED: (d) =>
+    d?.max
+      ? `Batas ${d.max} template sudah tercapai. Hapus template yang tidak dipakai.`
+      : "Batas jumlah template sudah tercapai. Hapus template yang tidak dipakai.",
+
+  CHAT_TEMPLATE_UNKNOWN_PLACEHOLDER: (d) =>
+    Array.isArray(d?.unknown) && d.unknown.length > 0
+      ? `Placeholder tidak dikenal: ${d.unknown
+          .map((k) => `{${String(k).replace(/^\{|\}$/g, "")}}`)
+          .join(", ")}.`
+      : "Ada placeholder yang tidak dikenal di isi template.",
+
+  BOOKING_LIMIT_REACHED: (d) =>
+    `Kuota booking aktif akun gratis sudah habis${
+      d?.limit ? ` (maksimal ${d.limit})` : ""
+    }. Hapus atau batalkan booking, atau upgrade ke Pro.`,
+
+  ADDITIONAL_COST_IN_USE: (d) =>
+    typeof d?.used_in_bookings === "number"
+      ? `Biaya ini masih dipakai di ${d.used_in_bookings} booking.`
+      : "Biaya ini masih dipakai di booking lain.",
+
+  BOOKING_NAME_FORBIDDEN: (d) =>
+    d?.customer_name
+      ? `Nomor WhatsApp ini sudah terdaftar atas nama ${d.customer_name}. Nama tidak perlu diisi.`
+      : "Nomor WhatsApp ini sudah terdaftar sebagai klien. Nama tidak perlu diisi.",
+};
+
+// details hanya dipakai oleh pesan dinamis di atas.
+export function getErrorMessage(code, fallback, details) {
+  if (code && Object.hasOwn(DYNAMIC_MESSAGES, code)) {
+    return DYNAMIC_MESSAGES[code](details);
+  }
+
+  // hasOwn: kode seperti "constructor" tidak boleh mengambil properti bawaan objek
+  if (code && Object.hasOwn(ERROR_MESSAGES, code)) return ERROR_MESSAGES[code];
+
+  return fallback || DEFAULT_ERROR_MESSAGE;
+}
+
+export function getValidationMessage(message) {
+  if (!message) return null;
+
+  const patterns = [
+    {
+      regex: /^"email" must be a valid email$/,
+      message: "Format email tidak valid.",
+    },
+    {
+      regex: /^"email" is required$/,
+      message: "Email wajib diisi.",
+    },
+    {
+      regex: /^"password" is required$/,
+      message: "Kata sandi wajib diisi.",
+    },
+    {
+      regex: /^"password" length must be at least \d+ characters long$/,
+      message: "Kata sandi terlalu pendek.",
+    },
+    {
+      regex: /^"name" is required$/,
+      message: "Nama wajib diisi.",
+    },
+    {
+      regex: /^"id" must be a valid GUID$/,
+      message: "ID tidak valid.",
+    },
+    {
+      regex: /^"is_promo" must be a boolean$/,
+      message: "Nilai Promo harus true atau false.",
+    },
+    {
+      regex: /^"is_best_seller" must be a boolean$/,
+      message: "Nilai Best Seller harus true atau false.",
+    },
+    {
+      regex: /^".+" is not allowed$/,
+      message: "Data yang dikirim mengandung field yang tidak dikenali.",
+    },
+  ];
+
+  const match = patterns.find((item) => item.regex.test(message));
+
+  return match?.message || null;
+}
+
+export default ERROR_MESSAGES;

@@ -1,0 +1,50 @@
+export const PAGES = {
+  "/dashboard": {
+    title: (user) => `Selamat datang ${user?.name ?? ""}`,
+    action: { key: "booking", label: "Booking" },
+  },
+  "/booking": {
+    title: () => "Booking",
+    action: { key: "booking", label: "Booking" },
+  },
+  "/client": {
+    title: () => "Klien",
+    action: { key: "customer", label: "Klien" },
+  },
+  "/calendar": {
+    title: () => "Kalender",
+    action: { key: "booking", label: "Booking" },
+  },
+  "/checklist": {
+    title: () => "Ceklis",
+    action: { key: "checklist", label: "Ceklis" },
+  },
+  "/additional-cost": {
+    title: () => "Biaya Tambahan",
+    action: { key: "additional-cost", label: "Biaya" },
+  },
+  "/modal-template": {
+    title: () => "Template Modal",
+    action: { key: "modal-template", label: "Template" },
+  },
+  "/workflow": {
+    title: () => "Workflow",
+    action: { key: "workflow", label: "Tahap" },
+  },
+  "/pipeline": {
+    title: () => "Pipeline",
+  },
+  "/chat-template": {
+    title: () => "Template Chat",
+    action: { key: "chat-template", label: "Template" },
+  },
+};
+
+// Cocok terpanjang, jadi /dashboard/booking/123 tetap memakai /dashboard/booking.
+export function getPage(pathname) {
+  const match = Object.keys(PAGES)
+    .filter((p) => pathname === p || pathname.startsWith(`${p}/`))
+    .sort((a, b) => b.length - a.length)[0];
+
+  return match ? PAGES[match] : null;
+}

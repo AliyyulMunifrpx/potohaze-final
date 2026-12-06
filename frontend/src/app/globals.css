@@ -1,0 +1,303 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+:root {
+  color-scheme: light;
+
+  --primary: #ffffff;
+  --secondary: #0d0d0d;
+  --accent: #ff751f;
+
+  --background: #ffffff;
+  --foreground: #0d0d0d;
+
+  --card: #ffffff;
+  --card-foreground: #0d0d0d;
+--surface: #e6e6e6;
+  --popover: #ffffff;
+  --popover-foreground: #0d0d0d;
+
+  --primary-foreground: #0d0d0d;
+  --secondary-foreground: #ffffff;
+
+  --muted: #f5f5f5;
+  --muted-foreground: #737373;
+
+  --accent-foreground: #ffffff;
+
+  --destructive: #dc2626;
+
+  --border: #e5e5e5;
+  --input: #e5e5e5;
+  --ring: #ff751f;
+
+  --chart-1: #ff751f;
+  --chart-2: #0d0d0d;
+  --chart-3: #737373;
+  --chart-4: #fb923c;
+  --chart-5: #fed7aa;
+
+  --radius: 0.625rem;
+
+  --sidebar: #ffffff;
+  --sidebar-foreground: #0d0d0d;
+  --sidebar-primary: #0d0d0d;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f5f5f5;
+  --sidebar-accent-foreground: #0d0d0d;
+  --sidebar-border: #e5e5e5;
+  --sidebar-ring: #ff751f;
+}
+.dark {
+  color-scheme: dark;
+
+  --primary: #262626;        /* kartu, panel (tadinya #171717) */
+  --secondary: #f5f5f5;      /* teks utama */
+  --accent: #fc8901;         /* oranye lebih terang (light mode tetap #ff751f) */
+
+  --background: #0d0d0d;
+  --foreground: #f5f5f5;
+  --surface: #171717;        /* latar sidebar, baris zebra (tadinya #262626) */
+
+  --card: #262626;
+  --card-foreground: #f5f5f5;
+  --popover: #262626;
+  --popover-foreground: #f5f5f5;
+
+  --primary-foreground: #f5f5f5;
+  --secondary-foreground: #0d0d0d;
+
+  --muted: #2e2e2e;
+  --muted-foreground: #a3a3a3;
+
+  --accent-foreground: #1a1a1a;
+
+  --destructive: #f87171;
+
+  --border: #3a3a3a;
+  --input: #3a3a3a;
+  --ring: #fc8901;
+
+  --chart-1: #fc8901;
+  --chart-2: #f5f5f5;
+  --chart-3: #a3a3a3;
+
+  --sidebar: #171717;
+  --sidebar-foreground: #f5f5f5;
+  --sidebar-primary: #f5f5f5;
+  --sidebar-primary-foreground: #0d0d0d;
+  --sidebar-accent: #2e2e2e;
+  --sidebar-accent-foreground: #f5f5f5;
+  --sidebar-border: #3a3a3a;
+  --sidebar-ring: #fc8901;
+}
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+--color-surface: var(--surface);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-destructive: var(--destructive);
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-geist-sans);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply font-sans;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+/* ===== Scrollbar ===== */
+
+/* Chrome, Edge, Safari, Brave */
+*::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+*::-webkit-scrollbar-track,
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Border transparan + background-clip membuat thumb tampak "melayang"
+   dengan jarak di kiri-kanan, bukan menempel ke tepi */
+*::-webkit-scrollbar-thumb {
+  background-color: color-mix(in oklab, var(--secondary) 22%, transparent);
+  background-clip: padding-box;
+  border: 3px solid transparent;
+  border-radius: 9999px;
+  transition: background-color 150ms;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: var(--accent);
+}
+
+*::-webkit-scrollbar-thumb:active {
+  background-color: color-mix(in oklab, var(--accent) 80%, black);
+}
+
+/* Firefox dan browser yang tidak mengenal ::-webkit-scrollbar.
+   Dibungkus @supports karena di Chrome terbaru properti standar ini
+   akan mematikan gaya ::-webkit-scrollbar di atas. */
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in oklab, var(--secondary) 28%, transparent)
+      transparent;
+  }
+}
+@keyframes auth-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.auth-enter {
+  animation: auth-enter 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: opacity, transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-enter {
+    animation: none;
+  }
+}/* Button curtain *//* Button curtain: masuk ke kanan (ujung depan bulat -> rata),
+   keluar ke kanan (ujung belakang rata -> bulat) */
+@keyframes curtain-enter {
+  from {
+    transform: translateX(-100%);
+    border-radius: 0 2rem 2rem 0;
+  }
+  to {
+    transform: translateX(0);
+    border-radius: 0;
+  }
+}
+@keyframes curtain-leave {
+  from {
+    transform: translateX(0);
+    border-radius: 0;
+  }
+  to {
+    transform: translateX(100%);
+    border-radius: 2rem 0 0 2rem;
+  }
+}
+
+.curtain-paper {
+  transform: translateX(-100%);
+  border-radius: 0 2rem 2rem 0;
+  will-change: transform, border-radius;
+}
+
+.btn-curtain[data-phase="idle"] .curtain-paper {
+  visibility: hidden;
+}
+
+[data-phase="in"] .curtain-paper {
+  animation: curtain-enter 600ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+[data-phase="out"] .curtain-paper {
+  animation: curtain-leave 600ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .curtain-paper { animation: none !important; }
+  [data-phase="in"] .curtain-paper {
+    transform: none;
+    border-radius: 0;
+  }
+}/* Sweep dipakai sidebar: lapisan pill geser kiri -> kanan */
+.sweep {
+  transform: translateX(-100%);
+  border-radius: 0 2rem 2rem 0;
+  visibility: hidden;
+  will-change: transform, border-radius;
+}
+.sweep[data-phase="in"] {
+  visibility: visible;
+  animation: curtain-enter 500ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.sweep[data-phase="on"] {
+  visibility: visible;
+  transform: none;
+  border-radius: 0;
+}
+.sweep[data-phase="out"] {
+  visibility: visible;
+  animation: curtain-leave 500ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sweep[data-phase="in"] {
+    animation: none;
+    transform: none;
+    border-radius: 0;
+  }
+  .sweep[data-phase="out"] {
+    animation: none;
+    visibility: hidden;
+  }
+}
