@@ -4,8 +4,8 @@ import Parallax from "../parallax.jsx";
 
 export default function PackageSection() {
   return (
-    <div
-      id="harga"
+    <section
+      id="price"
       className="w-full flex flex-col items-center gap-16 relative overflow-x-clip"
     >
       <Parallax />
@@ -31,6 +31,6 @@ export default function PackageSection() {
       >
         <SpinningFan />
       </div>
-    </div>
+    </section>
   );
 }

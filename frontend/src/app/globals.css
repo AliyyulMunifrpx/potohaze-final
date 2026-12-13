@@ -49,6 +49,8 @@
   --sidebar-accent-foreground: #0d0d0d;
   --sidebar-border: #e5e5e5;
   --sidebar-ring: #ff751f;
+    --grid-opacity: 0.2;
+
 }
 .dark {
   color-scheme: dark;
@@ -92,6 +94,8 @@
   --sidebar-accent-foreground: #f5f5f5;
   --sidebar-border: #3a3a3a;
   --sidebar-ring: #fc8901;
+    --grid-opacity: 0.1;
+
 }
 @theme inline {
   --color-background: var(--background);

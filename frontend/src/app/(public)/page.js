@@ -1,5 +1,6 @@
 import ScrollLines from "../../components/home/scroll-lines.jsx";
 import CollageSection from "../../components/home/section/collage.jsx";
+import FaqSection from "../../components/home/section/faq.jsx";
 import HeroSection from "../../components/home/section/hero.jsx";
 import PackageSection from "../../components/home/section/package.jsx";
 import PreviewSection from "../../components/home/section/preview.jsx";
@@ -18,6 +19,7 @@ export default function Home() {
           <CollageSection />
         </div>
         <PackageSection />
+        <FaqSection></FaqSection>
       </div>
     </div>
   );

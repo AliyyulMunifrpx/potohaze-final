@@ -49,7 +49,7 @@ export default function LegalPage({
   return (
     <div className="min-h-dvh bg-landing sm:bg-landing pt-20 sm:pt-28 sm:px-4 sm:pb-20 relative overflow-x-clip">
       <div className="hidden sm:block absolute top-0 inset-x-0 h-[80dvh]">
-        <GridBackground opacity={0.2} fade="half-top">
+        <GridBackground fade="half-top">
           <div className="w-full h-[80dvh]"></div>
         </GridBackground>
       </div>

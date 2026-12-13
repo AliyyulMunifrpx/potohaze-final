@@ -7,7 +7,6 @@ import Parallax from "../parallax.jsx";
 export default function HeroSection() {
   return (
     <GridBackground
-      opacity={0.2}
       fade="half-top"
       background="transparent"
       className="overflow-clip"

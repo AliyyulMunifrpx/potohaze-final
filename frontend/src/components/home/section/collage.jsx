@@ -5,9 +5,9 @@ import Parallax from "../parallax.jsx";
 
 export default function CollageSection() {
   return (
-    <GridBackground opacity={0.2} fade="circle" background="transparent">
+    <GridBackground fade="circle" background="transparent">
       <Parallax />
-      <div className="relative w-full h-full flex flex-col overflow-x-clip">
+      <section className="relative w-full h-full flex flex-col overflow-x-clip">
         <div className="flex flex-col gap-16 ">
           {/* tulisan: di depan grid */}
           <h2
@@ -52,7 +52,7 @@ export default function CollageSection() {
         >
           <SpinningFan className="scale-60 md:scale-110" />
         </div>
-      </div>
+      </section>
     </GridBackground>
   );
 }

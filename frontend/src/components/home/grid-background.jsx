@@ -1,27 +1,26 @@
 const MASKS = {
   none: undefined,
-  circle: "radial-gradient(ellipse at center, #000 30%, transparent 80%)",
+  circle: "radial-gradient(ellipse at center, #000 5%, transparent 65%)",
   "half-top":
-    "radial-gradient(ellipse 70% 100% at top, #000 30%, transparent 100%)",
+    "radial-gradient(ellipse 70% 100% at top, #000 5%, transparent 75%)",
   "half-bottom":
-    "radial-gradient(ellipse 70% 100% at bottom, #000 30%, transparent 100%)",
+    "radial-gradient(ellipse 70% 100% at bottom, #000 5%, transparent 75%)",
   "half-left":
-    "radial-gradient(ellipse 100% 70% at left, #000 30%, transparent 100%)",
+    "radial-gradient(ellipse 100% 70% at left, #000 5%, transparent 75%)",
   "half-right":
-    "radial-gradient(ellipse 100% 70% at right, #000 30%, transparent 100%)",
-  "linear-top": "linear-gradient(to bottom, #000, transparent)",
-  "linear-bottom": "linear-gradient(to top, #000, transparent)",
-  "linear-left": "linear-gradient(to right, #000, transparent)",
-  "linear-right": "linear-gradient(to left, #000, transparent)",
+    "radial-gradient(ellipse 100% 70% at right, #000 5%, transparent 75%)",
+  "linear-top": "linear-gradient(to bottom, #000, transparent 70%)",
+  "linear-bottom": "linear-gradient(to top, #000, transparent 70%)",
+  "linear-left": "linear-gradient(to right, #000, transparent 70%)",
+  "linear-right": "linear-gradient(to left, #000, transparent 70%)",
 };
-
 export default function GridBackground({
   as: Tag = "section",
   fade = "none",
   dotStyle = "ring",
   cell = 40,
   dot = 2,
-  opacity = 1,
+  opacity = "var(--grid-opacity)",
   lineColor = "var(--secondary, #d4d4d8)",
   dotColor = "var(--secondary, #a1a1aa)",
   background = "var(--landing, transparent)",
