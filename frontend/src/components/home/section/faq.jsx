@@ -76,7 +76,7 @@ export default function FaqSection() {
   const [buka, setBuka] = useState(0); // yang pertama kebuka dari awal
 
   return (
-    <GridBackground fade="circle" className="overflow-clip">
+    <GridBackground fade="circle" className="overflow-x-clip">
       <Parallax />
       <section id="faq" className="w-full px-4">
         {/* fan: paling depan */}

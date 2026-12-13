@@ -48,7 +48,7 @@ const LINK = "text-secondary hover:text-accent transition-colors";
 
 export default function Footer() {
   return (
-    <footer className="w-full min-h-[50dvh] pt-24 flex flex-col bg-landing">
+    <footer className="w-full min-h-[50dvh] md:pt-24 flex flex-col bg-landing">
       <div className="w-full max-w-6xl mx-auto px-8 py-16 grid gap-10 md:grid-cols-4">
         <Link href="/" className="flex items-center gap-1 self-start">
           <Image src={appData.logo_url} alt="" width={56} height={56} />
