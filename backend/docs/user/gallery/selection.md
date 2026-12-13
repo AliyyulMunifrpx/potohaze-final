@@ -4,11 +4,11 @@
 
 Klien menyimpan foto yang dipilihnya. **Mengganti seluruh pilihan sebelumnya** (bukan menambah), jadi FE selalu mengirim daftar lengkap. Kirim `items: []` untuk mengosongkan.
 
-| Field | Tipe | Wajib | Keterangan |
-|---|---|---|---|
-| `items` | array | ya | maks 500 elemen |
-| `items[].id` | string | ya | id file Drive (`[A-Za-z0-9_-]`, 10-100 karakter) |
-| `items[].name` | string | ya | nama file, 1-255 karakter, tanpa karakter kontrol (di-trim) |
+| Field          | Tipe   | Wajib | Keterangan                                                  |
+| -------------- | ------ | ----- | ----------------------------------------------------------- |
+| `items`        | array  | ya    | maks 500 elemen                                             |
+| `items[].id`   | string | ya    | id file Drive (`[A-Za-z0-9_-]`, 10-100 karakter)            |
+| `items[].name` | string | ya    | nama file, 1-255 karakter, tanpa karakter kontrol (di-trim) |
 
 ```json
 {
@@ -54,9 +54,9 @@ lalu dibuka lewat `https://wa.me/<nomor>?text=<encodeURIComponent(teks)>`. Nomor
 
 ## Error
 
-| Status | Code | Arti |
-|---|---|---|
-| 404 | `TRACKING_NOT_FOUND` | token salah / link dimatikan / akun nonaktif (dijawab sama supaya token tidak bisa ditebak) |
-| 409 | `GALLERY_NOT_OPEN` | gallery belum dikirim, sudah EXPIRED, sudah dihapus, atau booking dibatalkan |
-| 400 | `SELECTION_OVER_QUOTA` | jumlah foto (setelah dedupe) melebihi kuota. `details: { "quota": 30 }` |
-| 400 | pesan validasi | `items` bukan array / lebih dari 500, id atau nama tidak valid, field asing, body kosong |
+| Status | Code                   | Arti                                                                                        |
+| ------ | ---------------------- | ------------------------------------------------------------------------------------------- |
+| 404    | `TRACKING_NOT_FOUND`   | token salah / link dimatikan / akun nonaktif (dijawab sama supaya token tidak bisa ditebak) |
+| 409    | `GALLERY_NOT_OPEN`     | gallery belum dikirim, sudah EXPIRED, sudah dihapus, atau booking dibatalkan                |
+| 400    | `SELECTION_OVER_QUOTA` | jumlah foto (setelah dedupe) melebihi kuota. `details: { "quota": 30 }`                     |
+| 400    | pesan validasi         | `items` bukan array / lebih dari 500, id atau nama tidak valid, field asing, body kosong    |

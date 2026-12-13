@@ -22,12 +22,13 @@ Contoh lengkap: [example-template-wisuda.json](../example-template-wisuda.json) 
 
 ## Response 201
 
-Objek template seperti [detail](get-template.md). `fields` dan `layout` sudah **dinormalisasi** (nilai bawaan terisi eksplisit).
+Objek template seperti [detail](get-template.md). Elemen `image` membawa `url` (diisi server). `fields` dan `layout` sudah **dinormalisasi** (nilai bawaan terisi eksplisit).
 
 ## Error
 
 | Status | Code |
 |---|---|
 | 409 | `COLLAGE_TEMPLATE_KEY_TAKEN` |
+| 400 | `COLLAGE_ASSET_NOT_FOUND` (`details: { ids }`, elemen `image` menunjuk asset yang tidak ada) |
 | 400 | `COLLAGE_TEMPLATE_INVALID` (`details: { path, reason }`, mis. `{ "path": "layout.elements[3].value", "reason": "bind \"x\" does not match any key in fields" }`) |
 | 400 | pesan validasi (key, name, pro_required, dst) |

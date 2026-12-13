@@ -34,9 +34,35 @@ Isi / ubah progres satu tahap. Kirim hanya field yang berubah (minimal satu). Li
 { "finish_at": "2026-12-06T01:00:00Z" }
 ```
 
-Response 200: satu objek progres (bentuk sama dengan item GET).
+Response 200: objek progres (bentuk sama dengan item GET) ditambah `skipped`:
 
-**Status booking ikut berubah** kalau `finish_at` diubah ([aturan](../pipeline/overview.md#selesai--booking-completed)): semua tahap selesai -> booking `PENDING_DP` / `CONFIRMED` jadi `COMPLETED`; `finish_at` dikosongkan pada booking `COMPLETED` -> kembali `CONFIRMED`. Response tidak membawa status booking, jadi ambil ulang `GET /api/bookings/:id` kalau halaman menampilkannya. Mengubah `deadline` saja tidak mengubah status.
+```json
+{
+  "data": {
+    "id": "uuid-tahap-3",
+    "deadline": null,
+    "finish_at": "2026-12-06T01:00:00.000Z",
+    "workflow": { "id": "uuid", "name": "Cetak", "order": 3 },
+    "skipped": [
+      { "id": "uuid-tahap-1", "deadline": null, "finish_at": "2026-12-06T05:00:00.000Z", "workflow": { "id": "uuid", "name": "Seleksi foto", "order": 1 } },
+      { "id": "uuid-tahap-2", "deadline": null, "finish_at": "2026-12-06T05:00:00.000Z", "workflow": { "id": "uuid", "name": "Editing", "order": 2 } }
+    ]
+  }
+}
+```
+
+### Lompat tahap
+
+Menandai satu tahap selesai padahal tahap sebelumnya belum selesai **otomatis menyelesaikan tahap sebelumnya itu** juga, dengan `finish_at` = waktu server saat itu (bukan waktu yang dikirim). Frontend nggak perlu lagi mengirim `finish_at` untuk tahap yang dilewati. Aturannya sama dengan [pipeline](../pipeline/move-booking.md) yang di-drag maju ke tahap yang lebih jauh.
+
+- Berlaku saat tahap **baru ditandai selesai** (`finish_at` sebelumnya `null`, sekarang diisi). Tahap sebelumnya = urutan workflow (`order`) lebih kecil.
+- Tahap sebelumnya yang **sudah** selesai nggak disentuh, waktunya tetap.
+- Tahap sesudahnya nggak disentuh.
+- `skipped` = tahap yang ikut diselesaikan, urut `order`; `[]` kalau nggak ada. Kirim hanya `deadline` juga menghasilkan `skipped: []`.
+- **Nggak** memicu lompat: mengubah waktu tahap yang sudah selesai, dan `finish_at: null` (batal selesai). Batal selesai nggak membuka tahap lain (beda dengan drag mundur di pipeline yang ikut membuka tahap sesudahnya).
+- Semua dalam satu transaksi dengan status booking (di bawah): kalau gagal, nggak ada tahap yang berubah.
+
+**Status booking ikut berubah** kalau `finish_at` diubah ([aturan](../pipeline/overview.md#selesai--booking-completed)): semua tahap selesai (termasuk yang baru dilompati) -> booking `PENDING_DP` / `CONFIRMED` jadi `COMPLETED`; `finish_at` dikosongkan pada booking `COMPLETED` -> kembali `CONFIRMED`. Response tidak membawa status booking, jadi ambil ulang `GET /api/bookings/:id` kalau halaman menampilkannya. Mengubah `deadline` saja tidak mengubah status.
 
 Error:
 

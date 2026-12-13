@@ -38,6 +38,14 @@ export const PAGES = {
     title: () => "Template Chat",
     action: { key: "chat-template", label: "Template" },
   },
+  "/admin/collage-templates": {
+    title: () => "Kolase Instagram",
+    action: {
+      key: "collages",
+      label: "Kolase Instagram",
+      href: "/admin/collage-templates/create",
+    },
+  },
 };
 
 // Cocok terpanjang, jadi /dashboard/booking/123 tetap memakai /dashboard/booking.

@@ -1,17 +1,18 @@
-# PATCH /api/admin/collage-templates/:id
+# PATCH /api/admin/compro-templates/:id
 
 **Auth**: cookie, role `SUPER_ADMIN`.
+
 
 Ubah template. Kirim hanya field yang berubah (minimal satu). `key` tidak bisa diubah.
 
 | Field | Keterangan |
 |---|---|
-| `name`, `description`, `preview_url`, `sort_order` | metadata. `""` / `null` mengosongkan `description` / `preview_url` |
-| `pro_required` | `true` / `false` |
-| `is_active` | `false` = hilang dari daftar user (tidak dihapus) |
-| `fields`, `layout` | definisi baru, **menggantikan seluruh** bagian itu. Kalau salah satunya dikirim, pasangannya diambil dari database dan keduanya divalidasi bersama (karena elemen bisa bind ke field) |
+| `name`, `description`, `preview_url`, `sort_order` | metadata |
+| `pro_required` | `true` / `false`. **Berlaku juga untuk compro yang sudah memakai template ini**: `false` → `true` mematikan compro akun free yang sedang memakainya (publik 404, edit / publish ditolak), `true` → `false` menghidupkannya lagi ([aturan](../overview.md#turun-ke-free-compro-template-pro-mati)). `schema_version` tidak naik |
+| `is_active` | `false` = hilang dari pilihan user baru; compro yang sudah memakainya tetap jalan |
+| `schema` | schema baru (divalidasi penuh); `schema_version` naik 1 |
 
-Tidak ada versi / data user yang menempel ke template (kolase tidak disimpan di server), jadi perubahan langsung berlaku di daftar user berikutnya.
+Dampak mengubah `schema` ke compro yang sudah ada: lihat bagian "Menambah / mengubah template" di [overview.md](../overview.md).
 
 ## Response 200
 
@@ -19,4 +20,4 @@ Objek template terbaru.
 
 ## Error
 
-`404 COLLAGE_TEMPLATE_NOT_FOUND`, `400 COLLAGE_TEMPLATE_INVALID` (mis. menghapus field yang masih di-bind layout: `details.path` menunjuk elemennya), pesan validasi (`key` tidak boleh dikirim, body kosong).
+`404 TEMPLATE_NOT_FOUND`, `400 TEMPLATE_SCHEMA_INVALID`, pesan validasi.

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import ResponsiveModal from "../responsive-modal.jsx";
 import ConfirmModal from "../confirm-modal.jsx";
 import DataTable from "../data-table.jsx";
@@ -10,6 +11,9 @@ import UniversalTag from "../tag.jsx";
 import EditableField from "../editable-field.jsx";
 import BookingRescheduleModal from "./booking-reschedule-modal.jsx";
 import BookingChatModal from "./booking-chat-modal.jsx";
+import BookingGallerySection from "./booking-gallery-section.jsx";
+import BookingTrackingSection from "./booking-tracking-section.jsx";
+import { invoicePath } from "../../features/invoice/utils.js";
 import {
   PaymentsSection,
   ModalItemsSection,
@@ -23,7 +27,9 @@ import {
   formatDate,
   formatRupiah,
   formatBookingStatus,
+  formatTimeRange,
 } from "../../lib/format.js";
+import { validatePeople, validateDp } from "../../lib/validate.js";
 import {
   useBooking,
   useUpdateBooking,
@@ -45,7 +51,12 @@ const STATUS_OPTIONS = [
 // multiline: true -> textarea dan selebar penuh
 const FIELDS = [
   { key: "session_type", label: "Jenis Sesi" },
-  { key: "number_of_people", label: "Jumlah Orang", number: true },
+  {
+    key: "number_of_people",
+    label: "Jumlah Orang",
+    number: true,
+    validate: validatePeople,
+  },
   { key: "university_or_agency", label: "Kampus / Instansi" },
   { key: "location", label: "Lokasi" },
   { key: "photographer_name", label: "Fotografer" },
@@ -54,6 +65,7 @@ const FIELDS = [
     key: "dp_amount",
     label: "DP yang Diminta (Rp)",
     number: true,
+    validate: validateDp,
     placeholder: "Contoh: 200000",
     format: (v) => formatRupiah(Number(v)),
   },
@@ -77,20 +89,6 @@ const toPayloadValue = (field, raw) => {
   return field.number ? Number(text) : text;
 };
 
-const formatTime = (iso, timeZone) =>
-  new Intl.DateTimeFormat("id-ID", {
-    timeZone,
-    hour: "2-digit",
-    minute: "2-digit",
-    hour12: false,
-  }).format(new Date(iso));
-
-function formatTimeRange(start, end, timeZone) {
-  if (!start) return "-";
-  const from = formatTime(start, timeZone);
-  return end ? `${from} - ${formatTime(end, timeZone)}` : from;
-}
-
 function InfoItem({ label, children, className = "" }) {
   return (
     <div className={`flex min-w-0 flex-col gap-1 ${className}`}>
@@ -105,6 +103,7 @@ function SectionTitle({ children }) {
 }
 
 export default function BookingDetailModal({ open, onClose, bookingId }) {
+  const router = useRouter();
   const { data: user } = useMe();
   const timezone = user?.timezone ?? "Asia/Jakarta";
 
@@ -169,6 +168,13 @@ export default function BookingDetailModal({ open, onClose, bookingId }) {
 
     for (const key of keys) {
       const field = FIELDS.find((f) => f.key === key);
+
+      const invalid = field.validate?.(draft[key]);
+      if (invalid) {
+        notify.error(`${field.label}: ${invalid}`);
+        return false;
+      }
+
       const value = toPayloadValue(field, draft[key]);
 
       if (
@@ -484,9 +490,26 @@ export default function BookingDetailModal({ open, onClose, bookingId }) {
 
               <WorkflowSection bookingId={booking.id} timezone={timezone} />
 
+              <BookingTrackingSection bookingId={booking.id} />
+
+              <BookingGallerySection
+                bookingId={booking.id}
+                clientName={booking.name}
+                timezone={timezone}
+              />
+
               {/* Keuangan */}
               <div className="flex flex-col gap-2">
-                <SectionTitle>Ringkasan Keuangan</SectionTitle>
+                <div className="flex items-center justify-between gap-3">
+                  <SectionTitle>Ringkasan Keuangan</SectionTitle>
+                  <Button
+                    type="button"
+                    secondary
+                    className="py-2"
+                    label="Invoice"
+                    onClick={() => router.push(invoicePath(booking.id))}
+                  />
+                </div>
 
                 <div className="grid grid-cols-1 gap-2 lg:grid-cols-2">
                   <MetricCard

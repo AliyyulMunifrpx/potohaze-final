@@ -22,6 +22,8 @@ export const PLAN_QUOTA = Object.freeze({
     package: PACKAGE_LIMIT_FREE, // semua paket, aktif maupun nonaktif
     modal_template: 5, // item template modal
     booking_modal_item: 0, // item modal per booking; 0 = tidak boleh nambah item (salinan template tetap ada)
+    additional_cost: 5, // jenis biaya tambahan (master)
+    workflow: 5, // tahap workflow (master)
   }),
   PRO: Object.freeze({
     booking: null,
@@ -31,6 +33,8 @@ export const PLAN_QUOTA = Object.freeze({
     package: PACKAGE_LIMIT_PRO,
     modal_template: null,
     booking_modal_item: null,
+    additional_cost: null,
+    workflow: null, // batas pengaman 30 tahap tetap berlaku (workflow-service.js)
   }),
 });
 
@@ -43,4 +47,6 @@ export const QUOTA_ERROR_CODES = Object.freeze({
   package: "PACKAGE_LIMIT_REACHED",
   modal_template: "MODAL_LIMIT_REACHED",
   booking_modal_item: "MODAL_LIMIT_REACHED",
+  additional_cost: "ADDITIONAL_COST_LIMIT_REACHED",
+  workflow: "WORKFLOW_LIMIT_REACHED", // sama dengan batas pengaman 30 (400, details { max }); kuota plan = 403 dengan { resource, limit, plan }
 });

@@ -16,4 +16,5 @@ Objek compro dengan `is_published: true`, `has_unpublished_changes: false`.
 | Status | Code |
 |---|---|
 | 400 | `COMPANY_PROFILE_INCOMPLETE`: `details.errors[] = { path, type, limit? }`, mis. `{ "path": "sections.hero.title", "type": "any.required" }`. Tampilkan di field terkait |
+| 403 | `PRO_REQUIRED`: template compro ini PRO dan akun bukan trial / PRO aktif. Pindah ke template free dulu ([`PATCH`](update-profile.md)) |
 | 404 | `COMPANY_PROFILE_NOT_FOUND` |

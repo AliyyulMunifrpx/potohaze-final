@@ -13,10 +13,17 @@ export function uploadImage({ maxBytes, tooLargeCode }) {
   return (req, res, next) => {
     single(req, res, (err) => {
       if (!err) return next();
+
+      // Alasan asli dari multer, supaya kelihatan di terminal
+      console.error("MULTER:", err.code, err.message);
+
       if (err.code === "LIMIT_FILE_SIZE") {
-        return next(new ResponseError(413, tooLargeCode, { max_bytes: maxBytes }));
+        return next(
+          new ResponseError(413, tooLargeCode, { max_bytes: maxBytes }),
+        );
       }
-      next(new ResponseError(400, "UPLOAD_FAILED"));
+
+      return next(new ResponseError(400, "UPLOAD_FAILED"));
     });
   };
 }

@@ -28,6 +28,8 @@ Satu jawaban untuk semua alasan "nggak tampil" supaya nggak membocorkan apa pun:
 
 | Status | Code | Kapan |
 |---|---|---|
-| 404 | `COMPANY_PROFILE_NOT_FOUND` | slug salah / belum publish / di-unpublish / akun nonaktif / (opsional) langganan habis |
+| 404 | `COMPANY_PROFILE_NOT_FOUND` | slug salah / belum publish / di-unpublish / akun nonaktif / **template yang tayang PRO tapi pemiliknya bukan trial / PRO aktif** / (opsional) langganan habis |
 
 Disarankan rate limit di `/api/public`.
+
+Compro bertemplate PRO hidup lagi dengan sendirinya begitu pemiliknya trial / PRO lagi ([aturannya](../overview.md#turun-ke-free-compro-template-pro-mati)). Karena respons di-cache (`max-age=60` + `stale-while-revalidate=300`), perubahan ini bisa terlambat beberapa menit di CDN / cache Next.

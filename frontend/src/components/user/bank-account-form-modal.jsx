@@ -111,7 +111,7 @@ export default function BankAccountFormModal({ open, onClose, account }) {
         open={confirmDelete}
         onClose={() => setConfirmDelete(false)}
         title="Hapus rekening?"
-        message={`Rekening ${account?.bank_name ?? ""} ${account?.account_number ?? ""} akan dihapus dan tidak lagi muncul di pesan chat.`}
+        message={`Rekening ${account?.bank_name ?? ""} ${account?.account_number ?? ""} akan dihapus. Pesan chat berikutnya tidak lagi memuatnya, pesan yang sudah dikirim tidak berubah.`}
         confirmLabel="Hapus"
         busyLabel="Menghapus..."
         onConfirm={handleDelete}

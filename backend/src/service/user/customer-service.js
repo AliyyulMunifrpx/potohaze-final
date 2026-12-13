@@ -94,8 +94,8 @@ async function detail(user, id) {
     prisma.booking.aggregate({
       where: mine,
       _count: { _all: true },
-      _min: { start_at: true },
-      _max: { start_at: true },
+      _min: { created_at: true }, // pertama / terakhir = kapan booking DIBUAT, bukan tanggal sesinya
+      _max: { created_at: true },
     }),
     prisma.booking.aggregate({
       where: { ...mine, status: { not: "CANCELLED" } },
@@ -113,9 +113,10 @@ async function detail(user, id) {
         session_type: true,
         package_name: true,
         start_at: true,
+        created_at: true,
         total_price: true,
       },
-      orderBy: { start_at: "desc" },
+      orderBy: [{ created_at: "desc" }, { id: "desc" }], // yang terakhir dibuat dulu
       take: CUSTOMER_DETAIL_BOOKINGS,
     }),
   ]);
@@ -124,8 +125,8 @@ async function detail(user, id) {
     ...customer,
     stats: {
       booking_count: agg._count._all,
-      first_booking_at: agg._min.start_at,
-      last_booking_at: agg._max.start_at,
+      first_booking_at: agg._min.created_at, // kapan booking pertama dibuat
+      last_booking_at: agg._max.created_at, // kapan booking terakhir dibuat
       total_billed: billed._sum.total_price ?? 0, // tanpa booking CANCELLED
       total_paid: paid._sum.paid ?? 0,
     },
@@ -242,7 +243,7 @@ async function list(user, params, now = new Date()) {
         by: ["customer_id"],
         where: { customer_id: { in: rows.map((r) => r.id) } },
         _count: { _all: true },
-        _max: { start_at: true },
+        _max: { created_at: true },
       })
     : [];
   const statMap = new Map(stats.map((s) => [s.customer_id, s]));
@@ -252,7 +253,7 @@ async function list(user, params, now = new Date()) {
     data: rows.map((r) => ({
       ...r,
       booking_count: statMap.get(r.id)?._count._all ?? 0,
-      last_booking_at: statMap.get(r.id)?._max.start_at ?? null,
+      last_booking_at: statMap.get(r.id)?._max.created_at ?? null, // kapan booking terakhir dibuat
     })),
     paging: {
       page: req.page,

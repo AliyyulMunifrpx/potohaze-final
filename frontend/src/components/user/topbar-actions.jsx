@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { RiVipCrownFill } from "react-icons/ri";
 import { IoAdd } from "react-icons/io5";
 import Button from "../button.jsx";
@@ -19,7 +19,7 @@ export default function TopbarActions({ user, compact = false }) {
   const page = getPage(pathname);
   const [openAction, setOpenAction] = useState(null);
   const closeAction = () => setOpenAction(null);
-
+  const router = useRouter();
   const proLabel = user.plan === "NONE" ? "Beli Pro" : "Akun Pro";
 
   return (
@@ -46,10 +46,13 @@ export default function TopbarActions({ user, compact = false }) {
               ? "size-10 bg-primary p-0 [&>svg]:mr-0"
               : "rounded-md border-none bg-primary"
           }
-          onClick={() => setOpenAction(page.action.key)}
+          onClick={() =>
+            page.action.href
+              ? router.push(page.action.href)
+              : setOpenAction(page.action.key)
+          }
         />
       )}
-
       <BookingModal
         open={openAction === "booking"}
         onClose={closeAction}

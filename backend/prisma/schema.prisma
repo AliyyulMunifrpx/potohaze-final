@@ -172,6 +172,7 @@ model payment {
 
   @@unique([booking_id, payment_no])
   @@index([booking_id])
+  @@index([payment_at])
 }
 
 // ---------- Biaya tambahan ----------
@@ -369,18 +370,19 @@ model business {
 }
 
 model collageTemplate {
-  id           String   @id @default(uuid())
-  key          String   @unique // pengenal tetap template, mis. "grid-2x2", "polaroid-trio"
+  id           String                 @id @default(uuid())
+  key          String                 @unique // pengenal tetap template, mis. "grid-2x2", "polaroid-trio"
   name         String
-  description  String?  @db.Text
+  description  String?                @db.Text
   preview_url  String? // thumbnail statis untuk daftar sebelum user memasukkan foto
-  pro_required Boolean  @default(false) // true = hanya akun trial / PRO aktif
+  pro_required Boolean                @default(false) // true = hanya akun trial / PRO aktif
   fields       Json // opsi yang bisa diubah user (teks, warna, ...). Lihat docs/collage/template-format.md
   layout       Json // kanvas + elemen (foto, teks, kotak). Lihat docs/collage/template-format.md
-  is_active    Boolean  @default(true)
-  sort_order   Int      @default(0)
-  created_at   DateTime @default(now())
-  updated_at   DateTime @default(now()) @updatedAt
+  is_active    Boolean                @default(true)
+  sort_order   Int                    @default(0)
+  created_at   DateTime               @default(now())
+  updated_at   DateTime               @default(now()) @updatedAt
+  assets       collageTemplateAsset[]
 
   @@index([is_active, sort_order])
 }
@@ -472,4 +474,28 @@ model subscription_order {
   @@index([user_id, status])
   @@index([user_id, created_at])
   @@index([status, created_at])
+}
+
+model collageAsset {
+  id         String   @id @default(uuid())
+  name       String // label untuk admin, mis. "Daun pojok kiri"
+  path       String   @unique // lokasi di bucket, mis. assets/<uuid>.png
+  mime       String // image/png | image/webp | image/jpeg (dari isi file, bukan dari nama)
+  size       Int // byte
+  created_at DateTime @default(now())
+
+  templates collageTemplateAsset[]
+}
+
+// Asset mana dipakai template mana. Dijaga otomatis oleh service saat template dibuat / layout diubah.
+// onDelete: Restrict di sisi asset = database sendiri menolak menghapus asset yang masih dipakai.
+model collageTemplateAsset {
+  template_id String
+  asset_id    String
+
+  template collageTemplate @relation(fields: [template_id], references: [id], onDelete: Cascade)
+  asset    collageAsset    @relation(fields: [asset_id], references: [id], onDelete: Restrict)
+
+  @@id([template_id, asset_id])
+  @@index([asset_id])
 }

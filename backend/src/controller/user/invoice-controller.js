@@ -13,4 +13,16 @@ async function get(req, res, next) {
   }
 }
 
-export default { get };
+async function getForBooking(req, res, next) {
+  try {
+    const result = await invoiceService.getForBooking(req.user, {
+      id: req.params.id,
+      ...(req.query.tz !== undefined && { tz: req.query.tz }),
+    });
+    res.json({ data: result });
+  } catch (e) {
+    next(e);
+  }
+}
+
+export default { get, getForBooking };

@@ -105,6 +105,8 @@ export const LIMIT_LABELS = {
   package: "Paket",
   modal_template: "Template modal",
   booking_modal_item: "Item modal per booking",
+  additional_cost: "Jenis biaya tambahan",
+  workflow: "Tahap workflow",
 };
 
 // null = tanpa batas, 0 = tidak tersedia
@@ -121,6 +123,16 @@ export function limitRows(limits) {
     .filter(([key]) => Object.hasOwn(limits, key))
     .map(([key, label]) => ({ key, label, value: formatLimit(limits[key]) }));
 }
+
+// Bentuk data langganan (isi GET /subscription). Respons order yang sudah PAID
+// membawa `subscription` terbaru; dipasang langsung ke cache hanya kalau bentuknya
+// memang seperti ini, kalau tidak cukup diambil ulang.
+export const isSubscription = (value) =>
+  Boolean(value) &&
+  typeof value.plan === "string" &&
+  typeof value.status === "string" &&
+  typeof value.limits === "object" &&
+  value.limits !== null;
 
 export const ORDER_STATUS = {
   PENDING: { label: "Menunggu bayar", tone: { warning: true } },

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { IoCheckmarkCircle, IoEllipseOutline } from "react-icons/io5";
 import DataTable from "../data-table.jsx";
 import QueryState from "../query-state.jsx";
@@ -8,6 +9,7 @@ import UniversalTag from "../tag.jsx";
 import Button from "../button.jsx";
 import BookingWorkflowModal from "./booking-workflow-modal.jsx";
 import BookingPaymentModal from "./booking-payment-modal.jsx";
+import { receiptPath } from "../../features/receipt/utils.js";
 import { dateKey, formatDate, formatRupiah } from "../../lib/format.js";
 import {
   useBookingPayments,
@@ -15,6 +17,7 @@ import {
   useBookingChecklist,
   useBookingWorkflows,
 } from "../../features/booking/hooks.js";
+import ReceiptModal from "./receipt-modal.jsx";
 
 const PAYMENT_TYPE = { DP: "DP", INSTALLMENT: "Cicilan" };
 
@@ -45,17 +48,21 @@ function Empty({ children }) {
 }
 
 /* ------------------------------ Pembayaran ------------------------------ */
-
 export function PaymentsSection({ bookingId, timezone, dpAmount }) {
   const { data, isLoading, isFetching, refetch } =
     useBookingPayments(bookingId);
 
-  // paymentId = null -> catat baru. Saat ditutup, paymentId dibiarkan supaya
-  // isi modal tidak berkedip selama animasi tutup.
-  const [form, setForm] = useState({ open: false, paymentId: null });
+  // payment = null -> catat baru. Objeknya disimpan supaya isi modal tidak
+  // berkedip selama animasi tutup (mis. setelah hapus + refetch).
+  const [form, setForm] = useState({ open: false, payment: null });
+  const [receipt, setReceipt] = useState({
+    open: false,
+    bookingId: null,
+    paymentId: null,
+  });
 
-  const openCreate = () => setForm({ open: true, paymentId: null });
-  const openEdit = (paymentId) => setForm({ open: true, paymentId });
+  const openCreate = () => setForm({ open: true, payment: null });
+  const openEdit = (payment) => setForm({ open: true, payment });
   const closeForm = () => setForm((prev) => ({ ...prev, open: false }));
 
   const columns = [
@@ -71,7 +78,7 @@ export function PaymentsSection({ bookingId, timezone, dpAmount }) {
     },
     {
       header: "Jumlah",
-      primary: true, // judul card di mobile
+      primary: true,
       render: (row) => formatRupiah(row.paid),
     },
     { header: "Catatan", align: "left", render: (row) => row.note || "-" },
@@ -79,7 +86,29 @@ export function PaymentsSection({ bookingId, timezone, dpAmount }) {
       header: "Aksi",
       actions: true,
       render: (row) => (
-        <Button secondary label="Ubah" onClick={() => openEdit(row.id)} />
+        <div
+          className="flex items-center gap-2"
+          onClick={(e) => e.stopPropagation()}
+        >
+          <Button
+            type="button"
+            secondary
+            label="Kuitansi"
+            onClick={(e) => {
+              e.stopPropagation();
+              setReceipt({ open: true, bookingId, paymentId: row.id });
+            }}
+          />
+          <Button
+            type="button"
+            secondary
+            label="Ubah"
+            onClick={(e) => {
+              e.stopPropagation();
+              openEdit(row);
+            }}
+          />
+        </div>
       ),
     },
   ];
@@ -132,15 +161,20 @@ export function PaymentsSection({ bookingId, timezone, dpAmount }) {
         open={form.open}
         onClose={closeForm}
         bookingId={bookingId}
-        payment={data?.payments.find((p) => p.id === form.paymentId) ?? null}
+        payment={form.payment}
         summary={data?.summary}
         dpAmount={dpAmount}
         timezone={timezone}
       />
+      <ReceiptModal
+        open={receipt.open}
+        onClose={() => setReceipt((r) => ({ ...r, open: false }))}
+        bookingId={receipt.bookingId}
+        paymentId={receipt.paymentId}
+      />
     </section>
   );
 }
-
 /* --------------------------- Modal (biaya produksi) --------------------------- */
 
 const modalColumns = [

@@ -27,15 +27,7 @@ Trial berjalan:
     "pro_ends_at": null,
     "ends_at": "2026-12-02T03:27:00.000Z",
     "days_left": 7,
-    "limits": {
-      "booking": null,
-      "customer": null,
-      "checklist_template": null,
-      "booking_checklist_item": null,
-      "package": 15,
-      "modal_template": null,
-      "booking_modal_item": null
-    }
+    "limits": { "booking": null, "customer": null, "checklist_template": null, "booking_checklist_item": null, "package": 15, "modal_template": null, "booking_modal_item": null, "additional_cost": null, "workflow": null }
   }
 }
 ```
@@ -51,15 +43,7 @@ PRO permanen (peninggalan token lama):
     "pro_ends_at": null,
     "ends_at": null,
     "days_left": null,
-    "limits": {
-      "booking": null,
-      "customer": null,
-      "checklist_template": null,
-      "booking_checklist_item": null,
-      "package": 15,
-      "modal_template": null,
-      "booking_modal_item": null
-    }
+    "limits": { "booking": null, "customer": null, "checklist_template": null, "booking_checklist_item": null, "package": 15, "modal_template": null, "booking_modal_item": null, "additional_cost": null, "workflow": null }
   }
 }
 ```
@@ -75,26 +59,18 @@ Akun belum pilih plan, atau trial / PRO sudah habis (`status` `NONE` / `EXPIRED`
     "pro_ends_at": null,
     "ends_at": "2026-11-20T03:27:00.000Z",
     "days_left": null,
-    "limits": {
-      "booking": 3,
-      "customer": 3,
-      "checklist_template": 5,
-      "booking_checklist_item": 0,
-      "package": 1,
-      "modal_template": 5,
-      "booking_modal_item": 0
-    }
+    "limits": { "booking": 3, "customer": 3, "checklist_template": 5, "booking_checklist_item": 0, "package": 1, "modal_template": 5, "booking_modal_item": 0, "additional_cost": 5, "workflow": 5 }
   }
 }
 ```
 
-| Field       | Arti                                                                                                                                                                                                                                                                                                                               |
-| ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `plan`      | `NONE`, `TRIAL`, `PRO` (nilai tersimpan)                                                                                                                                                                                                                                                                                           |
-| `status`    | `NONE`, `TRIAL`, `ACTIVE`, `EXPIRED` (sudah dihitung terhadap waktu sekarang)                                                                                                                                                                                                                                                      |
-| `ends_at`   | Kapan masa aktif sekarang habis, `null` kalau permanen / belum mulai                                                                                                                                                                                                                                                               |
-| `days_left` | Sisa hari (dibulatkan ke atas), `null` kalau permanen / expired / belum mulai                                                                                                                                                                                                                                                      |
-| `limits`    | Kuota yang berlaku untuk akun ini per resource (`booking`, `customer`, `checklist_template`, `booking_checklist_item`, `package`, `modal_template`, `booking_modal_item`). `null` di sebuah resource = tanpa batas. Trial dan PRO memakai kuota PRO, `NONE` dan `EXPIRED` memakai kuota free. Lihat [kuota plan](../plan/quota.md) |
+| Field | Arti |
+| --- | --- |
+| `plan` | `NONE`, `TRIAL`, `PRO` (nilai tersimpan) |
+| `status` | `NONE`, `TRIAL`, `ACTIVE`, `EXPIRED` (sudah dihitung terhadap waktu sekarang) |
+| `ends_at` | Kapan masa aktif sekarang habis, `null` kalau permanen / belum mulai |
+| `days_left` | Sisa hari (dibulatkan ke atas), `null` kalau permanen / expired / belum mulai |
+| `limits` | Kuota yang berlaku untuk akun ini per resource (`booking`, `customer`, `checklist_template`, `booking_checklist_item`, `package`, `modal_template`, `booking_modal_item`, `additional_cost`, `workflow`). `null` di sebuah resource = tanpa batas. Trial dan PRO memakai kuota PRO, `NONE` dan `EXPIRED` memakai kuota free. Lihat [kuota plan](../plan/quota.md) |
 
 ## Error
 

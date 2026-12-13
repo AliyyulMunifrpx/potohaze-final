@@ -24,4 +24,3 @@ Setelah tahap dihapus, booking yang sisa tahapnya sudah selesai semua otomatis j
 |---|---|---|
 | 409 | `WORKFLOW_IN_USE` | `details.used_in_bookings` = jumlah booking yang sudah mengisi. Tampilkan konfirmasi, kalau user setuju kirim ulang dengan `?force=true` |
 | 404 | `WORKFLOW_NOT_FOUND` | |
-| 403 | `PLAN_*` | |

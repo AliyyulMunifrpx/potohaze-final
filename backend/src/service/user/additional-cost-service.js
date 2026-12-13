@@ -1,6 +1,7 @@
 import { prisma } from "../../lib/database.js";
 import { validate } from "../../validation/validation.js";
 import { ResponseError } from "../../error/response-error.js";
+import { assertQuota } from "../../lib/plan-access.js";
 import {
   createAdditionalCostValidation,
   updateAdditionalCostValidation,
@@ -27,6 +28,10 @@ async function list(user, params) {
 
 async function create(user, params) {
   const req = validate(createAdditionalCostValidation, params);
+
+  // kuota plan (FREE: 5 jenis biaya). Yang sudah ada tetap bisa diubah / dihapus walau melebihi batas.
+  const count = await prisma.additionalCost.count({ where: { user_id: user.id } });
+  assertQuota(user, "additional_cost", count);
 
   return prisma.additionalCost.create({
     data: { user_id: user.id, name: req.name },

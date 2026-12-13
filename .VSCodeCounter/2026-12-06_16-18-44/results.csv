@@ -1,0 +1,784 @@
+"filename", "language", "JavaScript", "JavaScript JSX", "JSON with Comments", "JSON", "XML", "Markdown", "PostCSS", "TypeScript", "TOML", "MS SQL", "Prisma", "Skill", "comment", "blank", "total"
+"c:\Users\DELL\Desktop\potohaze\backend\.agents\skills\prisma-cli\SKILL.md", "Skill", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 194, 0, 74, 268
+"c:\Users\DELL\Desktop\potohaze\backend\.agents\skills\prisma-cli\references\agent-safety.md", "Markdown", 0, 0, 0, 0, 0, 17, 0, 0, 0, 0, 0, 0, 0, 11, 28
+"c:\Users\DELL\Desktop\potohaze\backend\.agents\skills\prisma-cli\references\complete.md", "Markdown", 0, 0, 0, 0, 0, 15, 0, 0, 0, 0, 0, 0, 0, 8, 23
+"c:\Users\DELL\Desktop\potohaze\backend\.agents\skills\prisma-cli\references\db-execute.md", "Markdown", 0, 0, 0, 0, 0, 54, 0, 0, 0, 0, 0, 0, 0, 25, 79
+"c:\Users\DELL\Desktop\potohaze\backend\.agents\skills\prisma-cli\references\db-pull.md", "Markdown", 0, 0, 0, 0, 0, 136, 0, 0, 0, 0, 0, 0, 0, 50, 186
+"c:\Users\DELL\Desktop\potohaze\backend\.agents\skills\prisma-cli\references\db-push.md", "Markdown", 0, 0, 0, 0, 0, 102, 0, 0, 0, 0, 0, 0, 0, 49, 151
+"c:\Users\DELL\Desktop\potohaze\backend\.agents\skills\prisma-cli\references\db-seed.md", "Markdown", 0, 0, 0, 0, 0, 143, 0, 0, 0, 0, 0, 0, 0, 46, 189
+"c:\Users\DELL\Desktop\potohaze\backend\.agents\skills\prisma-cli\references\debug.md", "Markdown", 0, 0, 0, 0, 0, 35, 0, 0, 0, 0, 0, 0, 0, 12, 47
+"c:\Users\DELL\Desktop\potohaze\backend\.agents\skills\prisma-cli\references\dev.md", "Markdown", 0, 0, 0, 0, 0, 108, 0, 0, 0, 0, 0, 0, 0, 50, 158
+"c:\Users\DELL\Desktop\potohaze\backend\.agents\skills\prisma-cli\references\format.md", "Markdown", 0, 0, 0, 0, 0, 32, 0, 0, 0, 0, 0, 0, 0, 17, 49
+"c:\Users\DELL\Desktop\potohaze\backend\.agents\skills\prisma-cli\references\generate.md", "Markdown", 0, 0, 0, 0, 0, 124, 0, 0, 0, 0, 0, 0, 0, 50, 174
+"c:\Users\DELL\Desktop\potohaze\backend\.agents\skills\prisma-cli\references\init.md", "Markdown", 0, 0, 0, 0, 0, 101, 0, 0, 0, 0, 0, 0, 0, 39, 140
+"c:\Users\DELL\Desktop\potohaze\backend\.agents\skills\prisma-cli\references\mcp.md", "Markdown", 0, 0, 0, 0, 0, 26, 0, 0, 0, 0, 0, 0, 0, 14, 40
+"c:\Users\DELL\Desktop\potohaze\backend\.agents\skills\prisma-cli\references\migrate-deploy.md", "Markdown", 0, 0, 0, 0, 0, 92, 0, 0, 0, 0, 0, 0, 0, 36, 128
+"c:\Users\DELL\Desktop\potohaze\backend\.agents\skills\prisma-cli\references\migrate-dev.md", "Markdown", 0, 0, 0, 0, 0, 102, 0, 0, 0, 0, 0, 0, 0, 44, 146
+"c:\Users\DELL\Desktop\potohaze\backend\.agents\skills\prisma-cli\references\migrate-diff.md", "Markdown", 0, 0, 0, 0, 0, 65, 0, 0, 0, 0, 0, 0, 0, 25, 90
+"c:\Users\DELL\Desktop\potohaze\backend\.agents\skills\prisma-cli\references\migrate-reset.md", "Markdown", 0, 0, 0, 0, 0, 54, 0, 0, 0, 0, 0, 0, 0, 27, 81
+"c:\Users\DELL\Desktop\potohaze\backend\.agents\skills\prisma-cli\references\migrate-resolve.md", "Markdown", 0, 0, 0, 0, 0, 36, 0, 0, 0, 0, 0, 0, 0, 22, 58
+"c:\Users\DELL\Desktop\potohaze\backend\.agents\skills\prisma-cli\references\migrate-status.md", "Markdown", 0, 0, 0, 0, 0, 46, 0, 0, 0, 0, 0, 0, 0, 20, 66
+"c:\Users\DELL\Desktop\potohaze\backend\.agents\skills\prisma-cli\references\studio.md", "Markdown", 0, 0, 0, 0, 0, 95, 0, 0, 0, 0, 0, 0, 0, 43, 138
+"c:\Users\DELL\Desktop\potohaze\backend\.agents\skills\prisma-cli\references\validate.md", "Markdown", 0, 0, 0, 0, 0, 36, 0, 0, 0, 0, 0, 0, 0, 18, 54
+"c:\Users\DELL\Desktop\potohaze\backend\.agents\skills\prisma-client-api\SKILL.md", "Skill", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 175, 0, 42, 217
+"c:\Users\DELL\Desktop\potohaze\backend\.agents\skills\prisma-client-api\references\client-methods.md", "Markdown", 0, 0, 0, 0, 0, 169, 0, 0, 0, 0, 0, 0, 0, 55, 224
+"c:\Users\DELL\Desktop\potohaze\backend\.agents\skills\prisma-client-api\references\constructor.md", "Markdown", 0, 0, 0, 0, 0, 162, 0, 0, 0, 0, 0, 0, 0, 60, 222
+"c:\Users\DELL\Desktop\potohaze\backend\.agents\skills\prisma-client-api\references\filters.md", "Markdown", 0, 0, 0, 0, 0, 197, 0, 0, 0, 0, 0, 0, 0, 60, 257
+"c:\Users\DELL\Desktop\potohaze\backend\.agents\skills\prisma-client-api\references\model-queries.md", "Markdown", 0, 0, 0, 0, 0, 219, 0, 0, 0, 0, 0, 0, 0, 63, 282
+"c:\Users\DELL\Desktop\potohaze\backend\.agents\skills\prisma-client-api\references\query-options.md", "Markdown", 0, 0, 0, 0, 0, 224, 0, 0, 0, 0, 0, 0, 0, 53, 277
+"c:\Users\DELL\Desktop\potohaze\backend\.agents\skills\prisma-client-api\references\raw-queries.md", "Markdown", 0, 0, 0, 0, 0, 146, 0, 0, 0, 0, 0, 0, 0, 53, 199
+"c:\Users\DELL\Desktop\potohaze\backend\.agents\skills\prisma-client-api\references\relations.md", "Markdown", 0, 0, 0, 0, 0, 259, 0, 0, 0, 0, 0, 0, 0, 50, 309
+"c:\Users\DELL\Desktop\potohaze\backend\.agents\skills\prisma-client-api\references\transactions.md", "Markdown", 0, 0, 0, 0, 0, 147, 0, 0, 0, 0, 0, 0, 0, 38, 185
+"c:\Users\DELL\Desktop\potohaze\backend\.agents\skills\prisma-compute\SKILL.md", "Skill", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 136, 0, 40, 176
+"c:\Users\DELL\Desktop\potohaze\backend\.agents\skills\prisma-compute\references\app-composer-setup.md", "Markdown", 0, 0, 0, 0, 0, 139, 0, 0, 0, 0, 0, 0, 0, 51, 190
+"c:\Users\DELL\Desktop\potohaze\backend\.agents\skills\prisma-compute\references\app-framework-builds.md", "Markdown", 0, 0, 0, 0, 0, 49, 0, 0, 0, 0, 0, 0, 0, 27, 76
+"c:\Users\DELL\Desktop\potohaze\backend\.agents\skills\prisma-compute\references\automation-create-prisma.md", "Markdown", 0, 0, 0, 0, 0, 62, 0, 0, 0, 0, 0, 0, 0, 28, 90
+"c:\Users\DELL\Desktop\potohaze\backend\.agents\skills\prisma-compute\references\automation-rest-api.md", "Markdown", 0, 0, 0, 0, 0, 67, 0, 0, 0, 0, 0, 0, 0, 33, 100
+"c:\Users\DELL\Desktop\potohaze\backend\.agents\skills\prisma-compute\references\cli-command-map.md", "Markdown", 0, 0, 0, 0, 0, 100, 0, 0, 0, 0, 0, 0, 0, 38, 138
+"c:\Users\DELL\Desktop\potohaze\backend\.agents\skills\prisma-compute\references\debug-deploy-failures.md", "Markdown", 0, 0, 0, 0, 0, 90, 0, 0, 0, 0, 0, 0, 0, 32, 122
+"c:\Users\DELL\Desktop\potohaze\backend\.agents\skills\prisma-compute\references\deploy-cli-and-ci.md", "Markdown", 0, 0, 0, 0, 0, 96, 0, 0, 0, 0, 0, 0, 0, 43, 139
+"c:\Users\DELL\Desktop\potohaze\backend\.agents\skills\prisma-compute\references\deploy-existing-app.md", "Markdown", 0, 0, 0, 0, 0, 122, 0, 0, 0, 0, 0, 0, 0, 38, 160
+"c:\Users\DELL\Desktop\potohaze\backend\.agents\skills\prisma-compute\references\deploy-on-push.md", "Markdown", 0, 0, 0, 0, 0, 71, 0, 0, 0, 0, 0, 0, 0, 31, 102
+"c:\Users\DELL\Desktop\potohaze\backend\.agents\skills\prisma-compute\references\ops-services-and-config.md", "Markdown", 0, 0, 0, 0, 0, 107, 0, 0, 0, 0, 0, 0, 0, 42, 149
+"c:\Users\DELL\Desktop\potohaze\backend\.agents\skills\prisma-compute\references\runtime-requirements.md", "Markdown", 0, 0, 0, 0, 0, 68, 0, 0, 0, 0, 0, 0, 0, 34, 102
+"c:\Users\DELL\Desktop\potohaze\backend\.agents\skills\prisma-database-setup\SKILL.md", "Skill", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 11, 0, 4, 15
+"c:\Users\DELL\Desktop\potohaze\backend\.agents\skills\prisma-driver-adapter-implementation\SKILL.md", "Skill", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 216, 0, 55, 271
+"c:\Users\DELL\Desktop\potohaze\backend\.agents\skills\prisma-mongodb-upgrade\SKILL.md", "Skill", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 76, 0, 22, 98
+"c:\Users\DELL\Desktop\potohaze\backend\.agents\skills\prisma-mongodb-upgrade\references\client-api-mapping.md", "Markdown", 0, 0, 0, 0, 0, 58, 0, 0, 0, 0, 0, 0, 0, 18, 76
+"c:\Users\DELL\Desktop\potohaze\backend\.agents\skills\prisma-mongodb-upgrade\references\decision-stay-or-migrate.md", "Markdown", 0, 0, 0, 0, 0, 63, 0, 0, 0, 0, 0, 0, 0, 24, 87
+"c:\Users\DELL\Desktop\potohaze\backend\.agents\skills\prisma-mongodb-upgrade\references\migrations-mapping.md", "Markdown", 0, 0, 0, 0, 0, 62, 0, 0, 0, 0, 0, 0, 0, 22, 84
+"c:\Users\DELL\Desktop\potohaze\backend\.agents\skills\prisma-mongodb-upgrade\references\schema-contract-mapping.md", "Markdown", 0, 0, 0, 0, 0, 48, 0, 0, 0, 0, 0, 0, 0, 18, 66
+"c:\Users\DELL\Desktop\potohaze\backend\.agents\skills\prisma-mongodb-upgrade\references\verify-cutover-checklist.md", "Markdown", 0, 0, 0, 0, 0, 48, 0, 0, 0, 0, 0, 0, 0, 13, 61
+"c:\Users\DELL\Desktop\potohaze\backend\.agents\skills\prisma-orm-setup\SKILL.md", "Skill", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 54, 0, 29, 83
+"c:\Users\DELL\Desktop\potohaze\backend\.agents\skills\prisma-orm-setup\references\v6-mongodb.md", "Markdown", 0, 0, 0, 0, 0, 69, 0, 0, 0, 0, 0, 0, 0, 34, 103
+"c:\Users\DELL\Desktop\potohaze\backend\.agents\skills\prisma-orm-setup\references\v7-client-setup.md", "Markdown", 0, 0, 0, 0, 0, 33, 0, 0, 0, 0, 0, 0, 0, 18, 51
+"c:\Users\DELL\Desktop\potohaze\backend\.agents\skills\prisma-orm-setup\references\v7-cockroachdb.md", "Markdown", 0, 0, 0, 0, 0, 65, 0, 0, 0, 0, 0, 0, 0, 30, 95
+"c:\Users\DELL\Desktop\potohaze\backend\.agents\skills\prisma-orm-setup\references\v7-mysql.md", "Markdown", 0, 0, 0, 0, 0, 92, 0, 0, 0, 0, 0, 0, 0, 41, 133
+"c:\Users\DELL\Desktop\potohaze\backend\.agents\skills\prisma-orm-setup\references\v7-postgresql.md", "Markdown", 0, 0, 0, 0, 0, 69, 0, 0, 0, 0, 0, 0, 0, 29, 98
+"c:\Users\DELL\Desktop\potohaze\backend\.agents\skills\prisma-orm-setup\references\v7-prisma-postgres.md", "Markdown", 0, 0, 0, 0, 0, 21, 0, 0, 0, 0, 0, 0, 0, 12, 33
+"c:\Users\DELL\Desktop\potohaze\backend\.agents\skills\prisma-orm-setup\references\v7-sqlite.md", "Markdown", 0, 0, 0, 0, 0, 79, 0, 0, 0, 0, 0, 0, 0, 36, 115
+"c:\Users\DELL\Desktop\potohaze\backend\.agents\skills\prisma-orm-setup\references\v7-sqlserver.md", "Markdown", 0, 0, 0, 0, 0, 71, 0, 0, 0, 0, 0, 0, 0, 31, 102
+"c:\Users\DELL\Desktop\potohaze\backend\.agents\skills\prisma-postgres-setup\SKILL.md", "Skill", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 31, 0, 17, 48
+"c:\Users\DELL\Desktop\potohaze\backend\.agents\skills\prisma-postgres-setup\references\operations.md", "Markdown", 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 0, 0, 0, 9, 21
+"c:\Users\DELL\Desktop\potohaze\backend\.agents\skills\prisma-postgres-setup\references\provisioning.md", "Markdown", 0, 0, 0, 0, 0, 28, 0, 0, 0, 0, 0, 0, 0, 16, 44
+"c:\Users\DELL\Desktop\potohaze\backend\.agents\skills\prisma-postgres-setup\references\vercel-marketplace.md", "Markdown", 0, 0, 0, 0, 0, 58, 0, 0, 0, 0, 0, 0, 0, 29, 87
+"c:\Users\DELL\Desktop\potohaze\backend\.agents\skills\prisma-postgres-upgrade\SKILL.md", "Skill", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 87, 0, 30, 117
+"c:\Users\DELL\Desktop\potohaze\backend\.agents\skills\prisma-postgres-upgrade\references\adopt-schema-and-migrations.md", "Markdown", 0, 0, 0, 0, 0, 61, 0, 0, 0, 0, 0, 0, 0, 19, 80
+"c:\Users\DELL\Desktop\potohaze\backend\.agents\skills\prisma-postgres-upgrade\references\client-api-mapping.md", "Markdown", 0, 0, 0, 0, 0, 68, 0, 0, 0, 0, 0, 0, 0, 23, 91
+"c:\Users\DELL\Desktop\potohaze\backend\.agents\skills\prisma-postgres-upgrade\references\verify-upgrade-checklist.md", "Markdown", 0, 0, 0, 0, 0, 46, 0, 0, 0, 0, 0, 0, 0, 16, 62
+"c:\Users\DELL\Desktop\potohaze\backend\.agents\skills\prisma-postgres\SKILL.md", "Skill", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 11, 0, 4, 15
+"c:\Users\DELL\Desktop\potohaze\backend\.agents\skills\prisma-upgrade-v7\SKILL.md", "Skill", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 197, 0, 63, 260
+"c:\Users\DELL\Desktop\potohaze\backend\.agents\skills\prisma-upgrade-v7\references\accelerate-users.md", "Markdown", 0, 0, 0, 0, 0, 108, 0, 0, 0, 0, 0, 0, 0, 44, 152
+"c:\Users\DELL\Desktop\potohaze\backend\.agents\skills\prisma-upgrade-v7\references\driver-adapters.md", "Markdown", 0, 0, 0, 0, 0, 196, 0, 0, 0, 0, 0, 0, 0, 72, 268
+"c:\Users\DELL\Desktop\potohaze\backend\.agents\skills\prisma-upgrade-v7\references\env-variables.md", "Markdown", 0, 0, 0, 0, 0, 113, 0, 0, 0, 0, 0, 0, 0, 49, 162
+"c:\Users\DELL\Desktop\potohaze\backend\.agents\skills\prisma-upgrade-v7\references\esm-support.md", "Markdown", 0, 0, 0, 0, 0, 93, 0, 0, 0, 0, 0, 0, 0, 36, 129
+"c:\Users\DELL\Desktop\potohaze\backend\.agents\skills\prisma-upgrade-v7\references\prisma-config.md", "Markdown", 0, 0, 0, 0, 0, 149, 0, 0, 0, 0, 0, 0, 0, 55, 204
+"c:\Users\DELL\Desktop\potohaze\backend\.agents\skills\prisma-upgrade-v7\references\removed-features.md", "Markdown", 0, 0, 0, 0, 0, 176, 0, 0, 0, 0, 0, 0, 0, 55, 231
+"c:\Users\DELL\Desktop\potohaze\backend\.agents\skills\prisma-upgrade-v7\references\schema-changes.md", "Markdown", 0, 0, 0, 0, 0, 121, 0, 0, 0, 0, 0, 0, 0, 44, 165
+"c:\Users\DELL\Desktop\potohaze\backend\.claude\skills\prisma-cli\SKILL.md", "Skill", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 194, 0, 74, 268
+"c:\Users\DELL\Desktop\potohaze\backend\.claude\skills\prisma-cli\references\agent-safety.md", "Markdown", 0, 0, 0, 0, 0, 17, 0, 0, 0, 0, 0, 0, 0, 11, 28
+"c:\Users\DELL\Desktop\potohaze\backend\.claude\skills\prisma-cli\references\complete.md", "Markdown", 0, 0, 0, 0, 0, 15, 0, 0, 0, 0, 0, 0, 0, 8, 23
+"c:\Users\DELL\Desktop\potohaze\backend\.claude\skills\prisma-cli\references\db-execute.md", "Markdown", 0, 0, 0, 0, 0, 54, 0, 0, 0, 0, 0, 0, 0, 25, 79
+"c:\Users\DELL\Desktop\potohaze\backend\.claude\skills\prisma-cli\references\db-pull.md", "Markdown", 0, 0, 0, 0, 0, 136, 0, 0, 0, 0, 0, 0, 0, 50, 186
+"c:\Users\DELL\Desktop\potohaze\backend\.claude\skills\prisma-cli\references\db-push.md", "Markdown", 0, 0, 0, 0, 0, 102, 0, 0, 0, 0, 0, 0, 0, 49, 151
+"c:\Users\DELL\Desktop\potohaze\backend\.claude\skills\prisma-cli\references\db-seed.md", "Markdown", 0, 0, 0, 0, 0, 143, 0, 0, 0, 0, 0, 0, 0, 46, 189
+"c:\Users\DELL\Desktop\potohaze\backend\.claude\skills\prisma-cli\references\debug.md", "Markdown", 0, 0, 0, 0, 0, 35, 0, 0, 0, 0, 0, 0, 0, 12, 47
+"c:\Users\DELL\Desktop\potohaze\backend\.claude\skills\prisma-cli\references\dev.md", "Markdown", 0, 0, 0, 0, 0, 108, 0, 0, 0, 0, 0, 0, 0, 50, 158
+"c:\Users\DELL\Desktop\potohaze\backend\.claude\skills\prisma-cli\references\format.md", "Markdown", 0, 0, 0, 0, 0, 32, 0, 0, 0, 0, 0, 0, 0, 17, 49
+"c:\Users\DELL\Desktop\potohaze\backend\.claude\skills\prisma-cli\references\generate.md", "Markdown", 0, 0, 0, 0, 0, 124, 0, 0, 0, 0, 0, 0, 0, 50, 174
+"c:\Users\DELL\Desktop\potohaze\backend\.claude\skills\prisma-cli\references\init.md", "Markdown", 0, 0, 0, 0, 0, 101, 0, 0, 0, 0, 0, 0, 0, 39, 140
+"c:\Users\DELL\Desktop\potohaze\backend\.claude\skills\prisma-cli\references\mcp.md", "Markdown", 0, 0, 0, 0, 0, 26, 0, 0, 0, 0, 0, 0, 0, 14, 40
+"c:\Users\DELL\Desktop\potohaze\backend\.claude\skills\prisma-cli\references\migrate-deploy.md", "Markdown", 0, 0, 0, 0, 0, 92, 0, 0, 0, 0, 0, 0, 0, 36, 128
+"c:\Users\DELL\Desktop\potohaze\backend\.claude\skills\prisma-cli\references\migrate-dev.md", "Markdown", 0, 0, 0, 0, 0, 102, 0, 0, 0, 0, 0, 0, 0, 44, 146
+"c:\Users\DELL\Desktop\potohaze\backend\.claude\skills\prisma-cli\references\migrate-diff.md", "Markdown", 0, 0, 0, 0, 0, 65, 0, 0, 0, 0, 0, 0, 0, 25, 90
+"c:\Users\DELL\Desktop\potohaze\backend\.claude\skills\prisma-cli\references\migrate-reset.md", "Markdown", 0, 0, 0, 0, 0, 54, 0, 0, 0, 0, 0, 0, 0, 27, 81
+"c:\Users\DELL\Desktop\potohaze\backend\.claude\skills\prisma-cli\references\migrate-resolve.md", "Markdown", 0, 0, 0, 0, 0, 36, 0, 0, 0, 0, 0, 0, 0, 22, 58
+"c:\Users\DELL\Desktop\potohaze\backend\.claude\skills\prisma-cli\references\migrate-status.md", "Markdown", 0, 0, 0, 0, 0, 46, 0, 0, 0, 0, 0, 0, 0, 20, 66
+"c:\Users\DELL\Desktop\potohaze\backend\.claude\skills\prisma-cli\references\studio.md", "Markdown", 0, 0, 0, 0, 0, 95, 0, 0, 0, 0, 0, 0, 0, 43, 138
+"c:\Users\DELL\Desktop\potohaze\backend\.claude\skills\prisma-cli\references\validate.md", "Markdown", 0, 0, 0, 0, 0, 36, 0, 0, 0, 0, 0, 0, 0, 18, 54
+"c:\Users\DELL\Desktop\potohaze\backend\.claude\skills\prisma-client-api\SKILL.md", "Skill", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 175, 0, 42, 217
+"c:\Users\DELL\Desktop\potohaze\backend\.claude\skills\prisma-client-api\references\client-methods.md", "Markdown", 0, 0, 0, 0, 0, 169, 0, 0, 0, 0, 0, 0, 0, 55, 224
+"c:\Users\DELL\Desktop\potohaze\backend\.claude\skills\prisma-client-api\references\constructor.md", "Markdown", 0, 0, 0, 0, 0, 162, 0, 0, 0, 0, 0, 0, 0, 60, 222
+"c:\Users\DELL\Desktop\potohaze\backend\.claude\skills\prisma-client-api\references\filters.md", "Markdown", 0, 0, 0, 0, 0, 197, 0, 0, 0, 0, 0, 0, 0, 60, 257
+"c:\Users\DELL\Desktop\potohaze\backend\.claude\skills\prisma-client-api\references\model-queries.md", "Markdown", 0, 0, 0, 0, 0, 219, 0, 0, 0, 0, 0, 0, 0, 63, 282
+"c:\Users\DELL\Desktop\potohaze\backend\.claude\skills\prisma-client-api\references\query-options.md", "Markdown", 0, 0, 0, 0, 0, 224, 0, 0, 0, 0, 0, 0, 0, 53, 277
+"c:\Users\DELL\Desktop\potohaze\backend\.claude\skills\prisma-client-api\references\raw-queries.md", "Markdown", 0, 0, 0, 0, 0, 146, 0, 0, 0, 0, 0, 0, 0, 53, 199
+"c:\Users\DELL\Desktop\potohaze\backend\.claude\skills\prisma-client-api\references\relations.md", "Markdown", 0, 0, 0, 0, 0, 259, 0, 0, 0, 0, 0, 0, 0, 50, 309
+"c:\Users\DELL\Desktop\potohaze\backend\.claude\skills\prisma-client-api\references\transactions.md", "Markdown", 0, 0, 0, 0, 0, 147, 0, 0, 0, 0, 0, 0, 0, 38, 185
+"c:\Users\DELL\Desktop\potohaze\backend\.claude\skills\prisma-compute\SKILL.md", "Skill", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 136, 0, 40, 176
+"c:\Users\DELL\Desktop\potohaze\backend\.claude\skills\prisma-compute\references\app-composer-setup.md", "Markdown", 0, 0, 0, 0, 0, 139, 0, 0, 0, 0, 0, 0, 0, 51, 190
+"c:\Users\DELL\Desktop\potohaze\backend\.claude\skills\prisma-compute\references\app-framework-builds.md", "Markdown", 0, 0, 0, 0, 0, 49, 0, 0, 0, 0, 0, 0, 0, 27, 76
+"c:\Users\DELL\Desktop\potohaze\backend\.claude\skills\prisma-compute\references\automation-create-prisma.md", "Markdown", 0, 0, 0, 0, 0, 62, 0, 0, 0, 0, 0, 0, 0, 28, 90
+"c:\Users\DELL\Desktop\potohaze\backend\.claude\skills\prisma-compute\references\automation-rest-api.md", "Markdown", 0, 0, 0, 0, 0, 67, 0, 0, 0, 0, 0, 0, 0, 33, 100
+"c:\Users\DELL\Desktop\potohaze\backend\.claude\skills\prisma-compute\references\cli-command-map.md", "Markdown", 0, 0, 0, 0, 0, 100, 0, 0, 0, 0, 0, 0, 0, 38, 138
+"c:\Users\DELL\Desktop\potohaze\backend\.claude\skills\prisma-compute\references\debug-deploy-failures.md", "Markdown", 0, 0, 0, 0, 0, 90, 0, 0, 0, 0, 0, 0, 0, 32, 122
+"c:\Users\DELL\Desktop\potohaze\backend\.claude\skills\prisma-compute\references\deploy-cli-and-ci.md", "Markdown", 0, 0, 0, 0, 0, 96, 0, 0, 0, 0, 0, 0, 0, 43, 139
+"c:\Users\DELL\Desktop\potohaze\backend\.claude\skills\prisma-compute\references\deploy-existing-app.md", "Markdown", 0, 0, 0, 0, 0, 122, 0, 0, 0, 0, 0, 0, 0, 38, 160
+"c:\Users\DELL\Desktop\potohaze\backend\.claude\skills\prisma-compute\references\deploy-on-push.md", "Markdown", 0, 0, 0, 0, 0, 71, 0, 0, 0, 0, 0, 0, 0, 31, 102
+"c:\Users\DELL\Desktop\potohaze\backend\.claude\skills\prisma-compute\references\ops-services-and-config.md", "Markdown", 0, 0, 0, 0, 0, 107, 0, 0, 0, 0, 0, 0, 0, 42, 149
+"c:\Users\DELL\Desktop\potohaze\backend\.claude\skills\prisma-compute\references\runtime-requirements.md", "Markdown", 0, 0, 0, 0, 0, 68, 0, 0, 0, 0, 0, 0, 0, 34, 102
+"c:\Users\DELL\Desktop\potohaze\backend\.claude\skills\prisma-database-setup\SKILL.md", "Skill", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 11, 0, 4, 15
+"c:\Users\DELL\Desktop\potohaze\backend\.claude\skills\prisma-driver-adapter-implementation\SKILL.md", "Skill", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 216, 0, 55, 271
+"c:\Users\DELL\Desktop\potohaze\backend\.claude\skills\prisma-mongodb-upgrade\SKILL.md", "Skill", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 76, 0, 22, 98
+"c:\Users\DELL\Desktop\potohaze\backend\.claude\skills\prisma-mongodb-upgrade\references\client-api-mapping.md", "Markdown", 0, 0, 0, 0, 0, 58, 0, 0, 0, 0, 0, 0, 0, 18, 76
+"c:\Users\DELL\Desktop\potohaze\backend\.claude\skills\prisma-mongodb-upgrade\references\decision-stay-or-migrate.md", "Markdown", 0, 0, 0, 0, 0, 63, 0, 0, 0, 0, 0, 0, 0, 24, 87
+"c:\Users\DELL\Desktop\potohaze\backend\.claude\skills\prisma-mongodb-upgrade\references\migrations-mapping.md", "Markdown", 0, 0, 0, 0, 0, 62, 0, 0, 0, 0, 0, 0, 0, 22, 84
+"c:\Users\DELL\Desktop\potohaze\backend\.claude\skills\prisma-mongodb-upgrade\references\schema-contract-mapping.md", "Markdown", 0, 0, 0, 0, 0, 48, 0, 0, 0, 0, 0, 0, 0, 18, 66
+"c:\Users\DELL\Desktop\potohaze\backend\.claude\skills\prisma-mongodb-upgrade\references\verify-cutover-checklist.md", "Markdown", 0, 0, 0, 0, 0, 48, 0, 0, 0, 0, 0, 0, 0, 13, 61
+"c:\Users\DELL\Desktop\potohaze\backend\.claude\skills\prisma-orm-setup\SKILL.md", "Skill", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 54, 0, 29, 83
+"c:\Users\DELL\Desktop\potohaze\backend\.claude\skills\prisma-orm-setup\references\v6-mongodb.md", "Markdown", 0, 0, 0, 0, 0, 69, 0, 0, 0, 0, 0, 0, 0, 34, 103
+"c:\Users\DELL\Desktop\potohaze\backend\.claude\skills\prisma-orm-setup\references\v7-client-setup.md", "Markdown", 0, 0, 0, 0, 0, 33, 0, 0, 0, 0, 0, 0, 0, 18, 51
+"c:\Users\DELL\Desktop\potohaze\backend\.claude\skills\prisma-orm-setup\references\v7-cockroachdb.md", "Markdown", 0, 0, 0, 0, 0, 65, 0, 0, 0, 0, 0, 0, 0, 30, 95
+"c:\Users\DELL\Desktop\potohaze\backend\.claude\skills\prisma-orm-setup\references\v7-mysql.md", "Markdown", 0, 0, 0, 0, 0, 92, 0, 0, 0, 0, 0, 0, 0, 41, 133
+"c:\Users\DELL\Desktop\potohaze\backend\.claude\skills\prisma-orm-setup\references\v7-postgresql.md", "Markdown", 0, 0, 0, 0, 0, 69, 0, 0, 0, 0, 0, 0, 0, 29, 98
+"c:\Users\DELL\Desktop\potohaze\backend\.claude\skills\prisma-orm-setup\references\v7-prisma-postgres.md", "Markdown", 0, 0, 0, 0, 0, 21, 0, 0, 0, 0, 0, 0, 0, 12, 33
+"c:\Users\DELL\Desktop\potohaze\backend\.claude\skills\prisma-orm-setup\references\v7-sqlite.md", "Markdown", 0, 0, 0, 0, 0, 79, 0, 0, 0, 0, 0, 0, 0, 36, 115
+"c:\Users\DELL\Desktop\potohaze\backend\.claude\skills\prisma-orm-setup\references\v7-sqlserver.md", "Markdown", 0, 0, 0, 0, 0, 71, 0, 0, 0, 0, 0, 0, 0, 31, 102
+"c:\Users\DELL\Desktop\potohaze\backend\.claude\skills\prisma-postgres-setup\SKILL.md", "Skill", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 31, 0, 17, 48
+"c:\Users\DELL\Desktop\potohaze\backend\.claude\skills\prisma-postgres-setup\references\operations.md", "Markdown", 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 0, 0, 0, 9, 21
+"c:\Users\DELL\Desktop\potohaze\backend\.claude\skills\prisma-postgres-setup\references\provisioning.md", "Markdown", 0, 0, 0, 0, 0, 28, 0, 0, 0, 0, 0, 0, 0, 16, 44
+"c:\Users\DELL\Desktop\potohaze\backend\.claude\skills\prisma-postgres-setup\references\vercel-marketplace.md", "Markdown", 0, 0, 0, 0, 0, 58, 0, 0, 0, 0, 0, 0, 0, 29, 87
+"c:\Users\DELL\Desktop\potohaze\backend\.claude\skills\prisma-postgres-upgrade\SKILL.md", "Skill", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 87, 0, 30, 117
+"c:\Users\DELL\Desktop\potohaze\backend\.claude\skills\prisma-postgres-upgrade\references\adopt-schema-and-migrations.md", "Markdown", 0, 0, 0, 0, 0, 61, 0, 0, 0, 0, 0, 0, 0, 19, 80
+"c:\Users\DELL\Desktop\potohaze\backend\.claude\skills\prisma-postgres-upgrade\references\client-api-mapping.md", "Markdown", 0, 0, 0, 0, 0, 68, 0, 0, 0, 0, 0, 0, 0, 23, 91
+"c:\Users\DELL\Desktop\potohaze\backend\.claude\skills\prisma-postgres-upgrade\references\verify-upgrade-checklist.md", "Markdown", 0, 0, 0, 0, 0, 46, 0, 0, 0, 0, 0, 0, 0, 16, 62
+"c:\Users\DELL\Desktop\potohaze\backend\.claude\skills\prisma-postgres\SKILL.md", "Skill", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 11, 0, 4, 15
+"c:\Users\DELL\Desktop\potohaze\backend\.claude\skills\prisma-upgrade-v7\SKILL.md", "Skill", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 197, 0, 63, 260
+"c:\Users\DELL\Desktop\potohaze\backend\.claude\skills\prisma-upgrade-v7\references\accelerate-users.md", "Markdown", 0, 0, 0, 0, 0, 108, 0, 0, 0, 0, 0, 0, 0, 44, 152
+"c:\Users\DELL\Desktop\potohaze\backend\.claude\skills\prisma-upgrade-v7\references\driver-adapters.md", "Markdown", 0, 0, 0, 0, 0, 196, 0, 0, 0, 0, 0, 0, 0, 72, 268
+"c:\Users\DELL\Desktop\potohaze\backend\.claude\skills\prisma-upgrade-v7\references\env-variables.md", "Markdown", 0, 0, 0, 0, 0, 113, 0, 0, 0, 0, 0, 0, 0, 49, 162
+"c:\Users\DELL\Desktop\potohaze\backend\.claude\skills\prisma-upgrade-v7\references\esm-support.md", "Markdown", 0, 0, 0, 0, 0, 93, 0, 0, 0, 0, 0, 0, 0, 36, 129
+"c:\Users\DELL\Desktop\potohaze\backend\.claude\skills\prisma-upgrade-v7\references\prisma-config.md", "Markdown", 0, 0, 0, 0, 0, 149, 0, 0, 0, 0, 0, 0, 0, 55, 204
+"c:\Users\DELL\Desktop\potohaze\backend\.claude\skills\prisma-upgrade-v7\references\removed-features.md", "Markdown", 0, 0, 0, 0, 0, 176, 0, 0, 0, 0, 0, 0, 0, 55, 231
+"c:\Users\DELL\Desktop\potohaze\backend\.claude\skills\prisma-upgrade-v7\references\schema-changes.md", "Markdown", 0, 0, 0, 0, 0, 121, 0, 0, 0, 0, 0, 0, 0, 44, 165
+"c:\Users\DELL\Desktop\potohaze\backend\.windsurf\skills\prisma-cli\SKILL.md", "Skill", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 194, 0, 74, 268
+"c:\Users\DELL\Desktop\potohaze\backend\.windsurf\skills\prisma-cli\references\agent-safety.md", "Markdown", 0, 0, 0, 0, 0, 17, 0, 0, 0, 0, 0, 0, 0, 11, 28
+"c:\Users\DELL\Desktop\potohaze\backend\.windsurf\skills\prisma-cli\references\complete.md", "Markdown", 0, 0, 0, 0, 0, 15, 0, 0, 0, 0, 0, 0, 0, 8, 23
+"c:\Users\DELL\Desktop\potohaze\backend\.windsurf\skills\prisma-cli\references\db-execute.md", "Markdown", 0, 0, 0, 0, 0, 54, 0, 0, 0, 0, 0, 0, 0, 25, 79
+"c:\Users\DELL\Desktop\potohaze\backend\.windsurf\skills\prisma-cli\references\db-pull.md", "Markdown", 0, 0, 0, 0, 0, 136, 0, 0, 0, 0, 0, 0, 0, 50, 186
+"c:\Users\DELL\Desktop\potohaze\backend\.windsurf\skills\prisma-cli\references\db-push.md", "Markdown", 0, 0, 0, 0, 0, 102, 0, 0, 0, 0, 0, 0, 0, 49, 151
+"c:\Users\DELL\Desktop\potohaze\backend\.windsurf\skills\prisma-cli\references\db-seed.md", "Markdown", 0, 0, 0, 0, 0, 143, 0, 0, 0, 0, 0, 0, 0, 46, 189
+"c:\Users\DELL\Desktop\potohaze\backend\.windsurf\skills\prisma-cli\references\debug.md", "Markdown", 0, 0, 0, 0, 0, 35, 0, 0, 0, 0, 0, 0, 0, 12, 47
+"c:\Users\DELL\Desktop\potohaze\backend\.windsurf\skills\prisma-cli\references\dev.md", "Markdown", 0, 0, 0, 0, 0, 108, 0, 0, 0, 0, 0, 0, 0, 50, 158
+"c:\Users\DELL\Desktop\potohaze\backend\.windsurf\skills\prisma-cli\references\format.md", "Markdown", 0, 0, 0, 0, 0, 32, 0, 0, 0, 0, 0, 0, 0, 17, 49
+"c:\Users\DELL\Desktop\potohaze\backend\.windsurf\skills\prisma-cli\references\generate.md", "Markdown", 0, 0, 0, 0, 0, 124, 0, 0, 0, 0, 0, 0, 0, 50, 174
+"c:\Users\DELL\Desktop\potohaze\backend\.windsurf\skills\prisma-cli\references\init.md", "Markdown", 0, 0, 0, 0, 0, 101, 0, 0, 0, 0, 0, 0, 0, 39, 140
+"c:\Users\DELL\Desktop\potohaze\backend\.windsurf\skills\prisma-cli\references\mcp.md", "Markdown", 0, 0, 0, 0, 0, 26, 0, 0, 0, 0, 0, 0, 0, 14, 40
+"c:\Users\DELL\Desktop\potohaze\backend\.windsurf\skills\prisma-cli\references\migrate-deploy.md", "Markdown", 0, 0, 0, 0, 0, 92, 0, 0, 0, 0, 0, 0, 0, 36, 128
+"c:\Users\DELL\Desktop\potohaze\backend\.windsurf\skills\prisma-cli\references\migrate-dev.md", "Markdown", 0, 0, 0, 0, 0, 102, 0, 0, 0, 0, 0, 0, 0, 44, 146
+"c:\Users\DELL\Desktop\potohaze\backend\.windsurf\skills\prisma-cli\references\migrate-diff.md", "Markdown", 0, 0, 0, 0, 0, 65, 0, 0, 0, 0, 0, 0, 0, 25, 90
+"c:\Users\DELL\Desktop\potohaze\backend\.windsurf\skills\prisma-cli\references\migrate-reset.md", "Markdown", 0, 0, 0, 0, 0, 54, 0, 0, 0, 0, 0, 0, 0, 27, 81
+"c:\Users\DELL\Desktop\potohaze\backend\.windsurf\skills\prisma-cli\references\migrate-resolve.md", "Markdown", 0, 0, 0, 0, 0, 36, 0, 0, 0, 0, 0, 0, 0, 22, 58
+"c:\Users\DELL\Desktop\potohaze\backend\.windsurf\skills\prisma-cli\references\migrate-status.md", "Markdown", 0, 0, 0, 0, 0, 46, 0, 0, 0, 0, 0, 0, 0, 20, 66
+"c:\Users\DELL\Desktop\potohaze\backend\.windsurf\skills\prisma-cli\references\studio.md", "Markdown", 0, 0, 0, 0, 0, 95, 0, 0, 0, 0, 0, 0, 0, 43, 138
+"c:\Users\DELL\Desktop\potohaze\backend\.windsurf\skills\prisma-cli\references\validate.md", "Markdown", 0, 0, 0, 0, 0, 36, 0, 0, 0, 0, 0, 0, 0, 18, 54
+"c:\Users\DELL\Desktop\potohaze\backend\.windsurf\skills\prisma-client-api\SKILL.md", "Skill", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 175, 0, 42, 217
+"c:\Users\DELL\Desktop\potohaze\backend\.windsurf\skills\prisma-client-api\references\client-methods.md", "Markdown", 0, 0, 0, 0, 0, 169, 0, 0, 0, 0, 0, 0, 0, 55, 224
+"c:\Users\DELL\Desktop\potohaze\backend\.windsurf\skills\prisma-client-api\references\constructor.md", "Markdown", 0, 0, 0, 0, 0, 162, 0, 0, 0, 0, 0, 0, 0, 60, 222
+"c:\Users\DELL\Desktop\potohaze\backend\.windsurf\skills\prisma-client-api\references\filters.md", "Markdown", 0, 0, 0, 0, 0, 197, 0, 0, 0, 0, 0, 0, 0, 60, 257
+"c:\Users\DELL\Desktop\potohaze\backend\.windsurf\skills\prisma-client-api\references\model-queries.md", "Markdown", 0, 0, 0, 0, 0, 219, 0, 0, 0, 0, 0, 0, 0, 63, 282
+"c:\Users\DELL\Desktop\potohaze\backend\.windsurf\skills\prisma-client-api\references\query-options.md", "Markdown", 0, 0, 0, 0, 0, 224, 0, 0, 0, 0, 0, 0, 0, 53, 277
+"c:\Users\DELL\Desktop\potohaze\backend\.windsurf\skills\prisma-client-api\references\raw-queries.md", "Markdown", 0, 0, 0, 0, 0, 146, 0, 0, 0, 0, 0, 0, 0, 53, 199
+"c:\Users\DELL\Desktop\potohaze\backend\.windsurf\skills\prisma-client-api\references\relations.md", "Markdown", 0, 0, 0, 0, 0, 259, 0, 0, 0, 0, 0, 0, 0, 50, 309
+"c:\Users\DELL\Desktop\potohaze\backend\.windsurf\skills\prisma-client-api\references\transactions.md", "Markdown", 0, 0, 0, 0, 0, 147, 0, 0, 0, 0, 0, 0, 0, 38, 185
+"c:\Users\DELL\Desktop\potohaze\backend\.windsurf\skills\prisma-compute\SKILL.md", "Skill", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 136, 0, 40, 176
+"c:\Users\DELL\Desktop\potohaze\backend\.windsurf\skills\prisma-compute\references\app-composer-setup.md", "Markdown", 0, 0, 0, 0, 0, 139, 0, 0, 0, 0, 0, 0, 0, 51, 190
+"c:\Users\DELL\Desktop\potohaze\backend\.windsurf\skills\prisma-compute\references\app-framework-builds.md", "Markdown", 0, 0, 0, 0, 0, 49, 0, 0, 0, 0, 0, 0, 0, 27, 76
+"c:\Users\DELL\Desktop\potohaze\backend\.windsurf\skills\prisma-compute\references\automation-create-prisma.md", "Markdown", 0, 0, 0, 0, 0, 62, 0, 0, 0, 0, 0, 0, 0, 28, 90
+"c:\Users\DELL\Desktop\potohaze\backend\.windsurf\skills\prisma-compute\references\automation-rest-api.md", "Markdown", 0, 0, 0, 0, 0, 67, 0, 0, 0, 0, 0, 0, 0, 33, 100
+"c:\Users\DELL\Desktop\potohaze\backend\.windsurf\skills\prisma-compute\references\cli-command-map.md", "Markdown", 0, 0, 0, 0, 0, 100, 0, 0, 0, 0, 0, 0, 0, 38, 138
+"c:\Users\DELL\Desktop\potohaze\backend\.windsurf\skills\prisma-compute\references\debug-deploy-failures.md", "Markdown", 0, 0, 0, 0, 0, 90, 0, 0, 0, 0, 0, 0, 0, 32, 122
+"c:\Users\DELL\Desktop\potohaze\backend\.windsurf\skills\prisma-compute\references\deploy-cli-and-ci.md", "Markdown", 0, 0, 0, 0, 0, 96, 0, 0, 0, 0, 0, 0, 0, 43, 139
+"c:\Users\DELL\Desktop\potohaze\backend\.windsurf\skills\prisma-compute\references\deploy-existing-app.md", "Markdown", 0, 0, 0, 0, 0, 122, 0, 0, 0, 0, 0, 0, 0, 38, 160
+"c:\Users\DELL\Desktop\potohaze\backend\.windsurf\skills\prisma-compute\references\deploy-on-push.md", "Markdown", 0, 0, 0, 0, 0, 71, 0, 0, 0, 0, 0, 0, 0, 31, 102
+"c:\Users\DELL\Desktop\potohaze\backend\.windsurf\skills\prisma-compute\references\ops-services-and-config.md", "Markdown", 0, 0, 0, 0, 0, 107, 0, 0, 0, 0, 0, 0, 0, 42, 149
+"c:\Users\DELL\Desktop\potohaze\backend\.windsurf\skills\prisma-compute\references\runtime-requirements.md", "Markdown", 0, 0, 0, 0, 0, 68, 0, 0, 0, 0, 0, 0, 0, 34, 102
+"c:\Users\DELL\Desktop\potohaze\backend\.windsurf\skills\prisma-database-setup\SKILL.md", "Skill", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 11, 0, 4, 15
+"c:\Users\DELL\Desktop\potohaze\backend\.windsurf\skills\prisma-driver-adapter-implementation\SKILL.md", "Skill", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 216, 0, 55, 271
+"c:\Users\DELL\Desktop\potohaze\backend\.windsurf\skills\prisma-mongodb-upgrade\SKILL.md", "Skill", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 76, 0, 22, 98
+"c:\Users\DELL\Desktop\potohaze\backend\.windsurf\skills\prisma-mongodb-upgrade\references\client-api-mapping.md", "Markdown", 0, 0, 0, 0, 0, 58, 0, 0, 0, 0, 0, 0, 0, 18, 76
+"c:\Users\DELL\Desktop\potohaze\backend\.windsurf\skills\prisma-mongodb-upgrade\references\decision-stay-or-migrate.md", "Markdown", 0, 0, 0, 0, 0, 63, 0, 0, 0, 0, 0, 0, 0, 24, 87
+"c:\Users\DELL\Desktop\potohaze\backend\.windsurf\skills\prisma-mongodb-upgrade\references\migrations-mapping.md", "Markdown", 0, 0, 0, 0, 0, 62, 0, 0, 0, 0, 0, 0, 0, 22, 84
+"c:\Users\DELL\Desktop\potohaze\backend\.windsurf\skills\prisma-mongodb-upgrade\references\schema-contract-mapping.md", "Markdown", 0, 0, 0, 0, 0, 48, 0, 0, 0, 0, 0, 0, 0, 18, 66
+"c:\Users\DELL\Desktop\potohaze\backend\.windsurf\skills\prisma-mongodb-upgrade\references\verify-cutover-checklist.md", "Markdown", 0, 0, 0, 0, 0, 48, 0, 0, 0, 0, 0, 0, 0, 13, 61
+"c:\Users\DELL\Desktop\potohaze\backend\.windsurf\skills\prisma-orm-setup\SKILL.md", "Skill", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 54, 0, 29, 83
+"c:\Users\DELL\Desktop\potohaze\backend\.windsurf\skills\prisma-orm-setup\references\v6-mongodb.md", "Markdown", 0, 0, 0, 0, 0, 69, 0, 0, 0, 0, 0, 0, 0, 34, 103
+"c:\Users\DELL\Desktop\potohaze\backend\.windsurf\skills\prisma-orm-setup\references\v7-client-setup.md", "Markdown", 0, 0, 0, 0, 0, 33, 0, 0, 0, 0, 0, 0, 0, 18, 51
+"c:\Users\DELL\Desktop\potohaze\backend\.windsurf\skills\prisma-orm-setup\references\v7-cockroachdb.md", "Markdown", 0, 0, 0, 0, 0, 65, 0, 0, 0, 0, 0, 0, 0, 30, 95
+"c:\Users\DELL\Desktop\potohaze\backend\.windsurf\skills\prisma-orm-setup\references\v7-mysql.md", "Markdown", 0, 0, 0, 0, 0, 92, 0, 0, 0, 0, 0, 0, 0, 41, 133
+"c:\Users\DELL\Desktop\potohaze\backend\.windsurf\skills\prisma-orm-setup\references\v7-postgresql.md", "Markdown", 0, 0, 0, 0, 0, 69, 0, 0, 0, 0, 0, 0, 0, 29, 98
+"c:\Users\DELL\Desktop\potohaze\backend\.windsurf\skills\prisma-orm-setup\references\v7-prisma-postgres.md", "Markdown", 0, 0, 0, 0, 0, 21, 0, 0, 0, 0, 0, 0, 0, 12, 33
+"c:\Users\DELL\Desktop\potohaze\backend\.windsurf\skills\prisma-orm-setup\references\v7-sqlite.md", "Markdown", 0, 0, 0, 0, 0, 79, 0, 0, 0, 0, 0, 0, 0, 36, 115
+"c:\Users\DELL\Desktop\potohaze\backend\.windsurf\skills\prisma-orm-setup\references\v7-sqlserver.md", "Markdown", 0, 0, 0, 0, 0, 71, 0, 0, 0, 0, 0, 0, 0, 31, 102
+"c:\Users\DELL\Desktop\potohaze\backend\.windsurf\skills\prisma-postgres-setup\SKILL.md", "Skill", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 31, 0, 17, 48
+"c:\Users\DELL\Desktop\potohaze\backend\.windsurf\skills\prisma-postgres-setup\references\operations.md", "Markdown", 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 0, 0, 0, 9, 21
+"c:\Users\DELL\Desktop\potohaze\backend\.windsurf\skills\prisma-postgres-setup\references\provisioning.md", "Markdown", 0, 0, 0, 0, 0, 28, 0, 0, 0, 0, 0, 0, 0, 16, 44
+"c:\Users\DELL\Desktop\potohaze\backend\.windsurf\skills\prisma-postgres-setup\references\vercel-marketplace.md", "Markdown", 0, 0, 0, 0, 0, 58, 0, 0, 0, 0, 0, 0, 0, 29, 87
+"c:\Users\DELL\Desktop\potohaze\backend\.windsurf\skills\prisma-postgres-upgrade\SKILL.md", "Skill", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 87, 0, 30, 117
+"c:\Users\DELL\Desktop\potohaze\backend\.windsurf\skills\prisma-postgres-upgrade\references\adopt-schema-and-migrations.md", "Markdown", 0, 0, 0, 0, 0, 61, 0, 0, 0, 0, 0, 0, 0, 19, 80
+"c:\Users\DELL\Desktop\potohaze\backend\.windsurf\skills\prisma-postgres-upgrade\references\client-api-mapping.md", "Markdown", 0, 0, 0, 0, 0, 68, 0, 0, 0, 0, 0, 0, 0, 23, 91
+"c:\Users\DELL\Desktop\potohaze\backend\.windsurf\skills\prisma-postgres-upgrade\references\verify-upgrade-checklist.md", "Markdown", 0, 0, 0, 0, 0, 46, 0, 0, 0, 0, 0, 0, 0, 16, 62
+"c:\Users\DELL\Desktop\potohaze\backend\.windsurf\skills\prisma-postgres\SKILL.md", "Skill", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 11, 0, 4, 15
+"c:\Users\DELL\Desktop\potohaze\backend\.windsurf\skills\prisma-upgrade-v7\SKILL.md", "Skill", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 197, 0, 63, 260
+"c:\Users\DELL\Desktop\potohaze\backend\.windsurf\skills\prisma-upgrade-v7\references\accelerate-users.md", "Markdown", 0, 0, 0, 0, 0, 108, 0, 0, 0, 0, 0, 0, 0, 44, 152
+"c:\Users\DELL\Desktop\potohaze\backend\.windsurf\skills\prisma-upgrade-v7\references\driver-adapters.md", "Markdown", 0, 0, 0, 0, 0, 196, 0, 0, 0, 0, 0, 0, 0, 72, 268
+"c:\Users\DELL\Desktop\potohaze\backend\.windsurf\skills\prisma-upgrade-v7\references\env-variables.md", "Markdown", 0, 0, 0, 0, 0, 113, 0, 0, 0, 0, 0, 0, 0, 49, 162
+"c:\Users\DELL\Desktop\potohaze\backend\.windsurf\skills\prisma-upgrade-v7\references\esm-support.md", "Markdown", 0, 0, 0, 0, 0, 93, 0, 0, 0, 0, 0, 0, 0, 36, 129
+"c:\Users\DELL\Desktop\potohaze\backend\.windsurf\skills\prisma-upgrade-v7\references\prisma-config.md", "Markdown", 0, 0, 0, 0, 0, 149, 0, 0, 0, 0, 0, 0, 0, 55, 204
+"c:\Users\DELL\Desktop\potohaze\backend\.windsurf\skills\prisma-upgrade-v7\references\removed-features.md", "Markdown", 0, 0, 0, 0, 0, 176, 0, 0, 0, 0, 0, 0, 0, 55, 231
+"c:\Users\DELL\Desktop\potohaze\backend\.windsurf\skills\prisma-upgrade-v7\references\schema-changes.md", "Markdown", 0, 0, 0, 0, 0, 121, 0, 0, 0, 0, 0, 0, 0, 44, 165
+"c:\Users\DELL\Desktop\potohaze\backend\docs\README.md", "Markdown", 0, 0, 0, 0, 0, 101, 0, 0, 0, 0, 0, 0, 0, 25, 126
+"c:\Users\DELL\Desktop\potohaze\backend\docs\admin\collage\create-template.md", "Markdown", 0, 0, 0, 0, 0, 24, 0, 0, 0, 0, 0, 0, 0, 10, 34
+"c:\Users\DELL\Desktop\potohaze\backend\docs\admin\collage\delete-template.md", "Markdown", 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 4, 8
+"c:\Users\DELL\Desktop\potohaze\backend\docs\admin\collage\get-template.md", "Markdown", 0, 0, 0, 0, 0, 23, 0, 0, 0, 0, 0, 0, 0, 6, 29
+"c:\Users\DELL\Desktop\potohaze\backend\docs\admin\collage\list-templates.md", "Markdown", 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 4, 10
+"c:\Users\DELL\Desktop\potohaze\backend\docs\admin\collage\update-template.md", "Markdown", 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 0, 0, 0, 9, 23
+"c:\Users\DELL\Desktop\potohaze\backend\docs\admin\compro\create-template.md", "Markdown", 0, 0, 0, 0, 0, 23, 0, 0, 0, 0, 0, 0, 0, 11, 34
+"c:\Users\DELL\Desktop\potohaze\backend\docs\admin\compro\delete-template.md", "Markdown", 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 0, 0, 0, 8, 20
+"c:\Users\DELL\Desktop\potohaze\backend\docs\admin\compro\get-template.md", "Markdown", 0, 0, 0, 0, 0, 21, 0, 0, 0, 0, 0, 0, 0, 6, 27
+"c:\Users\DELL\Desktop\potohaze\backend\docs\admin\compro\list-templates.md", "Markdown", 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 5, 11
+"c:\Users\DELL\Desktop\potohaze\backend\docs\admin\compro\update-template.md", "Markdown", 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 0, 0, 0, 10, 24
+"c:\Users\DELL\Desktop\potohaze\backend\docs\admin\stats\stats.md", "Markdown", 0, 0, 0, 0, 0, 36, 0, 0, 0, 0, 0, 0, 0, 15, 51
+"c:\Users\DELL\Desktop\potohaze\backend\docs\admin\user\list-users.md", "Markdown", 0, 0, 0, 0, 0, 45, 0, 0, 0, 0, 0, 0, 0, 18, 63
+"c:\Users\DELL\Desktop\potohaze\backend\docs\admin\user\update-user-status.md", "Markdown", 0, 0, 0, 0, 0, 48, 0, 0, 0, 0, 0, 0, 0, 19, 67
+"c:\Users\DELL\Desktop\potohaze\backend\docs\auth\auto-refresh.md", "Markdown", 0, 0, 0, 0, 0, 74, 0, 0, 0, 0, 0, 0, 0, 20, 94
+"c:\Users\DELL\Desktop\potohaze\backend\docs\auth\confirm-email-change.md", "Markdown", 0, 0, 0, 0, 0, 33, 0, 0, 0, 0, 0, 0, 0, 15, 48
+"c:\Users\DELL\Desktop\potohaze\backend\docs\auth\cookie-session.md", "Markdown", 0, 0, 0, 0, 0, 81, 0, 0, 0, 0, 0, 0, 0, 34, 115
+"c:\Users\DELL\Desktop\potohaze\backend\docs\auth\forgot-pasword.md", "Markdown", 0, 0, 0, 0, 0, 37, 0, 0, 0, 0, 0, 0, 0, 12, 49
+"c:\Users\DELL\Desktop\potohaze\backend\docs\auth\google-login.md", "Markdown", 0, 0, 0, 0, 0, 36, 0, 0, 0, 0, 0, 0, 0, 12, 48
+"c:\Users\DELL\Desktop\potohaze\backend\docs\auth\google-once.md", "Markdown", 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 0, 0, 0, 6, 18
+"c:\Users\DELL\Desktop\potohaze\backend\docs\auth\google-overview.md", "Markdown", 0, 0, 0, 0, 0, 103, 0, 0, 0, 0, 0, 0, 0, 29, 132
+"c:\Users\DELL\Desktop\potohaze\backend\docs\auth\login.md", "Markdown", 0, 0, 0, 0, 0, 50, 0, 0, 0, 0, 0, 0, 0, 16, 66
+"c:\Users\DELL\Desktop\potohaze\backend\docs\auth\logout.md", "Markdown", 0, 0, 0, 0, 0, 23, 0, 0, 0, 0, 0, 0, 0, 15, 38
+"c:\Users\DELL\Desktop\potohaze\backend\docs\auth\register.md", "Markdown", 0, 0, 0, 0, 0, 45, 0, 0, 0, 0, 0, 0, 0, 15, 60
+"c:\Users\DELL\Desktop\potohaze\backend\docs\auth\resend-verification.md", "Markdown", 0, 0, 0, 0, 0, 33, 0, 0, 0, 0, 0, 0, 0, 15, 48
+"c:\Users\DELL\Desktop\potohaze\backend\docs\auth\reset-password.md", "Markdown", 0, 0, 0, 0, 0, 35, 0, 0, 0, 0, 0, 0, 0, 14, 49
+"c:\Users\DELL\Desktop\potohaze\backend\docs\auth\update-me.md", "Markdown", 0, 0, 0, 0, 0, 46, 0, 0, 0, 0, 0, 0, 0, 17, 63
+"c:\Users\DELL\Desktop\potohaze\backend\docs\public\compro\get-profile.md", "Markdown", 0, 0, 0, 0, 0, 24, 0, 0, 0, 0, 0, 0, 0, 10, 34
+"c:\Users\DELL\Desktop\potohaze\backend\docs\public\subscription\midtrans-notification.md", "Markdown", 0, 0, 0, 0, 0, 32, 0, 0, 0, 0, 0, 0, 0, 12, 44
+"c:\Users\DELL\Desktop\potohaze\backend\docs\public\tracking\get-public-tracking.md", "Markdown", 0, 0, 0, 0, 0, 78, 0, 0, 0, 0, 0, 0, 0, 6, 84
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\additional-cost\create-additional-cost.md", "Markdown", 0, 0, 0, 0, 0, 23, 0, 0, 0, 0, 0, 0, 0, 14, 37
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\additional-cost\delete-additional-cost.md", "Markdown", 0, 0, 0, 0, 0, 19, 0, 0, 0, 0, 0, 0, 0, 13, 32
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\additional-cost\list-additional-costs.md", "Markdown", 0, 0, 0, 0, 0, 25, 0, 0, 0, 0, 0, 0, 0, 14, 39
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\additional-cost\update-additional-cost.md", "Markdown", 0, 0, 0, 0, 0, 23, 0, 0, 0, 0, 0, 0, 0, 14, 37
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\bank-account\create-bank-account.md", "Markdown", 0, 0, 0, 0, 0, 22, 0, 0, 0, 0, 0, 0, 0, 11, 33
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\bank-account\delete-bank-account.md", "Markdown", 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 0, 0, 0, 10, 24
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\bank-account\list-bank-accounts.md", "Markdown", 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 0, 0, 0, 8, 18
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\bank-account\overview.md", "Markdown", 0, 0, 0, 0, 0, 33, 0, 0, 0, 0, 0, 0, 0, 10, 43
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\bank-account\update-bank-account.md", "Markdown", 0, 0, 0, 0, 0, 17, 0, 0, 0, 0, 0, 0, 0, 11, 28
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\booking\add-booking-cost.md", "Markdown", 0, 0, 0, 0, 0, 30, 0, 0, 0, 0, 0, 0, 0, 13, 43
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\booking\booking-workflows.md", "Markdown", 0, 0, 0, 0, 0, 35, 0, 0, 0, 0, 0, 0, 0, 14, 49
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\booking\create-booking.md", "Markdown", 0, 0, 0, 0, 0, 97, 0, 0, 0, 0, 0, 0, 0, 23, 120
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\booking\create-payment.md", "Markdown", 0, 0, 0, 0, 0, 46, 0, 0, 0, 0, 0, 0, 0, 12, 58
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\booking\delete-booking-cost.md", "Markdown", 0, 0, 0, 0, 0, 18, 0, 0, 0, 0, 0, 0, 0, 11, 29
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\booking\delete-booking.md", "Markdown", 0, 0, 0, 0, 0, 21, 0, 0, 0, 0, 0, 0, 0, 13, 34
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\booking\delete-payment.md", "Markdown", 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 0, 0, 0, 8, 21
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\booking\dp-amount.md", "Markdown", 0, 0, 0, 0, 0, 46, 0, 0, 0, 0, 0, 0, 0, 18, 64
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\booking\get-booking.md", "Markdown", 0, 0, 0, 0, 0, 16, 0, 0, 0, 0, 0, 0, 0, 11, 27
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\booking\list-bookings.md", "Markdown", 0, 0, 0, 0, 0, 66, 0, 0, 0, 0, 0, 0, 0, 25, 91
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\booking\list-payments.md", "Markdown", 0, 0, 0, 0, 0, 41, 0, 0, 0, 0, 0, 0, 0, 8, 49
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\booking\overview.md", "Markdown", 0, 0, 0, 0, 0, 135, 0, 0, 0, 0, 0, 0, 0, 16, 151
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\booking\payment-overview.md", "Markdown", 0, 0, 0, 0, 0, 66, 0, 0, 0, 0, 0, 0, 0, 16, 82
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\booking\update-booking-cost.md", "Markdown", 0, 0, 0, 0, 0, 27, 0, 0, 0, 0, 0, 0, 0, 14, 41
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\booking\update-booking.md", "Markdown", 0, 0, 0, 0, 0, 46, 0, 0, 0, 0, 0, 0, 0, 16, 62
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\booking\update-payment.md", "Markdown", 0, 0, 0, 0, 0, 23, 0, 0, 0, 0, 0, 0, 0, 10, 33
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\business\delete-logo.md", "Markdown", 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 0, 0, 0, 8, 20
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\business\get-business.md", "Markdown", 0, 0, 0, 0, 0, 23, 0, 0, 0, 0, 0, 0, 0, 8, 31
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\business\overview.md", "Markdown", 0, 0, 0, 0, 0, 40, 0, 0, 0, 0, 0, 0, 0, 15, 55
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\business\update-business.md", "Markdown", 0, 0, 0, 0, 0, 42, 0, 0, 0, 0, 0, 0, 0, 15, 57
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\business\upload-logo.md", "Markdown", 0, 0, 0, 0, 0, 30, 0, 0, 0, 0, 0, 0, 0, 14, 44
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\calendar\get.md", "Markdown", 0, 0, 0, 0, 0, 85, 0, 0, 0, 0, 0, 0, 0, 21, 106
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\chat-template\admin-create-chat-template.md", "Markdown", 0, 0, 0, 0, 0, 18, 0, 0, 0, 0, 0, 0, 0, 11, 29
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\chat-template\admin-delete-chat-template.md", "Markdown", 0, 0, 0, 0, 0, 15, 0, 0, 0, 0, 0, 0, 0, 10, 25
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\chat-template\admin-get-chat-template.md", "Markdown", 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 0, 0, 0, 9, 23
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\chat-template\admin-list-chat-templates.md", "Markdown", 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 0, 0, 0, 10, 24
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\chat-template\admin-update-chat-template.md", "Markdown", 0, 0, 0, 0, 0, 16, 0, 0, 0, 0, 0, 0, 0, 10, 26
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\chat-template\create-chat-template.md", "Markdown", 0, 0, 0, 0, 0, 29, 0, 0, 0, 0, 0, 0, 0, 12, 41
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\chat-template\delete-chat-template.md", "Markdown", 0, 0, 0, 0, 0, 15, 0, 0, 0, 0, 0, 0, 0, 10, 25
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\chat-template\get-chat-template.md", "Markdown", 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 0, 0, 0, 10, 23
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\chat-template\list-chat-templates.md", "Markdown", 0, 0, 0, 0, 0, 16, 0, 0, 0, 0, 0, 0, 0, 12, 28
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\chat-template\overview.md", "Markdown", 0, 0, 0, 0, 0, 54, 0, 0, 0, 0, 0, 0, 0, 14, 68
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\chat-template\placeholders.md", "Markdown", 0, 0, 0, 0, 0, 81, 0, 0, 0, 0, 0, 0, 0, 15, 96
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\chat-template\render-chat-template.md", "Markdown", 0, 0, 0, 0, 0, 52, 0, 0, 0, 0, 0, 0, 0, 17, 69
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\chat-template\update-chat-template.md", "Markdown", 0, 0, 0, 0, 0, 20, 0, 0, 0, 0, 0, 0, 0, 12, 32
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\checklist\booking\add.md", "Markdown", 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 0, 0, 0, 7, 16
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\checklist\booking\apply-template.md", "Markdown", 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 0, 0, 0, 7, 20
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\checklist\booking\delete.md", "Markdown", 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 0, 5, 10
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\checklist\booking\list.md", "Markdown", 0, 0, 0, 0, 0, 27, 0, 0, 0, 0, 0, 0, 0, 5, 32
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\checklist\booking\reorder.md", "Markdown", 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 0, 6, 14
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\checklist\booking\update.md", "Markdown", 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 0, 0, 0, 7, 17
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\checklist\overview.md", "Markdown", 0, 0, 0, 0, 0, 61, 0, 0, 0, 0, 0, 0, 0, 20, 81
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\checklist\template\add.md", "Markdown", 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 0, 0, 0, 7, 16
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\checklist\template\delete.md", "Markdown", 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 4, 8
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\checklist\template\list.md", "Markdown", 0, 0, 0, 0, 0, 11, 0, 0, 0, 0, 0, 0, 0, 4, 15
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\checklist\template\reorder.md", "Markdown", 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 0, 6, 14
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\checklist\template\update.md", "Markdown", 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 0, 6, 14
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\collage\get-template.md", "Markdown", 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 4, 8
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\collage\list-templates.md", "Markdown", 0, 0, 0, 0, 0, 23, 0, 0, 0, 0, 0, 0, 0, 6, 29
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\compro\create-profile.md", "Markdown", 0, 0, 0, 0, 0, 29, 0, 0, 0, 0, 0, 0, 0, 10, 39
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\compro\delete-asset.md", "Markdown", 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 0, 0, 0, 6, 15
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\compro\delete-profile.md", "Markdown", 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 5, 9
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\compro\get-profile.md", "Markdown", 0, 0, 0, 0, 0, 18, 0, 0, 0, 0, 0, 0, 0, 6, 24
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\compro\get-template.md", "Markdown", 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 0, 7, 15
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\compro\list-assets.md", "Markdown", 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 5, 11
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\compro\list-templates.md", "Markdown", 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 0, 0, 0, 6, 15
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\compro\publish-profile.md", "Markdown", 0, 0, 0, 0, 0, 11, 0, 0, 0, 0, 0, 0, 0, 9, 20
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\compro\unpublish-profile.md", "Markdown", 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 5, 9
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\compro\update-profile.md", "Markdown", 0, 0, 0, 0, 0, 18, 0, 0, 0, 0, 0, 0, 0, 10, 28
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\compro\upload-asset.md", "Markdown", 0, 0, 0, 0, 0, 21, 0, 0, 0, 0, 0, 0, 0, 10, 31
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\customer\create.md", "Markdown", 0, 0, 0, 0, 0, 18, 0, 0, 0, 0, 0, 0, 0, 7, 25
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\customer\delete.md", "Markdown", 0, 0, 0, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, 5, 12
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\customer\detail.md", "Markdown", 0, 0, 0, 0, 0, 26, 0, 0, 0, 0, 0, 0, 0, 5, 31
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\customer\list.md", "Markdown", 0, 0, 0, 0, 0, 42, 0, 0, 0, 0, 0, 0, 0, 12, 54
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\customer\overview.md", "Markdown", 0, 0, 0, 0, 0, 45, 0, 0, 0, 0, 0, 0, 0, 13, 58
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\customer\sources.md", "Markdown", 0, 0, 0, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, 5, 12
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\customer\update.md", "Markdown", 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 0, 6, 14
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\dashboard\get-dashboard.md", "Markdown", 0, 0, 0, 0, 0, 122, 0, 0, 0, 0, 0, 0, 0, 20, 142
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\gallery\delete-gallery.md", "Markdown", 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 0, 6, 14
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\gallery\get-gallery.md", "Markdown", 0, 0, 0, 0, 0, 29, 0, 0, 0, 0, 0, 0, 0, 6, 35
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\gallery\overview.md", "Markdown", 0, 0, 0, 0, 0, 86, 0, 0, 0, 0, 0, 0, 0, 23, 109
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\gallery\save-gallery.md", "Markdown", 0, 0, 0, 0, 0, 27, 0, 0, 0, 0, 0, 0, 0, 14, 41
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\gallery\selection.md", "Markdown", 0, 0, 0, 0, 0, 49, 0, 0, 0, 0, 0, 0, 0, 14, 63
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\gallery\send-gallery.md", "Markdown", 0, 0, 0, 0, 0, 19, 0, 0, 0, 0, 0, 0, 0, 8, 27
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\general\collage\example-template-grid-polos.json", "JSON", 0, 0, 0, 63, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 63
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\general\collage\example-template-wisuda.json", "JSON", 0, 0, 0, 142, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 142
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\general\collage\overview.md", "Markdown", 0, 0, 0, 0, 0, 72, 0, 0, 0, 0, 0, 0, 0, 20, 92
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\general\collage\template-format.md", "Markdown", 0, 0, 0, 0, 0, 80, 0, 0, 0, 0, 0, 0, 0, 30, 110
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\general\compro\example-template-minimalis.json", "JSON", 0, 0, 0, 156, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 157
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\general\compro\overview.md", "Markdown", 0, 0, 0, 0, 0, 95, 0, 0, 0, 0, 0, 0, 0, 29, 124
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\general\compro\template-schema.md", "Markdown", 0, 0, 0, 0, 0, 139, 0, 0, 0, 0, 0, 0, 0, 21, 160
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\general\datetime-timezone.md", "Markdown", 0, 0, 0, 0, 0, 38, 0, 0, 0, 0, 0, 0, 0, 19, 57
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\invoice\get-invoice.md", "Markdown", 0, 0, 0, 0, 0, 126, 0, 0, 0, 0, 0, 0, 0, 21, 147
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\invoice\overview.md", "Markdown", 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 0, 0, 0, 5, 17
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\modal\booking\add.md", "Markdown", 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 0, 0, 0, 7, 17
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\modal\booking\apply-template.md", "Markdown", 0, 0, 0, 0, 0, 15, 0, 0, 0, 0, 0, 0, 0, 7, 22
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\modal\booking\delete.md", "Markdown", 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 4, 8
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\modal\booking\list.md", "Markdown", 0, 0, 0, 0, 0, 17, 0, 0, 0, 0, 0, 0, 0, 7, 24
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\modal\booking\reorder.md", "Markdown", 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 0, 6, 14
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\modal\booking\update.md", "Markdown", 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 0, 0, 0, 6, 15
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\modal\overview.md", "Markdown", 0, 0, 0, 0, 0, 59, 0, 0, 0, 0, 0, 0, 0, 20, 79
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\modal\template\add.md", "Markdown", 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 0, 0, 0, 7, 17
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\modal\template\delete.md", "Markdown", 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 0, 5, 10
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\modal\template\list.md", "Markdown", 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 0, 0, 0, 5, 17
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\modal\template\reorder.md", "Markdown", 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 0, 6, 14
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\modal\template\update.md", "Markdown", 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 0, 0, 0, 6, 15
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\package\create-package.md", "Markdown", 0, 0, 0, 0, 0, 46, 0, 0, 0, 0, 0, 0, 0, 18, 64
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\package\delete-package.md", "Markdown", 0, 0, 0, 0, 0, 18, 0, 0, 0, 0, 0, 0, 0, 13, 31
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\package\get-package.md", "Markdown", 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 0, 0, 0, 10, 23
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\package\list-packages.md", "Markdown", 0, 0, 0, 0, 0, 21, 0, 0, 0, 0, 0, 0, 0, 14, 35
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\package\update-package.md", "Markdown", 0, 0, 0, 0, 0, 36, 0, 0, 0, 0, 0, 0, 0, 17, 53
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\pipeline\get-pipeline.md", "Markdown", 0, 0, 0, 0, 0, 45, 0, 0, 0, 0, 0, 0, 0, 10, 55
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\pipeline\move-booking.md", "Markdown", 0, 0, 0, 0, 0, 47, 0, 0, 0, 0, 0, 0, 0, 16, 63
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\pipeline\overview.md", "Markdown", 0, 0, 0, 0, 0, 48, 0, 0, 0, 0, 0, 0, 0, 21, 69
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\plan\quota.md", "Markdown", 0, 0, 0, 0, 0, 37, 0, 0, 0, 0, 0, 0, 0, 20, 57
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\profile\change-email.md", "Markdown", 0, 0, 0, 0, 0, 35, 0, 0, 0, 0, 0, 0, 0, 15, 50
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\profile\change-password.md", "Markdown", 0, 0, 0, 0, 0, 32, 0, 0, 0, 0, 0, 0, 0, 13, 45
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\profile\delete-avatar.md", "Markdown", 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 0, 0, 0, 7, 16
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\profile\me.md", "Markdown", 0, 0, 0, 0, 0, 33, 0, 0, 0, 0, 0, 0, 0, 14, 47
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\profile\overview.md", "Markdown", 0, 0, 0, 0, 0, 22, 0, 0, 0, 0, 0, 0, 0, 11, 33
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\profile\update-me.md", "Markdown", 0, 0, 0, 0, 0, 25, 0, 0, 0, 0, 0, 0, 0, 14, 39
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\profile\upload-avatar.md", "Markdown", 0, 0, 0, 0, 0, 31, 0, 0, 0, 0, 0, 0, 0, 12, 43
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\subscription\checkout.md", "Markdown", 0, 0, 0, 0, 0, 40, 0, 0, 0, 0, 0, 0, 0, 14, 54
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\subscription\get-order.md", "Markdown", 0, 0, 0, 0, 0, 48, 0, 0, 0, 0, 0, 0, 0, 12, 60
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\subscription\get-plans.md", "Markdown", 0, 0, 0, 0, 0, 33, 0, 0, 0, 0, 0, 0, 0, 9, 42
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\subscription\get-subscription.md", "Markdown", 0, 0, 0, 0, 0, 63, 0, 0, 0, 0, 0, 0, 0, 20, 83
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\subscription\list-orders.md", "Markdown", 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 6, 12
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\subscription\overview.md", "Markdown", 0, 0, 0, 0, 0, 76, 0, 0, 0, 0, 0, 0, 0, 22, 98
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\subscription\start-trial.md", "Markdown", 0, 0, 0, 0, 0, 28, 0, 0, 0, 0, 0, 0, 0, 13, 41
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\tracking\get-tracking.md", "Markdown", 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 0, 6, 14
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\tracking\overview.md", "Markdown", 0, 0, 0, 0, 0, 26, 0, 0, 0, 0, 0, 0, 0, 13, 39
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\tracking\regenerate-tracking.md", "Markdown", 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 0, 6, 14
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\tracking\set-tracking.md", "Markdown", 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 0, 0, 0, 9, 22
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\workflow\create-workflow.md", "Markdown", 0, 0, 0, 0, 0, 17, 0, 0, 0, 0, 0, 0, 0, 9, 26
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\workflow\delete-workflow.md", "Markdown", 0, 0, 0, 0, 0, 17, 0, 0, 0, 0, 0, 0, 0, 10, 27
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\workflow\list-workflows.md", "Markdown", 0, 0, 0, 0, 0, 11, 0, 0, 0, 0, 0, 0, 0, 4, 15
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\workflow\overview.md", "Markdown", 0, 0, 0, 0, 0, 39, 0, 0, 0, 0, 0, 0, 0, 10, 49
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\workflow\reorder-workflows.md", "Markdown", 0, 0, 0, 0, 0, 16, 0, 0, 0, 0, 0, 0, 0, 10, 26
+"c:\Users\DELL\Desktop\potohaze\backend\docs\user\workflow\update-workflow.md", "Markdown", 0, 0, 0, 0, 0, 16, 0, 0, 0, 0, 0, 0, 0, 8, 24
+"c:\Users\DELL\Desktop\potohaze\backend\package-lock.json", "JSON", 0, 0, 0, 3644, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 3645
+"c:\Users\DELL\Desktop\potohaze\backend\package.json", "JSON", 0, 0, 0, 31, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 32
+"c:\Users\DELL\Desktop\potohaze\backend\prisma7.config.ts", "TypeScript", 0, 0, 0, 0, 0, 0, 0, 11, 0, 0, 0, 0, 2, 2, 15
+"c:\Users\DELL\Desktop\potohaze\backend\prisma\migrations\20261124051151_user_table\migration.sql", "MS SQL", 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 0, 0, 2, 3, 13
+"c:\Users\DELL\Desktop\potohaze\backend\prisma\migrations\20261124065029_rename_field_email\migration.sql", "MS SQL", 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 9, 3, 18
+"c:\Users\DELL\Desktop\potohaze\backend\prisma\migrations\20261124133712_add_role\migration.sql", "MS SQL", 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 0, 0, 3, 3, 14
+"c:\Users\DELL\Desktop\potohaze\backend\prisma\migrations\20261125084101_booking_workflow_package_user\migration.sql", "MS SQL", 0, 0, 0, 0, 0, 0, 0, 0, 0, 128, 0, 0, 63, 50, 241
+"c:\Users\DELL\Desktop\potohaze\backend\prisma\migrations\20261126131647_compro\migration.sql", "MS SQL", 0, 0, 0, 0, 0, 0, 0, 0, 0, 46, 0, 0, 12, 15, 73
+"c:\Users\DELL\Desktop\potohaze\backend\prisma\migrations\20261128112838_checklist\migration.sql", "MS SQL", 0, 0, 0, 0, 0, 0, 0, 0, 0, 22, 0, 0, 6, 8, 36
+"c:\Users\DELL\Desktop\potohaze\backend\prisma\migrations\20261129050513_booking_tracking\migration.sql", "MS SQL", 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 0, 8, 2, 13
+"c:\Users\DELL\Desktop\potohaze\backend\prisma\migrations\20261129102658_customers\migration.sql", "MS SQL", 0, 0, 0, 0, 0, 0, 0, 0, 0, 22, 0, 0, 8, 9, 39
+"c:\Users\DELL\Desktop\potohaze\backend\prisma\migrations\20261130003833_user_timezone\migration.sql", "MS SQL", 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 1, 3
+"c:\Users\DELL\Desktop\potohaze\backend\prisma\migrations\20261130025350_booking_gallery\migration.sql", "MS SQL", 0, 0, 0, 0, 0, 0, 0, 0, 0, 15, 0, 0, 10, 5, 30
+"c:\Users\DELL\Desktop\potohaze\backend\prisma\migrations\20261130151636_gallery_selection\migration.sql", "MS SQL", 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 0, 1, 1, 5
+"c:\Users\DELL\Desktop\potohaze\backend\prisma\migrations\20261130160000_user_avatar\migration.sql", "MS SQL", 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 1, 1, 4
+"c:\Users\DELL\Desktop\potohaze\backend\prisma\migrations\20261130160156_business\migration.sql", "MS SQL", 0, 0, 0, 0, 0, 0, 0, 0, 0, 17, 0, 0, 3, 4, 24
+"c:\Users\DELL\Desktop\potohaze\backend\prisma\migrations\20261201071951_collage_templates\migration.sql", "MS SQL", 0, 0, 0, 0, 0, 0, 0, 0, 0, 17, 0, 0, 3, 4, 24
+"c:\Users\DELL\Desktop\potohaze\backend\prisma\migrations\20261201073633_compro_pro_required\migration.sql", "MS SQL", 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 1, 3
+"c:\Users\DELL\Desktop\potohaze\backend\prisma\migrations\20261201081211_package_tag\migration.sql", "MS SQL", 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 1, 1, 6
+"c:\Users\DELL\Desktop\potohaze\backend\prisma\migrations\20261202043411_chat_templates_bank_accounts_dp\migration.sql", "MS SQL", 0, 0, 0, 0, 0, 0, 0, 0, 0, 28, 0, 0, 7, 9, 44
+"c:\Users\DELL\Desktop\potohaze\backend\prisma\migrations\20261203131544_add_modal\migration.sql", "MS SQL", 0, 0, 0, 0, 0, 0, 0, 0, 0, 22, 0, 0, 6, 8, 36
+"c:\Users\DELL\Desktop\potohaze\backend\prisma\migrations\migration_lock.toml", "TOML", 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 2, 1, 4
+"c:\Users\DELL\Desktop\potohaze\backend\prisma\schema.prisma", "Prisma", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 378, 0, 25, 73, 476
+"c:\Users\DELL\Desktop\potohaze\backend\skills-lock.json", "JSON", 0, 0, 0, 71, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 72
+"c:\Users\DELL\Desktop\potohaze\backend\src\application\logging.js", "JavaScript", 17, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 4, 24
+"c:\Users\DELL\Desktop\potohaze\backend\src\application\supabase.js", "JavaScript", 27, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 4, 33
+"c:\Users\DELL\Desktop\potohaze\backend\src\application\web.js", "JavaScript", 23, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 26
+"c:\Users\DELL\Desktop\potohaze\backend\src\config\billing.js", "JavaScript", 25, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 13, 9, 47
+"c:\Users\DELL\Desktop\potohaze\backend\src\config\business.js", "JavaScript", 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 7
+"c:\Users\DELL\Desktop\potohaze\backend\src\config\chat-template.js", "JavaScript", 40, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 4, 47
+"c:\Users\DELL\Desktop\potohaze\backend\src\config\checklist.js", "JavaScript", 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2
+"c:\Users\DELL\Desktop\potohaze\backend\src\config\collage.js", "JavaScript", 10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 13
+"c:\Users\DELL\Desktop\potohaze\backend\src\config\compro.js", "JavaScript", 13, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 6, 22
+"c:\Users\DELL\Desktop\potohaze\backend\src\config\customer.js", "JavaScript", 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 3, 9
+"c:\Users\DELL\Desktop\potohaze\backend\src\config\dashboard.js", "JavaScript", 10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 6, 24
+"c:\Users\DELL\Desktop\potohaze\backend\src\config\gallery.js", "JavaScript", 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 3, 10
+"c:\Users\DELL\Desktop\potohaze\backend\src\config\modal.js", "JavaScript", 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 3
+"c:\Users\DELL\Desktop\potohaze\backend\src\config\package.js", "JavaScript", 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 1, 5
+"c:\Users\DELL\Desktop\potohaze\backend\src\config\pipeline.js", "JavaScript", 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 4, 16
+"c:\Users\DELL\Desktop\potohaze\backend\src\config\plan-quota.js", "JavaScript", 36, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 14, 3, 53
+"c:\Users\DELL\Desktop\potohaze\backend\src\config\plan.js", "JavaScript", 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 5
+"c:\Users\DELL\Desktop\potohaze\backend\src\config\profile.js", "JavaScript", 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 4, 11
+"c:\Users\DELL\Desktop\potohaze\backend\src\config\tracking.js", "JavaScript", 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 4, 13
+"c:\Users\DELL\Desktop\potohaze\backend\src\controller\admin\chat-template-controller.js", "JavaScript", 17, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 21
+"c:\Users\DELL\Desktop\potohaze\backend\src\controller\admin\collage-template-controller.js", "JavaScript", 17, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 21
+"c:\Users\DELL\Desktop\potohaze\backend\src\controller\admin\compro-template-controller.js", "JavaScript", 39, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 46
+"c:\Users\DELL\Desktop\potohaze\backend\src\controller\admin\stats-controller.js", "JavaScript", 10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 12
+"c:\Users\DELL\Desktop\potohaze\backend\src\controller\admin\user-controller.js", "JavaScript", 24, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 28
+"c:\Users\DELL\Desktop\potohaze\backend\src\controller\auth\auth-controller.js", "JavaScript", 93, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 9, 104
+"c:\Users\DELL\Desktop\potohaze\backend\src\controller\auth\email-change-controller.js", "JavaScript", 11, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 14
+"c:\Users\DELL\Desktop\potohaze\backend\src\controller\auth\google-controller.js", "JavaScript", 35, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 7, 43
+"c:\Users\DELL\Desktop\potohaze\backend\src\controller\auth\verify-email-controller.js", "JavaScript", 15, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 18
+"c:\Users\DELL\Desktop\potohaze\backend\src\controller\public\company-profile-controller.js", "JavaScript", 11, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 3, 15
+"c:\Users\DELL\Desktop\potohaze\backend\src\controller\public\gallery-selection-controller.js", "JavaScript", 13, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 16
+"c:\Users\DELL\Desktop\potohaze\backend\src\controller\public\midtrans-controller.js", "JavaScript", 9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 12
+"c:\Users\DELL\Desktop\potohaze\backend\src\controller\public\tracking-controller.js", "JavaScript", 13, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 3, 17
+"c:\Users\DELL\Desktop\potohaze\backend\src\controller\test-controller.js", "JavaScript", 14, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 16
+"c:\Users\DELL\Desktop\potohaze\backend\src\controller\user\additional-cost-controller.js", "JavaScript", 42, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 48
+"c:\Users\DELL\Desktop\potohaze\backend\src\controller\user\bank-account-controller.js", "JavaScript", 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 20
+"c:\Users\DELL\Desktop\potohaze\backend\src\controller\user\booking-additional-cost-controller.js", "JavaScript", 40, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 45
+"c:\Users\DELL\Desktop\potohaze\backend\src\controller\user\booking-checklist-controller.js", "JavaScript", 19, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 23
+"c:\Users\DELL\Desktop\potohaze\backend\src\controller\user\booking-controller.js", "JavaScript", 53, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 60
+"c:\Users\DELL\Desktop\potohaze\backend\src\controller\user\booking-gallery-controller.js", "JavaScript", 33, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 39
+"c:\Users\DELL\Desktop\potohaze\backend\src\controller\user\booking-modal-controller.js", "JavaScript", 19, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 23
+"c:\Users\DELL\Desktop\potohaze\backend\src\controller\user\booking-payment-controller.js", "JavaScript", 51, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 57
+"c:\Users\DELL\Desktop\potohaze\backend\src\controller\user\booking-tracking-controller.js", "JavaScript", 28, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 33
+"c:\Users\DELL\Desktop\potohaze\backend\src\controller\user\booking-workflow-controller.js", "JavaScript", 27, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 31
+"c:\Users\DELL\Desktop\potohaze\backend\src\controller\user\business-controller.js", "JavaScript", 13, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 17
+"c:\Users\DELL\Desktop\potohaze\backend\src\controller\user\calendar-controller.js", "JavaScript", 12, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 15
+"c:\Users\DELL\Desktop\potohaze\backend\src\controller\user\chat-render-controller.js", "JavaScript", 15, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 18
+"c:\Users\DELL\Desktop\potohaze\backend\src\controller\user\chat-template-controller.js", "JavaScript", 18, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 22
+"c:\Users\DELL\Desktop\potohaze\backend\src\controller\user\checklist-template-controller.js", "JavaScript", 39, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 46
+"c:\Users\DELL\Desktop\potohaze\backend\src\controller\user\collage-template-controller.js", "JavaScript", 11, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 15
+"c:\Users\DELL\Desktop\potohaze\backend\src\controller\user\company-profile-controller.js", "JavaScript", 21, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 25
+"c:\Users\DELL\Desktop\potohaze\backend\src\controller\user\compro-asset-controller.js", "JavaScript", 24, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 29
+"c:\Users\DELL\Desktop\potohaze\backend\src\controller\user\customer-controller.js", "JavaScript", 47, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 55
+"c:\Users\DELL\Desktop\potohaze\backend\src\controller\user\dashboard-controller.js", "JavaScript", 11, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 14
+"c:\Users\DELL\Desktop\potohaze\backend\src\controller\user\invoice-controller.js", "JavaScript", 14, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 17
+"c:\Users\DELL\Desktop\potohaze\backend\src\controller\user\modal-template-controller.js", "JavaScript", 39, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 46
+"c:\Users\DELL\Desktop\potohaze\backend\src\controller\user\package-controller.js", "JavaScript", 53, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 60
+"c:\Users\DELL\Desktop\potohaze\backend\src\controller\user\pipeline-controller.js", "JavaScript", 21, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 25
+"c:\Users\DELL\Desktop\potohaze\backend\src\controller\user\profile-controller.js", "JavaScript", 14, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 18
+"c:\Users\DELL\Desktop\potohaze\backend\src\controller\user\subscription-controller.js", "JavaScript", 23, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 5, 29
+"c:\Users\DELL\Desktop\potohaze\backend\src\controller\user\workflow-controller.js", "JavaScript", 54, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 61
+"c:\Users\DELL\Desktop\potohaze\backend\src\error\response-error.js", "JavaScript", 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 10
+"c:\Users\DELL\Desktop\potohaze\backend\src\lib\auth-cookies.js", "JavaScript", 25, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 5, 32
+"c:\Users\DELL\Desktop\potohaze\backend\src\lib\booking-completion.js", "JavaScript", 33, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 11, 8, 52
+"c:\Users\DELL\Desktop\potohaze\backend\src\lib\booking-total.js", "JavaScript", 19, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 5, 26
+"c:\Users\DELL\Desktop\potohaze\backend\src\lib\business-normalize.js", "JavaScript", 44, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 6, 57
+"c:\Users\DELL\Desktop\potohaze\backend\src\lib\chat-template-render.js", "JavaScript", 75, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 22, 104
+"c:\Users\DELL\Desktop\potohaze\backend\src\lib\chat-template-rules.js", "JavaScript", 22, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 4, 28
+"c:\Users\DELL\Desktop\potohaze\backend\src\lib\collage-schema.js", "JavaScript", 183, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 19, 32, 234
+"c:\Users\DELL\Desktop\potohaze\backend\src\lib\compro-assets.js", "JavaScript", 29, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 6, 39
+"c:\Users\DELL\Desktop\potohaze\backend\src\lib\compro-schema.js", "JavaScript", 276, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 15, 32, 323
+"c:\Users\DELL\Desktop\potohaze\backend\src\lib\compro-storage.js", "JavaScript", 19, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 24
+"c:\Users\DELL\Desktop\potohaze\backend\src\lib\customer-normalize.js", "JavaScript", 13, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 19
+"c:\Users\DELL\Desktop\potohaze\backend\src\lib\customer-resolve.js", "JavaScript", 50, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 15, 13, 78
+"c:\Users\DELL\Desktop\potohaze\backend\src\lib\dashboard.js", "JavaScript", 10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 6, 23
+"c:\Users\DELL\Desktop\potohaze\backend\src\lib\database.js", "JavaScript", 30, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 8, 40
+"c:\Users\DELL\Desktop\potohaze\backend\src\lib\dp-status.js", "JavaScript", 17, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 12, 2, 31
+"c:\Users\DELL\Desktop\potohaze\backend\src\lib\drive-link.js", "JavaScript", 51, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 14, 15, 80
+"c:\Users\DELL\Desktop\potohaze\backend\src\lib\gallery-state.js", "JavaScript", 30, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 5, 41
+"c:\Users\DELL\Desktop\potohaze\backend\src\lib\google-nonce.js", "JavaScript", 22, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 6, 34
+"c:\Users\DELL\Desktop\potohaze\backend\src\lib\image-type.js", "JavaScript", 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 3, 20
+"c:\Users\DELL\Desktop\potohaze\backend\src\lib\invoice-number.js", "JavaScript", 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 1, 4
+"c:\Users\DELL\Desktop\potohaze\backend\src\lib\midtrans.js", "JavaScript", 112, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 27, 16, 155
+"c:\Users\DELL\Desktop\potohaze\backend\src\lib\modal-items.js", "JavaScript", 29, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 16, 5, 50
+"c:\Users\DELL\Desktop\potohaze\backend\src\lib\modal-profit.js", "JavaScript", 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 1, 8
+"c:\Users\DELL\Desktop\potohaze\backend\src\lib\normalize.js", "JavaScript", 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 3
+"c:\Users\DELL\Desktop\potohaze\backend\src\lib\plan-access.js", "JavaScript", 39, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 18, 10, 67
+"c:\Users\DELL\Desktop\potohaze\backend\src\lib\pro-access.js", "JavaScript", 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 3, 13
+"c:\Users\DELL\Desktop\potohaze\backend\src\lib\profile-storage.js", "JavaScript", 19, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 5, 25
+"c:\Users\DELL\Desktop\potohaze\backend\src\lib\subscription-order-sync.js", "JavaScript", 110, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 31, 27, 168
+"c:\Users\DELL\Desktop\potohaze\backend\src\lib\subscription-period.js", "JavaScript", 9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 9, 4, 22
+"c:\Users\DELL\Desktop\potohaze\backend\src\lib\supabase-user-api.js", "JavaScript", 41, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 8, 56
+"c:\Users\DELL\Desktop\potohaze\backend\src\lib\sync-user.js", "JavaScript", 51, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 7, 63
+"c:\Users\DELL\Desktop\potohaze\backend\src\lib\user-timezone.js", "JavaScript", 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 8
+"c:\Users\DELL\Desktop\potohaze\backend\src\lib\zoned-time.js", "JavaScript", 57, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 11, 74
+"c:\Users\DELL\Desktop\potohaze\backend\src\main.js", "JavaScript", 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 3, 10
+"c:\Users\DELL\Desktop\potohaze\backend\src\middleware\auth-middleware.js", "JavaScript", 62, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 14, 83
+"c:\Users\DELL\Desktop\potohaze\backend\src\middleware\error-middleware.js", "JavaScript", 24, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 30
+"c:\Users\DELL\Desktop\potohaze\backend\src\middleware\image-upload-middleware.js", "JavaScript", 17, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 23
+"c:\Users\DELL\Desktop\potohaze\backend\src\middleware\origin-middleware.js", "JavaScript", 14, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 5, 29
+"c:\Users\DELL\Desktop\potohaze\backend\src\middleware\plan-middleware.js", "JavaScript", 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 4, 23
+"c:\Users\DELL\Desktop\potohaze\backend\src\middleware\turnstile-middleware.js", "JavaScript", 34, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 8, 46
+"c:\Users\DELL\Desktop\potohaze\backend\src\middleware\upload-middleware.js", "JavaScript", 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 3, 21
+"c:\Users\DELL\Desktop\potohaze\backend\src\route\admin\chat-template-route.js", "JavaScript", 9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 4, 15
+"c:\Users\DELL\Desktop\potohaze\backend\src\route\admin\collage-template-route.js", "JavaScript", 9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 4, 16
+"c:\Users\DELL\Desktop\potohaze\backend\src\route\admin\compro-template-route.js", "JavaScript", 9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 4, 16
+"c:\Users\DELL\Desktop\potohaze\backend\src\route\admin\index-route.js", "JavaScript", 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 19
+"c:\Users\DELL\Desktop\potohaze\backend\src\route\admin\stats-route.js", "JavaScript", 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 8
+"c:\Users\DELL\Desktop\potohaze\backend\src\route\admin\user-route.js", "JavaScript", 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 10
+"c:\Users\DELL\Desktop\potohaze\backend\src\route\auth\auth-route.js", "JavaScript", 23, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 27
+"c:\Users\DELL\Desktop\potohaze\backend\src\route\auth\email-change-route.js", "JavaScript", 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 4, 12
+"c:\Users\DELL\Desktop\potohaze\backend\src\route\auth\google-route.js", "JavaScript", 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 4, 12
+"c:\Users\DELL\Desktop\potohaze\backend\src\route\auth\verify-email-route.js", "JavaScript", 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 4, 11
+"c:\Users\DELL\Desktop\potohaze\backend\src\route\public\index.js", "JavaScript", 15, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 3, 20
+"c:\Users\DELL\Desktop\potohaze\backend\src\route\user\additional-cost-route.js", "JavaScript", 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 12
+"c:\Users\DELL\Desktop\potohaze\backend\src\route\user\bank-account-route.js", "JavaScript", 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 4, 13
+"c:\Users\DELL\Desktop\potohaze\backend\src\route\user\booking-gallery-route.js", "JavaScript", 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 4, 16
+"c:\Users\DELL\Desktop\potohaze\backend\src\route\user\booking-route.js", "JavaScript", 77, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 9, 86
+"c:\Users\DELL\Desktop\potohaze\backend\src\route\user\business-route.js", "JavaScript", 10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 4, 16
+"c:\Users\DELL\Desktop\potohaze\backend\src\route\user\calendar-route.js", "JavaScript", 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 9
+"c:\Users\DELL\Desktop\potohaze\backend\src\route\user\chat-template-route.js", "JavaScript", 10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 4, 16
+"c:\Users\DELL\Desktop\potohaze\backend\src\route\user\checklist-template-route.js", "JavaScript", 9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 13
+"c:\Users\DELL\Desktop\potohaze\backend\src\route\user\collage-template-route.js", "JavaScript", 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 4, 13
+"c:\Users\DELL\Desktop\potohaze\backend\src\route\user\company-profile-route.js", "JavaScript", 17, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 24
+"c:\Users\DELL\Desktop\potohaze\backend\src\route\user\customer-route.js", "JavaScript", 10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 14
+"c:\Users\DELL\Desktop\potohaze\backend\src\route\user\dashboard-route.js", "JavaScript", 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 9
+"c:\Users\DELL\Desktop\potohaze\backend\src\route\user\index-route.js", "JavaScript", 40, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 5, 48
+"c:\Users\DELL\Desktop\potohaze\backend\src\route\user\modal-template-route.js", "JavaScript", 9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 13
+"c:\Users\DELL\Desktop\potohaze\backend\src\route\user\package-route.js", "JavaScript", 9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 13
+"c:\Users\DELL\Desktop\potohaze\backend\src\route\user\pipeline-route.js", "JavaScript", 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 4, 12
+"c:\Users\DELL\Desktop\potohaze\backend\src\route\user\profile-route.js", "JavaScript", 17, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 5, 26
+"c:\Users\DELL\Desktop\potohaze\backend\src\route\user\subscription-route.js", "JavaScript", 12, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 5, 19
+"c:\Users\DELL\Desktop\potohaze\backend\src\route\user\workflow-route.js", "JavaScript", 9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 13
+"c:\Users\DELL\Desktop\potohaze\backend\src\scripts\backfill-customer-organization.js", "JavaScript", 30, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 6, 41
+"c:\Users\DELL\Desktop\potohaze\backend\src\scripts\backfill-customers.js", "JavaScript", 61, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 6, 75
+"c:\Users\DELL\Desktop\potohaze\backend\src\scripts\create-super-admin.js", "JavaScript", 34, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 7, 43
+"c:\Users\DELL\Desktop\potohaze\backend\src\scripts\reconcile-subscription-orders.js", "JavaScript", 27, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 4, 37
+"c:\Users\DELL\Desktop\potohaze\backend\src\scripts\reconcile-users.js", "JavaScript", 54, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 10, 68
+"c:\Users\DELL\Desktop\potohaze\backend\src\service\admin\chat-template-service.js", "JavaScript", 50, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 8, 59
+"c:\Users\DELL\Desktop\potohaze\backend\src\service\admin\collage-template-service.js", "JavaScript", 93, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 15, 112
+"c:\Users\DELL\Desktop\potohaze\backend\src\service\admin\compro-template-service.js", "JavaScript", 93, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 17, 111
+"c:\Users\DELL\Desktop\potohaze\backend\src\service\admin\stats-service.js", "JavaScript", 19, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 24
+"c:\Users\DELL\Desktop\potohaze\backend\src\service\admin\user-service.js", "JavaScript", 74, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 10, 85
+"c:\Users\DELL\Desktop\potohaze\backend\src\service\auth\auth-service.js", "JavaScript", 165, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 17, 30, 212
+"c:\Users\DELL\Desktop\potohaze\backend\src\service\auth\email-change-service.js", "JavaScript", 31, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 8, 49
+"c:\Users\DELL\Desktop\potohaze\backend\src\service\auth\google-service.js", "JavaScript", 51, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 11, 70
+"c:\Users\DELL\Desktop\potohaze\backend\src\service\auth\verify-email-service.js", "JavaScript", 43, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 10, 57
+"c:\Users\DELL\Desktop\potohaze\backend\src\service\public\company-profile-service.js", "JavaScript", 37, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 7, 46
+"c:\Users\DELL\Desktop\potohaze\backend\src\service\public\gallery-selection-service.js", "JavaScript", 57, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 11, 73
+"c:\Users\DELL\Desktop\potohaze\backend\src\service\public\midtrans-service.js", "JavaScript", 19, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 12, 7, 38
+"c:\Users\DELL\Desktop\potohaze\backend\src\service\public\tracking-service.js", "JavaScript", 110, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 9, 125
+"c:\Users\DELL\Desktop\potohaze\backend\src\service\user\additional-cost-service.js", "JavaScript", 67, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 15, 83
+"c:\Users\DELL\Desktop\potohaze\backend\src\service\user\bank-account-service.js", "JavaScript", 43, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 9, 52
+"c:\Users\DELL\Desktop\potohaze\backend\src\service\user\booking-additional-cost-service.js", "JavaScript", 80, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 15, 97
+"c:\Users\DELL\Desktop\potohaze\backend\src\service\user\booking-checklist-service.js", "JavaScript", 141, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 32, 179
+"c:\Users\DELL\Desktop\potohaze\backend\src\service\user\booking-gallery-service.js", "JavaScript", 124, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 19, 153
+"c:\Users\DELL\Desktop\potohaze\backend\src\service\user\booking-modal-service.js", "JavaScript", 137, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 31, 175
+"c:\Users\DELL\Desktop\potohaze\backend\src\service\user\booking-payment-service.js", "JavaScript", 185, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 17, 33, 235
+"c:\Users\DELL\Desktop\potohaze\backend\src\service\user\booking-service.js", "JavaScript", 362, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 34, 45, 441
+"c:\Users\DELL\Desktop\potohaze\backend\src\service\user\booking-tracking-service.js", "JavaScript", 53, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 11, 69
+"c:\Users\DELL\Desktop\potohaze\backend\src\service\user\booking-workflow-service.js", "JavaScript", 58, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 12, 75
+"c:\Users\DELL\Desktop\potohaze\backend\src\service\user\business-service.js", "JavaScript", 103, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 17, 126
+"c:\Users\DELL\Desktop\potohaze\backend\src\service\user\calendar-service.js", "JavaScript", 118, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 17, 141
+"c:\Users\DELL\Desktop\potohaze\backend\src\service\user\chat-render-service.js", "JavaScript", 96, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 13, 115
+"c:\Users\DELL\Desktop\potohaze\backend\src\service\user\chat-template-service.js", "JavaScript", 68, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 14, 85
+"c:\Users\DELL\Desktop\potohaze\backend\src\service\user\checklist-template-service.js", "JavaScript", 75, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 17, 94
+"c:\Users\DELL\Desktop\potohaze\backend\src\service\user\collage-template-service.js", "JavaScript", 34, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 6, 42
+"c:\Users\DELL\Desktop\potohaze\backend\src\service\user\company-profile-service.js", "JavaScript", 185, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 33, 228
+"c:\Users\DELL\Desktop\potohaze\backend\src\service\user\compro-asset-service.js", "JavaScript", 73, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 15, 90
+"c:\Users\DELL\Desktop\potohaze\backend\src\service\user\customer-service.js", "JavaScript", 250, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 11, 31, 292
+"c:\Users\DELL\Desktop\potohaze\backend\src\service\user\dashboard-service.js", "JavaScript", 231, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 20, 13, 264
+"c:\Users\DELL\Desktop\potohaze\backend\src\service\user\invoice-service.js", "JavaScript", 134, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 10, 148
+"c:\Users\DELL\Desktop\potohaze\backend\src\service\user\modal-template-service.js", "JavaScript", 76, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 17, 95
+"c:\Users\DELL\Desktop\potohaze\backend\src\service\user\package-service.js", "JavaScript", 139, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 22, 168
+"c:\Users\DELL\Desktop\potohaze\backend\src\service\user\pipeline-service.js", "JavaScript", 161, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 20, 29, 210
+"c:\Users\DELL\Desktop\potohaze\backend\src\service\user\profile-service.js", "JavaScript", 130, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 19, 28, 177
+"c:\Users\DELL\Desktop\potohaze\backend\src\service\user\subscription-order-service.js", "JavaScript", 117, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 17, 144
+"c:\Users\DELL\Desktop\potohaze\backend\src\service\user\subscription-service.js", "JavaScript", 58, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 10, 73
+"c:\Users\DELL\Desktop\potohaze\backend\src\service\user\workflow-service.js", "JavaScript", 122, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 23, 153
+"c:\Users\DELL\Desktop\potohaze\backend\src\utils\auth-cookies.js", "JavaScript", 87, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 28, 30, 145
+"c:\Users\DELL\Desktop\potohaze\backend\src\utils\keep-alive.js", "JavaScript", 30, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 36
+"c:\Users\DELL\Desktop\potohaze\backend\src\validation\admin\collage-template-validation.js", "JavaScript", 26, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 5, 33
+"c:\Users\DELL\Desktop\potohaze\backend\src\validation\admin\compro-template-validation.js", "JavaScript", 24, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 5, 31
+"c:\Users\DELL\Desktop\potohaze\backend\src\validation\admin\stats-validation.js", "JavaScript", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1
+"c:\Users\DELL\Desktop\potohaze\backend\src\validation\admin\user-validation.js", "JavaScript", 10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 13
+"c:\Users\DELL\Desktop\potohaze\backend\src\validation\auth\auth-validation.js", "JavaScript", 29, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 6, 37
+"c:\Users\DELL\Desktop\potohaze\backend\src\validation\auth\email-change-validation.js", "JavaScript", 9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 12
+"c:\Users\DELL\Desktop\potohaze\backend\src\validation\auth\google-validation.js", "JavaScript", 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 11
+"c:\Users\DELL\Desktop\potohaze\backend\src\validation\auth\verify-email-validation.js", "JavaScript", 9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 12
+"c:\Users\DELL\Desktop\potohaze\backend\src\validation\date-time.js", "JavaScript", 23, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 5, 35
+"c:\Users\DELL\Desktop\potohaze\backend\src\validation\public\gallery-selection-validation.js", "JavaScript", 14, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 3, 19
+"c:\Users\DELL\Desktop\potohaze\backend\src\validation\public\midtrans-validation.js", "JavaScript", 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 11
+"c:\Users\DELL\Desktop\potohaze\backend\src\validation\user\additional-cost-validation.js", "JavaScript", 14, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 19
+"c:\Users\DELL\Desktop\potohaze\backend\src\validation\user\bank-account-validation.js", "JavaScript", 20, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 5, 26
+"c:\Users\DELL\Desktop\potohaze\backend\src\validation\user\booking-additional-cost-validation.js", "JavaScript", 19, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 24
+"c:\Users\DELL\Desktop\potohaze\backend\src\validation\user\booking-checklist-validation.js", "JavaScript", 25, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 7, 33
+"c:\Users\DELL\Desktop\potohaze\backend\src\validation\user\booking-gallery-validation.js", "JavaScript", 19, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 5, 29
+"c:\Users\DELL\Desktop\potohaze\backend\src\validation\user\booking-modal-validation.js", "JavaScript", 28, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 7, 36
+"c:\Users\DELL\Desktop\potohaze\backend\src\validation\user\booking-payment-validation.js", "JavaScript", 29, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 6, 36
+"c:\Users\DELL\Desktop\potohaze\backend\src\validation\user\booking-tracking-validation.js", "JavaScript", 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 11
+"c:\Users\DELL\Desktop\potohaze\backend\src\validation\user\booking-validation.js", "JavaScript", 95, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 15, 10, 120
+"c:\Users\DELL\Desktop\potohaze\backend\src\validation\user\booking-workflow-validation.js", "JavaScript", 12, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 4, 17
+"c:\Users\DELL\Desktop\potohaze\backend\src\validation\user\business-validation.js", "JavaScript", 41, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 47
+"c:\Users\DELL\Desktop\potohaze\backend\src\validation\user\calendar-validation.js", "JavaScript", 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 11
+"c:\Users\DELL\Desktop\potohaze\backend\src\validation\user\chat-template-validation.js", "JavaScript", 35, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 7, 45
+"c:\Users\DELL\Desktop\potohaze\backend\src\validation\user\checklist-template-validation.js", "JavaScript", 15, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 6, 22
+"c:\Users\DELL\Desktop\potohaze\backend\src\validation\user\company-profile-validation.js", "JavaScript", 18, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 6, 27
+"c:\Users\DELL\Desktop\potohaze\backend\src\validation\user\customer-validation.js", "JavaScript", 59, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 10, 72
+"c:\Users\DELL\Desktop\potohaze\backend\src\validation\user\dashboard-validation.js", "JavaScript", 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 12
+"c:\Users\DELL\Desktop\potohaze\backend\src\validation\user\invoice-validation.js", "JavaScript", 15, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 4, 21
+"c:\Users\DELL\Desktop\potohaze\backend\src\validation\user\modal-template-validation.js", "JavaScript", 19, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 6, 28
+"c:\Users\DELL\Desktop\potohaze\backend\src\validation\user\package-validation.js", "JavaScript", 28, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 7, 36
+"c:\Users\DELL\Desktop\potohaze\backend\src\validation\user\pipeline-validation.js", "JavaScript", 15, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 5, 22
+"c:\Users\DELL\Desktop\potohaze\backend\src\validation\user\profile-validation.js", "JavaScript", 21, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 4, 28
+"c:\Users\DELL\Desktop\potohaze\backend\src\validation\user\subscription-validation.js", "JavaScript", 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 11
+"c:\Users\DELL\Desktop\potohaze\backend\src\validation\user\workflow-validation.js", "JavaScript", 17, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 6, 24
+"c:\Users\DELL\Desktop\potohaze\backend\src\validation\validation.js", "JavaScript", 13, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 16
+"c:\Users\DELL\Desktop\potohaze\backend\tsconfig.json", "JSON with Comments", 0, 0, 18, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 18
+"c:\Users\DELL\Desktop\potohaze\frontend\README.md", "Markdown", 0, 0, 0, 0, 0, 23, 0, 0, 0, 0, 0, 0, 0, 14, 37
+"c:\Users\DELL\Desktop\potohaze\frontend\components.json", "JSON", 0, 0, 0, 27, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 28
+"c:\Users\DELL\Desktop\potohaze\frontend\eslint.config.mjs", "JavaScript", 12, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 3, 17
+"c:\Users\DELL\Desktop\potohaze\frontend\jsconfig.json", "JSON with Comments", 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 8
+"c:\Users\DELL\Desktop\potohaze\frontend\next.config.mjs", "JavaScript", 40, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 8, 49
+"c:\Users\DELL\Desktop\potohaze\frontend\package-lock.json", "JSON", 0, 0, 0, 9581, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 9582
+"c:\Users\DELL\Desktop\potohaze\frontend\package.json", "JSON", 0, 0, 0, 38, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 39
+"c:\Users\DELL\Desktop\potohaze\frontend\public\file.svg", "XML", 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1
+"c:\Users\DELL\Desktop\potohaze\frontend\public\globe.svg", "XML", 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1
+"c:\Users\DELL\Desktop\potohaze\frontend\public\next.svg", "XML", 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1
+"c:\Users\DELL\Desktop\potohaze\frontend\public\vercel.svg", "XML", 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1
+"c:\Users\DELL\Desktop\potohaze\frontend\public\window.svg", "XML", 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1
+"c:\Users\DELL\Desktop\potohaze\frontend\src\app\(auth)\auth\forgot-password\page.jsx", "JavaScript JSX", 0, 214, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 12, 25, 251
+"c:\Users\DELL\Desktop\potohaze\frontend\src\app\(auth)\auth\layout.js", "JavaScript", 20, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 23
+"c:\Users\DELL\Desktop\potohaze\frontend\src\app\(auth)\auth\login\page.jsx", "JavaScript JSX", 0, 99, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 14, 113
+"c:\Users\DELL\Desktop\potohaze\frontend\src\app\(auth)\auth\register\page.jsx", "JavaScript JSX", 0, 142, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 16, 158
+"c:\Users\DELL\Desktop\potohaze\frontend\src\app\(auth)\auth\reset-password\page.jsx", "JavaScript JSX", 0, 139, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 15, 157
+"c:\Users\DELL\Desktop\potohaze\frontend\src\app\(auth)\auth\template.jsx", "JavaScript JSX", 0, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 6
+"c:\Users\DELL\Desktop\potohaze\frontend\src\app\(auth)\auth\verify\page.jsx", "JavaScript JSX", 0, 228, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 17, 29, 274
+"c:\Users\DELL\Desktop\potohaze\frontend\src\app\(user)\account\page.jsx", "JavaScript JSX", 0, 140, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 21, 165
+"c:\Users\DELL\Desktop\potohaze\frontend\src\app\(user)\additional-cost\page.jsx", "JavaScript JSX", 0, 116, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 11, 130
+"c:\Users\DELL\Desktop\potohaze\frontend\src\app\(user)\booking\page.jsx", "JavaScript JSX", 0, 219, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 10, 231
+"c:\Users\DELL\Desktop\potohaze\frontend\src\app\(user)\business\page.jsx", "JavaScript JSX", 0, 104, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 13, 119
+"c:\Users\DELL\Desktop\potohaze\frontend\src\app\(user)\calendar\page.jsx", "JavaScript JSX", 0, 161, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 14, 25, 200
+"c:\Users\DELL\Desktop\potohaze\frontend\src\app\(user)\chat-template\page.jsx", "JavaScript JSX", 0, 168, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 14, 186
+"c:\Users\DELL\Desktop\potohaze\frontend\src\app\(user)\checklist\page.jsx", "JavaScript JSX", 0, 158, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 15, 177
+"c:\Users\DELL\Desktop\potohaze\frontend\src\app\(user)\client\page.jsx", "JavaScript JSX", 0, 225, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 16, 245
+"c:\Users\DELL\Desktop\potohaze\frontend\src\app\(user)\dashboard\page.jsx", "JavaScript JSX", 0, 137, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 15, 152
+"c:\Users\DELL\Desktop\potohaze\frontend\src\app\(user)\layout.jsx", "JavaScript JSX", 0, 20, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 23
+"c:\Users\DELL\Desktop\potohaze\frontend\src\app\(user)\modal-template\page.jsx", "JavaScript JSX", 0, 170, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 24, 194
+"c:\Users\DELL\Desktop\potohaze\frontend\src\app\(user)\pipeline\page.jsx", "JavaScript JSX", 0, 394, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 19, 41, 454
+"c:\Users\DELL\Desktop\potohaze\frontend\src\app\(user)\profile\page.jsx", "JavaScript JSX", 0, 112, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 14, 128
+"c:\Users\DELL\Desktop\potohaze\frontend\src\app\(user)\settings\page.jsx", "JavaScript JSX", 0, 81, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 5, 87
+"c:\Users\DELL\Desktop\potohaze\frontend\src\app\(user)\workflow\page.jsx", "JavaScript JSX", 0, 220, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 33, 257
+"c:\Users\DELL\Desktop\potohaze\frontend\src\app\globals.css", "PostCSS", 0, 0, 0, 0, 0, 0, 246, 0, 0, 0, 0, 0, 8, 49, 303
+"c:\Users\DELL\Desktop\potohaze\frontend\src\app\layout.js", "JavaScript", 28, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 33
+"c:\Users\DELL\Desktop\potohaze\frontend\src\app\page.js", "JavaScript", 68, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 70
+"c:\Users\DELL\Desktop\potohaze\frontend\src\app\providers.js", "JavaScript", 31, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 35
+"c:\Users\DELL\Desktop\potohaze\frontend\src\components\ShapeGrid.css", "PostCSS", 0, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 0, 0, 2, 15
+"c:\Users\DELL\Desktop\potohaze\frontend\src\components\ShapeGrid.jsx", "JavaScript JSX", 0, 714, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 51, 765
+"c:\Users\DELL\Desktop\potohaze\frontend\src\components\SolidsBackground.jsx", "JavaScript JSX", 0, 172, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 18, 194
+"c:\Users\DELL\Desktop\potohaze\frontend\src\components\auth-guard.jsx", "JavaScript JSX", 0, 65, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 17, 15, 97
+"c:\Users\DELL\Desktop\potohaze\frontend\src\components\booking-status-tag.jsx", "JavaScript JSX", 0, 17, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 4, 24
+"c:\Users\DELL\Desktop\potohaze\frontend\src\components\button.jsx", "JavaScript JSX", 0, 61, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 68
+"c:\Users\DELL\Desktop\potohaze\frontend\src\components\clickable-rows.jsx", "JavaScript JSX", 0, 29, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 11, 7, 47
+"c:\Users\DELL\Desktop\potohaze\frontend\src\components\confirm-modal.jsx", "JavaScript JSX", 0, 44, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 6, 58
+"c:\Users\DELL\Desktop\potohaze\frontend\src\components\data-table.jsx", "JavaScript JSX", 0, 179, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 17, 15, 211
+"c:\Users\DELL\Desktop\potohaze\frontend\src\components\datetime-field.jsx", "JavaScript JSX", 0, 44, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 7, 58
+"c:\Users\DELL\Desktop\potohaze\frontend\src\components\editable-field.jsx", "JavaScript JSX", 0, 100, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 23, 12, 135
+"c:\Users\DELL\Desktop\potohaze\frontend\src\components\form.jsx", "JavaScript JSX", 0, 219, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 20, 26, 265
+"c:\Users\DELL\Desktop\potohaze\frontend\src\components\google-button.jsx", "JavaScript JSX", 0, 132, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 13, 16, 161
+"c:\Users\DELL\Desktop\potohaze\frontend\src\components\image-uploader.jsx", "JavaScript JSX", 0, 79, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 14, 12, 105
+"c:\Users\DELL\Desktop\potohaze\frontend\src\components\input-field.jsx", "JavaScript JSX", 0, 75, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 9, 84
+"c:\Users\DELL\Desktop\potohaze\frontend\src\components\metric-card.jsx", "JavaScript JSX", 0, 24, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 28
+"c:\Users\DELL\Desktop\potohaze\frontend\src\components\panel.jsx", "JavaScript JSX", 0, 39, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 43
+"c:\Users\DELL\Desktop\potohaze\frontend\src\components\query-state.jsx", "JavaScript JSX", 0, 61, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 20, 8, 89
+"c:\Users\DELL\Desktop\potohaze\frontend\src\components\responsive-modal.jsx", "JavaScript JSX", 0, 90, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 15, 112
+"c:\Users\DELL\Desktop\potohaze\frontend\src\components\settings-ui.jsx", "JavaScript JSX", 0, 38, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 5, 45
+"c:\Users\DELL\Desktop\potohaze\frontend\src\components\table-section.jsx", "JavaScript JSX", 0, 181, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 23, 25, 229
+"c:\Users\DELL\Desktop\potohaze\frontend\src\components\tag.jsx", "JavaScript JSX", 0, 18, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 1, 21
+"c:\Users\DELL\Desktop\potohaze\frontend\src\components\text-field.jsx", "JavaScript JSX", 0, 64, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 7, 75
+"c:\Users\DELL\Desktop\potohaze\frontend\src\components\theme-toggle.jsx", "JavaScript JSX", 0, 78, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 14, 94
+"c:\Users\DELL\Desktop\potohaze\frontend\src\components\user\additional-cost-modal.jsx", "JavaScript JSX", 0, 64, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 7, 74
+"c:\Users\DELL\Desktop\potohaze\frontend\src\components\user\additional-costs-field.jsx", "JavaScript JSX", 0, 107, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 9, 12, 128
+"c:\Users\DELL\Desktop\potohaze\frontend\src\components\user\bank-account-form-modal.jsx", "JavaScript JSX", 0, 102, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 14, 122
+"c:\Users\DELL\Desktop\potohaze\frontend\src\components\user\booking-chat-modal.jsx", "JavaScript JSX", 0, 306, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 32, 345
+"c:\Users\DELL\Desktop\potohaze\frontend\src\components\user\booking-detail-modal.jsx", "JavaScript JSX", 0, 535, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 15, 71, 621
+"c:\Users\DELL\Desktop\potohaze\frontend\src\components\user\booking-detail-sections.jsx", "JavaScript JSX", 0, 346, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 9, 39, 394
+"c:\Users\DELL\Desktop\potohaze\frontend\src\components\user\booking-modal.jsx", "JavaScript JSX", 0, 355, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 14, 27, 396
+"c:\Users\DELL\Desktop\potohaze\frontend\src\components\user\booking-payment-modal.jsx", "JavaScript JSX", 0, 294, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 43, 338
+"c:\Users\DELL\Desktop\potohaze\frontend\src\components\user\booking-reschedule-modal.jsx", "JavaScript JSX", 0, 146, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 28, 177
+"c:\Users\DELL\Desktop\potohaze\frontend\src\components\user\booking-workflow-modal.jsx", "JavaScript JSX", 0, 192, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 13, 26, 231
+"c:\Users\DELL\Desktop\potohaze\frontend\src\components\user\chat-template-form-modal.jsx", "JavaScript JSX", 0, 365, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 11, 49, 425
+"c:\Users\DELL\Desktop\potohaze\frontend\src\components\user\checklist-modal.jsx", "JavaScript JSX", 0, 64, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 7, 74
+"c:\Users\DELL\Desktop\potohaze\frontend\src\components\user\customer-detail-modal.jsx", "JavaScript JSX", 0, 406, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 54, 467
+"c:\Users\DELL\Desktop\potohaze\frontend\src\components\user\customer-modal.jsx", "JavaScript JSX", 0, 95, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 8, 104
+"c:\Users\DELL\Desktop\potohaze\frontend\src\components\user\dashboard\follow-ups.jsx", "JavaScript JSX", 0, 47, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 52
+"c:\Users\DELL\Desktop\potohaze\frontend\src\components\user\dashboard\income-chart.jsx", "JavaScript JSX", 0, 95, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 11, 107
+"c:\Users\DELL\Desktop\potohaze\frontend\src\components\user\dashboard\list-row.jsx", "JavaScript JSX", 0, 67, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 7, 78
+"c:\Users\DELL\Desktop\potohaze\frontend\src\components\user\dashboard\tasks-today.jsx", "JavaScript JSX", 0, 42, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 8, 54
+"c:\Users\DELL\Desktop\potohaze\frontend\src\components\user\day-events-modal.jsx", "JavaScript JSX", 0, 97, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 9, 114
+"c:\Users\DELL\Desktop\potohaze\frontend\src\components\user\modal-items-field.jsx", "JavaScript JSX", 0, 105, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 15, 11, 131
+"c:\Users\DELL\Desktop\potohaze\frontend\src\components\user\modal-template-modal.jsx", "JavaScript JSX", 0, 92, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 15, 107
+"c:\Users\DELL\Desktop\potohaze\frontend\src\components\user\month-grid.jsx", "JavaScript JSX", 0, 86, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 12, 11, 109
+"c:\Users\DELL\Desktop\potohaze\frontend\src\components\user\page-config.js", "JavaScript", 47, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 3, 51
+"c:\Users\DELL\Desktop\potohaze\frontend\src\components\user\sidebar.jsx", "JavaScript JSX", 0, 522, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 17, 50, 589
+"c:\Users\DELL\Desktop\potohaze\frontend\src\components\user\top-bar.jsx", "JavaScript JSX", 0, 28, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 33
+"c:\Users\DELL\Desktop\potohaze\frontend\src\components\user\topbar-actions.jsx", "JavaScript JSX", 0, 69, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 76
+"c:\Users\DELL\Desktop\potohaze\frontend\src\components\user\whatsapp-lookup-field.jsx", "JavaScript JSX", 0, 62, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 12, 10, 84
+"c:\Users\DELL\Desktop\potohaze\frontend\src\components\user\workflow-modal.jsx", "JavaScript JSX", 0, 69, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 11, 82
+"c:\Users\DELL\Desktop\potohaze\frontend\src\data\app.js", "JavaScript", 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 5
+"c:\Users\DELL\Desktop\potohaze\frontend\src\data\booking.js", "JavaScript", 26, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 29
+"c:\Users\DELL\Desktop\potohaze\frontend\src\data\dashboard.js", "JavaScript", 137, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 10, 151
+"c:\Users\DELL\Desktop\potohaze\frontend\src\data\profile-user.js", "JavaScript", 15, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 16
+"c:\Users\DELL\Desktop\potohaze\frontend\src\features\additional-cost\api.js", "JavaScript", 17, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 5, 27
+"c:\Users\DELL\Desktop\potohaze\frontend\src\features\additional-cost\hooks.js", "JavaScript", 42, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 6, 50
+"c:\Users\DELL\Desktop\potohaze\frontend\src\features\auth\api.js", "JavaScript", 39, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 4, 44
+"c:\Users\DELL\Desktop\potohaze\frontend\src\features\auth\hooks.js", "JavaScript", 62, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 5, 69
+"c:\Users\DELL\Desktop\potohaze\frontend\src\features\bank-account\api.js", "JavaScript", 17, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 5, 26
+"c:\Users\DELL\Desktop\potohaze\frontend\src\features\bank-account\hooks.js", "JavaScript", 32, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 8, 45
+"c:\Users\DELL\Desktop\potohaze\frontend\src\features\booking\api.js", "JavaScript", 63, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 21, 15, 99
+"c:\Users\DELL\Desktop\potohaze\frontend\src\features\booking\hooks.js", "JavaScript", 150, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 32, 25, 207
+"c:\Users\DELL\Desktop\potohaze\frontend\src\features\business\api.js", "JavaScript", 20, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 7, 32
+"c:\Users\DELL\Desktop\potohaze\frontend\src\features\business\hooks.js", "JavaScript", 30, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 8, 42
+"c:\Users\DELL\Desktop\potohaze\frontend\src\features\calendar\api.js", "JavaScript", 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 8
+"c:\Users\DELL\Desktop\potohaze\frontend\src\features\calendar\hooks.js", "JavaScript", 10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 12
+"c:\Users\DELL\Desktop\potohaze\frontend\src\features\chat-template\api.js", "JavaScript", 28, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 9, 8, 45
+"c:\Users\DELL\Desktop\potohaze\frontend\src\features\chat-template\hooks.js", "JavaScript", 66, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 9, 11, 86
+"c:\Users\DELL\Desktop\potohaze\frontend\src\features\chat-template\utils.js", "JavaScript", 80, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 14, 22, 116
+"c:\Users\DELL\Desktop\potohaze\frontend\src\features\checklist\api.js", "JavaScript", 21, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 6, 33
+"c:\Users\DELL\Desktop\potohaze\frontend\src\features\checklist\hooks.js", "JavaScript", 68, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 14, 87
+"c:\Users\DELL\Desktop\potohaze\frontend\src\features\customer\api.js", "JavaScript", 27, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 8, 37
+"c:\Users\DELL\Desktop\potohaze\frontend\src\features\customer\hooks.js", "JavaScript", 80, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 11, 94
+"c:\Users\DELL\Desktop\potohaze\frontend\src\features\dashboard\api.js", "JavaScript", 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 7
+"c:\Users\DELL\Desktop\potohaze\frontend\src\features\dashboard\hooks.js", "JavaScript", 9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 11
+"c:\Users\DELL\Desktop\potohaze\frontend\src\features\modal-template\api.js", "JavaScript", 21, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 27
+"c:\Users\DELL\Desktop\potohaze\frontend\src\features\modal-template\hooks.js", "JavaScript", 77, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 19, 96
+"c:\Users\DELL\Desktop\potohaze\frontend\src\features\package\api.js", "JavaScript", 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 7
+"c:\Users\DELL\Desktop\potohaze\frontend\src\features\package\hooks.js", "JavaScript", 10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 12
+"c:\Users\DELL\Desktop\potohaze\frontend\src\features\pipeline\api.js", "JavaScript", 11, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 17
+"c:\Users\DELL\Desktop\potohaze\frontend\src\features\pipeline\hooks.js", "JavaScript", 126, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 23, 159
+"c:\Users\DELL\Desktop\potohaze\frontend\src\features\settings\utils.js", "JavaScript", 140, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 15, 31, 186
+"c:\Users\DELL\Desktop\potohaze\frontend\src\features\subscription\api.js", "JavaScript", 68, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 17, 19, 104
+"c:\Users\DELL\Desktop\potohaze\frontend\src\features\subscription\hooks.js", "JavaScript", 61, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 12, 10, 83
+"c:\Users\DELL\Desktop\potohaze\frontend\src\features\user\api.js", "JavaScript", 27, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 9, 46
+"c:\Users\DELL\Desktop\potohaze\frontend\src\features\user\hooks.js", "JavaScript", 25, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 9, 40
+"c:\Users\DELL\Desktop\potohaze\frontend\src\features\workflow\api.js", "JavaScript", 23, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 7, 35
+"c:\Users\DELL\Desktop\potohaze\frontend\src\features\workflow\hooks.js", "JavaScript", 77, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 19, 98
+"c:\Users\DELL\Desktop\potohaze\frontend\src\lib\api\client.js", "JavaScript", 36, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 8, 49
+"c:\Users\DELL\Desktop\potohaze\frontend\src\lib\api\error-messages.js", "JavaScript", 156, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 11, 27, 194
+"c:\Users\DELL\Desktop\potohaze\frontend\src\lib\api\errors.js", "JavaScript", 34, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 41
+"c:\Users\DELL\Desktop\potohaze\frontend\src\lib\api\payment-errors.js", "JavaScript", 67, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 15, 92
+"c:\Users\DELL\Desktop\potohaze\frontend\src\lib\datetime.js", "JavaScript", 69, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 15, 15, 99
+"c:\Users\DELL\Desktop\potohaze\frontend\src\lib\form-errors.js", "JavaScript", 15, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 18, 6, 39
+"c:\Users\DELL\Desktop\potohaze\frontend\src\lib\format.js", "JavaScript", 156, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 53, 40, 249
+"c:\Users\DELL\Desktop\potohaze\frontend\src\lib\metricts\bookings.js", "JavaScript", 27, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 3, 31
+"c:\Users\DELL\Desktop\potohaze\frontend\src\lib\metricts\customers.js", "JavaScript", 14, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 1, 18
+"c:\Users\DELL\Desktop\potohaze\frontend\src\lib\metricts\dashboard.js", "JavaScript", 23, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 26
+"c:\Users\DELL\Desktop\potohaze\frontend\src\lib\notify.js", "JavaScript", 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 22
+"c:\Users\DELL\Desktop\potohaze\frontend\src\lib\report-error.js", "JavaScript", 14, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 19
+"c:\Users\DELL\Desktop\potohaze\frontend\src\lib\settings-fields.js", "JavaScript", 204, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 24, 29, 257
+"c:\Users\DELL\Desktop\potohaze\frontend\src\lib\settings-utils.js", "JavaScript", 138, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 20, 31, 189
+"c:\Users\DELL\Desktop\potohaze\frontend\src\lib\use-is-desktop.js", "JavaScript", 14, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 4, 19
+"c:\Users\DELL\Desktop\potohaze\frontend\src\lib\utils.js", "JavaScript", 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2
+"c:\Users\DELL\Desktop\potohaze\frontend\src\lib\validate.js", "JavaScript", 55, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 19, 81
+"Total", "-", 11682, 10533, 25, 13753, 5, 22924, 259, 11, 1, 353, 378, 3564, 1876, 13499, 78863

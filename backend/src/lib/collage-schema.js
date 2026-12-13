@@ -11,6 +11,7 @@ import { COLLAGE_LIMITS as L } from "../config/collage.js";
 const KEY_RE = /^[a-z][a-z0-9_]{0,39}$/;
 const HEX_RE = /^#[0-9a-fA-F]{6}$/;
 const FONT_RE = /^[A-Za-z0-9 _-]{1,50}$/;
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 // Tipe field yang masuk akal untuk kolase. Foto datang dari input foto di atas halaman, bukan dari field.
 export const COLLAGE_FIELD_TYPES = ["text", "textarea", "color", "select", "boolean", "number"];
@@ -106,9 +107,12 @@ function oneOf(raw, path, values, def) {
 
 const COMMON = ["id", "type", "x", "y", "w", "h", "rotation", "z", "visible", "opacity"];
 const EXTRA = {
-  photo: ["slot", "fit", "shape", "radius", "border_width", "border_color"],
+  // `sample_url` hanya dikirim server ke FE (hasil dari asset `sample`), kalau ikut terkirim balik diabaikan.
+  photo: ["slot", "fit", "shape", "radius", "border_width", "border_color", "sample", "sample_url"],
   text: ["value", "font", "size", "weight", "italic", "color", "align", "valign", "uppercase", "line_height"],
   box: ["shape", "color", "radius"],
+  // `url` hanya dikirim server ke FE (hasil dari asset). Boleh ikut terkirim balik saat admin PATCH hasil GET, diabaikan.
+  image: ["asset", "fit", "url"],
 };
 
 function normalizeElement(e, i, prop) {
@@ -145,6 +149,10 @@ function normalizeElement(e, i, prop) {
       out.radius = num(e.radius, `${p}.radius`, { min: 0, max: 50, def: 0 });
       out.border_width = num(e.border_width, `${p}.border_width`, { min: 0, max: 200, def: 0 });
       out.border_color = color("border_color", "#ffffff");
+      // Foto contoh untuk slot ini (id asset) dipakai FE selama user belum mengisi slotnya, mis. untuk pratinjau daftar template.
+      if (e.sample === undefined || e.sample === null) out.sample = null;
+      else if (typeof e.sample === "string" && UUID_RE.test(e.sample)) out.sample = e.sample.toLowerCase();
+      else fail(`${p}.sample`, "must be an asset id (uuid) or null");
       break;
     case "text":
       if (e.value === undefined) fail(`${p}.value`, "is required");
@@ -164,6 +172,12 @@ function normalizeElement(e, i, prop) {
       if (e.color === undefined) fail(`${p}.color`, "is required");
       out.color = color("color");
       out.radius = num(e.radius, `${p}.radius`, { min: 0, max: 50, def: 0 });
+      break;
+    case "image":
+      // Gambar dekorasi tetap (daun, pita, dll), bukan foto user. Menunjuk ke asset lewat id, bukan URL bebas.
+      if (typeof e.asset !== "string" || !UUID_RE.test(e.asset)) fail(`${p}.asset`, "must be an asset id (uuid)");
+      out.asset = e.asset.toLowerCase();
+      out.fit = oneOf(e.fit, `${p}.fit`, ["contain", "cover"], "contain");
       break;
     default:
       break;
@@ -221,6 +235,12 @@ export function validateCollageTemplate({ fields, layout }) {
   const bytes = Buffer.byteLength(JSON.stringify({ fields: nf, layout: nl }));
   if (bytes > L.templateBytes) fail("layout", `template too large (max ${L.templateBytes} bytes)`);
   return { fields: nf, layout: nl };
+}
+
+// Id asset (unik) yang dipakai layout yang sudah dinormalisasi: gambar dekorasi (`image.asset`) dan foto contoh (`photo.sample`).
+export function collectAssetIds(layout) {
+  const ids = (layout?.elements ?? []).map((e) => (e.type === "image" ? e.asset : e.type === "photo" ? e.sample : null));
+  return [...new Set(ids.filter(Boolean))];
 }
 
 // Turunan dari layout, dikirim ke FE untuk filter / tampilan daftar.

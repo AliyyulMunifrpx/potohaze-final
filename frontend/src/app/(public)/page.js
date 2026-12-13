@@ -1,0 +1,24 @@
+import ScrollLines from "../../components/home/scroll-lines.jsx";
+import CollageSection from "../../components/home/section/collage.jsx";
+import HeroSection from "../../components/home/section/hero.jsx";
+import PackageSection from "../../components/home/section/package.jsx";
+import PreviewSection from "../../components/home/section/preview.jsx";
+import WebsiteSection from "../../components/home/section/website.jsx";
+
+export default function Home() {
+  return (
+    <div className="relative isolate w-full min-h-dvh flex flex-col bg-landing">
+      {" "}
+      <section>
+        <HeroSection />
+      </section>
+      <PreviewSection />
+      <div className="mt-48 -translate-y-16 md:-translate-y-24 flex flex-col gap-48">
+        <div id="features">
+          <CollageSection />
+        </div>
+        <PackageSection />
+      </div>
+    </div>
+  );
+}

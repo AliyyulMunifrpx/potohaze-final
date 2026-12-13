@@ -9,6 +9,7 @@ const nextConfig = {
   devIndicators: false,
 
   images: {
+    unoptimized: false,
     remotePatterns: [
       {
         protocol: "https",

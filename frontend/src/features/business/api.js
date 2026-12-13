@@ -1,7 +1,7 @@
 import api from "../../lib/api/client.js"; // sesuaikan: samakan dengan import di file api Anda yang lain
 
 // Nama field multipart untuk logo: tebakan (nama resource), ubah di sini kalau beda.
-const LOGO_FIELD = "logo";
+const LOGO_FIELD = "file";
 
 // -> { business_name, instagram, facebook, tiktok, whatsapp, address, google_link, logo_url }
 // Belum pernah diisi: semua null (bentuk objek selalu sama). Selalu 200.

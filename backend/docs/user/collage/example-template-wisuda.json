@@ -1,0 +1,142 @@
+{
+  "key": "wisuda-3",
+  "name": "Wisuda 3 Foto",
+  "description": "Satu foto besar dan dua foto kecil, dengan judul dan tanggal",
+  "preview_url": null,
+  "pro_required": false,
+  "sort_order": 0,
+  "fields": [
+    {
+      "key": "title",
+      "type": "text",
+      "label": "Judul",
+      "max_length": 40,
+      "default": "Wisuda 2026"
+    },
+    {
+      "key": "show_date",
+      "type": "boolean",
+      "label": "Tampilkan tanggal",
+      "default": true
+    },
+    {
+      "key": "date_text",
+      "type": "text",
+      "label": "Tanggal",
+      "max_length": 30,
+      "default": "12 Mei 2026"
+    },
+    {
+      "key": "bg",
+      "type": "color",
+      "label": "Warna latar",
+      "default": "#fdf6ec"
+    },
+    {
+      "key": "font",
+      "type": "select",
+      "label": "Font",
+      "options": [
+        {
+          "value": "Playfair Display",
+          "label": "Playfair"
+        },
+        {
+          "value": "Inter",
+          "label": "Inter"
+        }
+      ],
+      "default": "Inter"
+    }
+  ],
+  "layout": {
+    "canvas": {
+      "width": 1080,
+      "height": 1350,
+      "background": {
+        "bind": "bg"
+      }
+    },
+    "elements": [
+      {
+        "id": "p1",
+        "type": "photo",
+        "slot": 1,
+        "x": 5,
+        "y": 5,
+        "w": 90,
+        "h": 55,
+        "radius": 4
+      },
+      {
+        "id": "p2",
+        "type": "photo",
+        "slot": 2,
+        "x": 5,
+        "y": 62,
+        "w": 43,
+        "h": 25,
+        "rotation": -2,
+        "border_width": 8,
+        "border_color": "#ffffff"
+      },
+      {
+        "id": "p3",
+        "type": "photo",
+        "slot": 3,
+        "x": 52,
+        "y": 62,
+        "w": 43,
+        "h": 25,
+        "shape": "ellipse"
+      },
+      {
+        "id": "strip",
+        "type": "box",
+        "x": 0,
+        "y": 88,
+        "w": 100,
+        "h": 12,
+        "color": "#ffffff",
+        "opacity": 0.6,
+        "z": 0
+      },
+      {
+        "id": "ttl",
+        "type": "text",
+        "x": 5,
+        "y": 89,
+        "w": 90,
+        "h": 6,
+        "value": {
+          "bind": "title"
+        },
+        "font": {
+          "bind": "font"
+        },
+        "size": 56,
+        "weight": "bold",
+        "color": "#222222",
+        "align": "center",
+        "valign": "middle",
+        "uppercase": true
+      },
+      {
+        "id": "dt",
+        "type": "text",
+        "x": 5,
+        "y": 95,
+        "w": 90,
+        "h": 4,
+        "value": {
+          "bind": "date_text"
+        },
+        "size": 28,
+        "align": "center",
+        "visible": {
+          "bind": "show_date"
+        }
+      }
+    ]
+  }
+}

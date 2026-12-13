@@ -195,12 +195,16 @@ export function diffBusiness(business, values) {
 
 /* -------------------------------- Rekening -------------------------------- */
 
+// Batas dari dokumen create-bank-account:
+// bank_name 1-50, account_number 3-34 (huruf, angka, spasi, titik, strip),
+// account_name 1-100, sort_order bilangan bulat 0-9999 (default 0).
 export const bankAccountFields = () => [
   {
     name: "bank_name",
     label: "Bank / e-wallet",
     required: "Nama bank atau e-wallet wajib diisi",
     placeholder: "Contoh: BCA, DANA",
+    validate: maxLen(50),
   },
   {
     name: "account_number",
@@ -215,6 +219,7 @@ export const bankAccountFields = () => [
     name: "account_name",
     label: "Atas nama",
     required: "Nama pemilik rekening wajib diisi",
+    validate: maxLen(100),
   },
   {
     name: "sort_order",
@@ -222,10 +227,12 @@ export const bankAccountFields = () => [
     type: "number",
     inputMode: "numeric",
     defaultValue: "0",
-    validate: (value) =>
-      Number.isInteger(Number(value)) && Number(value) >= 0
+    validate: (value) => {
+      const number = Number(value);
+      return Number.isInteger(number) && number >= 0 && number <= 9999
         ? ""
-        : "Urutan harus angka bulat 0 atau lebih.",
+        : "Urutan harus angka bulat 0 sampai 9999.";
+    },
     hint: "Makin kecil makin atas. Mengatur urutan baris {rekening} di pesan chat.",
   },
 ];

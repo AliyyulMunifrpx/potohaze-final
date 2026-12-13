@@ -50,7 +50,7 @@ function checkField(field, value, values) {
 
   if (field.type === "textarea") {
     return (
-      <textarea
+      <Input
         {...common}
         id={field.name}
         rows={field.rows ?? 4}

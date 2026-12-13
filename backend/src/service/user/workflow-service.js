@@ -8,6 +8,7 @@ import {
   removeWorkflowValidation,
 } from "../../validation/user/workflow-validation.js";
 import { syncBookingsCompletion } from "../../lib/booking-completion.js";
+import { assertQuota } from "../../lib/plan-access.js";
 
 const MAX_WORKFLOWS = 30;
 const select = { id: true, name: true, order: true };
@@ -30,6 +31,9 @@ async function create(user, params) {
         _max: { order: true },
         _count: { _all: true },
       });
+      // kuota plan (FREE: 5 tahap) dicek dulu; tahap yang sudah ada tetap bisa diubah / diurutkan / dihapus.
+      assertQuota(user, "workflow", agg._count._all);
+      // batas pengaman semua plan
       if (agg._count._all >= MAX_WORKFLOWS) {
         throw new ResponseError(400, "WORKFLOW_LIMIT_REACHED", {
           max: MAX_WORKFLOWS,
@@ -45,9 +49,10 @@ async function create(user, params) {
         select,
       });
 
-      // booking yang sudah ada ikut dapat tahap baru ini (deadline kosong)
+      // booking yang masih berjalan ikut dapat tahap baru ini (deadline kosong). Booking CANCELLED dan COMPLETED
+      // nggak ditambah: sudah dibatalkan / selesai, tahap baru nggak ada gunanya (dan nggak membuka lagi booking selesai).
       const bookings = await tx.booking.findMany({
-        where: { user_id: user.id },
+        where: { user_id: user.id, status: { notIn: ["CANCELLED", "COMPLETED"] } },
         select: { id: true },
       });
       if (bookings.length > 0) {

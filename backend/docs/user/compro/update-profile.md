@@ -9,9 +9,11 @@ Ubah draft / slug / template. Minimal satu field.
 |---|---|
 | `content` | **menggantikan seluruh draft** (kirim isi lengkap, bukan sebagian). Divalidasi ke schema template |
 | `slug` | ganti slug. Kalau sudah tayang, URL publik langsung berubah |
-| `template_id` | ganti template. **Wajib** disertai `content` baru (FE melakukan carry-over field yang sama). Pindah ke template `pro_required` hanya boleh untuk akun trial / PRO aktif (`403 PRO_REQUIRED`); mengirim ulang template yang **sama** bukan pemilihan baru |
+| `template_id` | ganti template. **Wajib** disertai `content` baru (FE melakukan carry-over field yang sama). Pindah ke template `pro_required` hanya boleh untuk akun trial / PRO aktif (`403 PRO_REQUIRED`) |
 
 Mengubah draft tidak mengubah halaman yang tayang; perlu [publish](publish-profile.md).
+
+**Akun yang turun ke free** dengan compro bertemplate PRO: semua `PATCH` ditolak (`403 PRO_REQUIRED`) **kecuali** yang pindah ke template free (`template_id` template free + `content`). Aturannya: template **hasil** `PATCH` harus boleh dipakai akun ini. Lihat [turun ke free](../overview.md#turun-ke-free-compro-template-pro-mati).
 
 ## Response 200
 
@@ -24,4 +26,4 @@ Objek compro (seperti [get-profile.md](get-profile.md)).
 | 404 | `COMPANY_PROFILE_NOT_FOUND`, `TEMPLATE_NOT_FOUND` |
 | 409 | `SLUG_TAKEN` |
 | 400 | `SLUG_RESERVED`, `COMPANY_PROFILE_INVALID` (`details.errors[]`), `CONTENT_TOO_LARGE`, `ASSET_NOT_FOUND`, pesan validasi (`template_id` tanpa `content`) |
-| 403 | `PRO_REQUIRED` |
+| 403 | `PRO_REQUIRED`: memilih template PRO tanpa trial / PRO aktif, atau compro masih di template PRO saat akun sudah free |

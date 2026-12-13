@@ -2,7 +2,7 @@
 
 `POST /api/additional-costs`
 
-Auth: Bearer token. Butuh trial / PRO aktif.
+Auth: login (cookie). Tanpa cek plan: akun free juga boleh. Kuota: free maksimal **5** jenis biaya ([kuota plan](../plan/quota.md)).
 
 Bikin jenis biaya tambahan baru (mis. "Cetak foto", "Transport luar kota").
 
@@ -10,9 +10,9 @@ Bikin jenis biaya tambahan baru (mis. "Cetak foto", "Transport luar kota").
 
 Body (JSON):
 
-| Field  | Tipe   | Wajib | Aturan  |
-| ------ | ------ | ----- | ------- |
-| `name` | string | ya    | max 100 |
+| Field | Tipe | Wajib | Aturan |
+| --- | --- | --- | --- |
+| `name` | string | ya | max 100 |
 
 ```json
 { "name": "Cetak foto" }
@@ -23,14 +23,14 @@ Body (JSON):
 `201 Created`
 
 ```json
-{
-  "data": { "id": "5e4d3c2b-1a0f-4e9d-8c7b-6a5f4e3d2c1b", "name": "Cetak foto" }
-}
+{ "data": { "id": "5e4d3c2b-1a0f-4e9d-8c7b-6a5f4e3d2c1b", "name": "Cetak foto" } }
 ```
+
+Akun free yang punya lebih dari 5 jenis (misal turun dari PRO) tetap bisa melihat, mengubah nama, dan menghapusnya; hanya membuat yang baru yang ditolak sampai sisanya di bawah 5.
 
 ## Error
 
-| Status | Code                                                   | Kapan                           |
-| ------ | ------------------------------------------------------ | ------------------------------- |
-| 400    | pesan validasi                                         | `name` kosong / terlalu panjang |
-| 403    | `PLAN_NOT_SELECTED` / `TRIAL_EXPIRED` / `PLAN_EXPIRED` | Akun nggak boleh menulis        |
+| Status | Code | Kapan |
+| --- | --- | --- |
+| 400 | pesan validasi | `name` kosong / terlalu panjang |
+| 403 | `ADDITIONAL_COST_LIMIT_REACHED` | Akun free sudah punya 5 jenis biaya. `details: { resource: "additional_cost", limit: 5, plan: "FREE" }` |

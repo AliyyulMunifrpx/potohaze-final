@@ -8,9 +8,9 @@ Status satu order. Dipakai **polling** oleh frontend setelah user membayar di Sn
 
 ## Request
 
-| Param | Tipe                   | Keterangan                        |
-| ----- | ---------------------- | --------------------------------- |
-| `id`  | string (`SUB-` + uuid) | `id` dari [checkout](checkout.md) |
+| Param | Tipe | Keterangan |
+| --- | --- | --- |
+| `id` | string (`SUB-` + uuid) | `id` dari [checkout](checkout.md) |
 
 ## Response sukses
 
@@ -41,15 +41,7 @@ Status satu order. Dipakai **polling** oleh frontend setelah user membayar di Sn
       "pro_ends_at": "2027-01-03T04:03:21.114Z",
       "ends_at": "2027-01-03T04:03:21.114Z",
       "days_left": 30,
-      "limits": {
-        "booking": null,
-        "customer": null,
-        "checklist_template": null,
-        "booking_checklist_item": null,
-        "package": 15,
-        "modal_template": null,
-        "booking_modal_item": null
-      }
+      "limits": { "booking": null, "customer": null, "checklist_template": null, "booking_checklist_item": null, "package": 15, "modal_template": null, "booking_modal_item": null, "additional_cost": null, "workflow": null }
     }
   }
 }
@@ -61,7 +53,7 @@ Status satu order. Dipakai **polling** oleh frontend setelah user membayar di Sn
 
 ## Error
 
-| Status | Code              | Kapan                                  |
-| ------ | ----------------- | -------------------------------------- |
-| 400    | pesan validasi    | `id` bukan format `SUB-...`            |
-| 404    | `ORDER_NOT_FOUND` | order nggak ada / bukan milik akun ini |
+| Status | Code | Kapan |
+| --- | --- | --- |
+| 400 | pesan validasi | `id` bukan format `SUB-...` |
+| 404 | `ORDER_NOT_FOUND` | order nggak ada / bukan milik akun ini |

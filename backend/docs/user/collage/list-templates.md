@@ -23,6 +23,7 @@ Template kolase yang aktif, urut `sort_order` lalu `name`, maksimal 200. Dipangg
 - `pro_required`: template khusus akun trial / PRO aktif.
 - `locked`: `true` kalau `pro_required` **dan** akun ini tidak punya trial / PRO aktif (trial berjalan dan PRO setara; akun expired / belum memilih plan terkunci; super admin tidak pernah terkunci). FE menampilkan gembok dan tidak membuka customize / unduh. Template terkunci **tetap membawa layout lengkap** untuk pratinjau.
 - `photo_count` dan `has_text`: untuk filter / label di FE.
+- Elemen `type: "image"` (gambar dekorasi) membawa `url` publik gambarnya, dimuat FE dengan `crossOrigin="anonymous"` ([catatan CORS](../overview.md#gambar-dekorasi-image-dan-cors)). `url` bisa `null` kalau gambarnya hilang: lewati elemen itu.
 - Perhatikan: `locked` hanya petunjuk untuk UI, server tidak bisa memaksanya karena kolase dirender di browser ([penjelasan](../overview.md#template-khusus-pro-pro_required)).
 
 Cara membaca `layout` dan `fields`: [overview.md](../overview.md#alur-frontend) dan [template-format.md](../template-format.md).

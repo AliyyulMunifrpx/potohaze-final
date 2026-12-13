@@ -7,7 +7,7 @@ import bookingChecklistController from "../../controller/user/booking-checklist-
 import bookingTrackingController from "../../controller/user/booking-tracking-controller.js";
 import bookingModalController from "../../controller/user/booking-modal-controller.js";
 import chatRenderController from "../../controller/user/chat-render-controller.js";
-
+import invoiceController from "../../controller/user/invoice-controller.js";
 const bookingRouter = express.Router();
 
 bookingRouter.post("/", bookingController.create);
@@ -48,7 +48,9 @@ bookingRouter.delete(
   "/:id/payments/:paymentId",
   bookingPaymentController.remove,
 );
-
+// taruh dekat route payments
+bookingRouter.get("/:id/invoice", invoiceController.getForBooking); // revisi 16 (baru)
+bookingRouter.get("/:id/payments/:paymentId/invoice", invoiceController.get); // kuitansi per pembayaran (dari fitur invoice sebelumnya)
 bookingRouter.get(
   "/:id/chat-templates/:templateId/render",
   chatRenderController.render,

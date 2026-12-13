@@ -12,6 +12,9 @@ import {
   FiMenu,
   FiX,
 } from "react-icons/fi";
+import { TbReportAnalyticsFilled } from "react-icons/tb";
+import { FaInstagram } from "react-icons/fa";
+
 import {
   IoHome,
   IoClipboard,
@@ -26,6 +29,7 @@ import {
   IoChatbubbles,
   IoPerson,
   IoLogOut,
+  IoDocument,
 } from "react-icons/io5";
 import TopbarActions from "./topbar-actions.jsx"; // sesuaikan path
 import { getPage } from "./page-config.js"; // sesuaikan path
@@ -38,6 +42,7 @@ const MENU_GROUPS = [
       { label: "Booking", href: "/booking", icon: IoClipboard },
       { label: "Klien", href: "/client", icon: IoPeople },
       { label: "Kalender", href: "/calendar", icon: IoCalendar },
+      { label: "Kolase Instagram", href: "/collages", icon: FaInstagram },
     ],
   },
   {
@@ -57,6 +62,11 @@ const MENU_GROUPS = [
         label: "Modal setiap booking",
         href: "/modal-template",
         icon: IoWallet,
+      },
+      {
+        label: "Laporan Keuangan",
+        href: "/report",
+        icon: TbReportAnalyticsFilled,
       },
     ],
   },

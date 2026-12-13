@@ -6,12 +6,12 @@ Satu booking punya **satu gallery**: link folder Google Drive, kuota pilihan, ba
 
 ## Pembagian tugas
 
-| Siapa | Apa |
-|---|---|
-| Fotografer | isi link folder Drive (harus publik), kuota, durasi, lalu "Kirim ke klien" |
-| Backend | validasi link (folder publik?), hitung batas waktu, simpan pilihan klien |
-| FE (halaman klien) | tampilkan foto dari folder Drive publik, klien menandai foto, kirim daftar `{id, name}` ke backend |
-| FE (halaman fotografer) | tampilkan pilihan klien, dan/atau susun pesan chat dari daftar nama foto |
+| Siapa                   | Apa                                                                                                |
+| ----------------------- | -------------------------------------------------------------------------------------------------- |
+| Fotografer              | isi link folder Drive (harus publik), kuota, durasi, lalu "Kirim ke klien"                         |
+| Backend                 | validasi link (folder publik?), hitung batas waktu, simpan pilihan klien                           |
+| FE (halaman klien)      | tampilkan foto dari folder Drive publik, klien menandai foto, kirim daftar `{id, name}` ke backend |
+| FE (halaman fotografer) | tampilkan pilihan klien, dan/atau susun pesan chat dari daftar nama foto                           |
 
 Backend **tidak** membaca isi folder Drive dan tidak memverifikasi bahwa foto yang dipilih benar ada di folder. Daftar pilihan adalah data kiriman klien apa adanya (format dan panjang divalidasi, isinya tidak).
 
@@ -29,7 +29,7 @@ Backend **tidak** membaca isi folder Drive dan tidak memverifikasi bahwa foto ya
 - Folder harus **"Anyone with the link" (Siapa saja yang memiliki link) minimal Viewer**. Server memintanya ke Drive API tanpa login, jadi hanya lolos kalau memang publik.
 - Pengecekan dilakukan saat **simpan** (hanya kalau link/folder-nya berubah) dan saat **kirim ke klien** (karena pengaturan berbagi bisa diubah setelah disimpan).
 - Setup server (API key): [drive-api-setup.md](../setup/drive-api-setup.md).
-- Keterbatasan: folder lama (sebelum 2021) yang butuh *resource key* bisa dianggap tidak publik. Minta fotografer membuat ulang link berbagi (Share -> Anyone with the link -> Copy link).
+- Keterbatasan: folder lama (sebelum 2021) yang butuh _resource key_ bisa dianggap tidak publik. Minta fotografer membuat ulang link berbagi (Share -> Anyone with the link -> Copy link).
 
 ## Aturan
 
@@ -37,7 +37,7 @@ Backend **tidak** membaca isi folder Drive dan tidak memverifikasi bahwa foto ya
   - `opens_at` kosong -> `DRAFT`
   - sekarang <= `select_until` -> `OPEN`
   - sekarang > `select_until` -> `EXPIRED`
-- **Batas waktu = akhir hari (23:59:59) zona waktu akun fotografer**, pada tanggal *hari kirim + durasi*. Contoh: dikirim 1 Des jam 10.00 WIB, durasi 7 hari -> sampai 8 Des 23:59:59 WIB.
+- **Batas waktu = akhir hari (23:59:59) zona waktu akun fotografer**, pada tanggal _hari kirim + durasi_. Contoh: dikirim 1 Des jam 10.00 WIB, durasi 7 hari -> sampai 8 Des 23:59:59 WIB.
 - **Kuota ditegakkan saat klien menyimpan pilihan**: lebih dari kuota ditolak `SELECTION_OVER_QUOTA`. `quota: null` = tidak dibatasi (maks 500 foto per simpan).
 - Durasi 1-365 hari (bawaan 7). Kuota 1-100.000.
 - Mengganti ke **folder Drive lain** mengosongkan pilihan klien yang lama (id file dari folder lama sudah tidak berlaku). Mengubah kuota / durasi tidak menghapus pilihan.
@@ -47,14 +47,14 @@ Backend **tidak** membaca isi folder Drive dan tidak memverifikasi bahwa foto ya
 
 ## Endpoint
 
-| Method | URL | Auth | Doc |
-|---|---|---|---|
-| GET | `/api/bookings/:id/gallery` | cookie | [get-gallery.md](get-gallery.md) |
-| PUT | `/api/bookings/:id/gallery` | cookie | [save-gallery.md](save-gallery.md) |
-| POST | `/api/bookings/:id/gallery/send` | cookie | [send-gallery.md](send-gallery.md) |
-| DELETE | `/api/bookings/:id/gallery` | cookie | [delete-gallery.md](delete-gallery.md) |
-| PUT | `/api/public/tracking/:token/gallery/selection` | tidak ada | [selection.md](selection.md) |
-| GET | `/api/public/tracking/:token` | tidak ada | [get-public-tracking.md](../tracking/public/get-public-tracking.md) (bagian `gallery`) |
+| Method | URL                                             | Auth      | Doc                                                                                    |
+| ------ | ----------------------------------------------- | --------- | -------------------------------------------------------------------------------------- |
+| GET    | `/api/bookings/:id/gallery`                     | cookie    | [get-gallery.md](get-gallery.md)                                                       |
+| PUT    | `/api/bookings/:id/gallery`                     | cookie    | [save-gallery.md](save-gallery.md)                                                     |
+| POST   | `/api/bookings/:id/gallery/send`                | cookie    | [send-gallery.md](send-gallery.md)                                                     |
+| DELETE | `/api/bookings/:id/gallery`                     | cookie    | [delete-gallery.md](delete-gallery.md)                                                 |
+| PUT    | `/api/public/tracking/:token/gallery/selection` | tidak ada | [selection.md](selection.md)                                                           |
+| GET    | `/api/public/tracking/:token`                   | tidak ada | [get-public-tracking.md](../tracking/public/get-public-tracking.md) (bagian `gallery`) |
 
 ## Objek gallery (sisi fotografer)
 
@@ -84,17 +84,17 @@ Backend **tidak** membaca isi folder Drive dan tidak memverifikasi bahwa foto ya
 
 ## Error code
 
-| Status | Code | Arti |
-|---|---|---|
-| 404 | `BOOKING_NOT_FOUND` | booking tidak ada / bukan milik user |
-| 404 | `GALLERY_NOT_FOUND` | booking itu belum punya gallery (send / delete) |
-| 409 | `BOOKING_CANCELLED` | "Kirim ke klien" untuk booking yang dibatalkan |
-| 400 | pesan validasi | `drive_url` bukan link folder Drive, kuota / durasi di luar batas, field asing |
-| 400 | `DRIVE_LINK_NOT_PUBLIC` | folder tidak publik ("Anyone with the link" belum diaktifkan) atau tidak ditemukan |
-| 400 | `DRIVE_LINK_NOT_FOLDER` | link menunjuk ke file, bukan folder |
-| 400 | `DRIVE_LINK_INVALID` | (send) gallery lama berisi link non-Drive; simpan ulang dengan link folder |
-| 502 | `DRIVE_CHECK_FAILED` | Drive API gagal / timeout / kuota API habis. Bukan salah user, coba lagi |
-| 500 | `DRIVE_API_KEY_MISSING` | server belum diberi `GOOGLE_DRIVE_API_KEY` |
+| Status | Code                    | Arti                                                                               |
+| ------ | ----------------------- | ---------------------------------------------------------------------------------- |
+| 404    | `BOOKING_NOT_FOUND`     | booking tidak ada / bukan milik user                                               |
+| 404    | `GALLERY_NOT_FOUND`     | booking itu belum punya gallery (send / delete)                                    |
+| 409    | `BOOKING_CANCELLED`     | "Kirim ke klien" untuk booking yang dibatalkan                                     |
+| 400    | pesan validasi          | `drive_url` bukan link folder Drive, kuota / durasi di luar batas, field asing     |
+| 400    | `DRIVE_LINK_NOT_PUBLIC` | folder tidak publik ("Anyone with the link" belum diaktifkan) atau tidak ditemukan |
+| 400    | `DRIVE_LINK_NOT_FOLDER` | link menunjuk ke file, bukan folder                                                |
+| 400    | `DRIVE_LINK_INVALID`    | (send) gallery lama berisi link non-Drive; simpan ulang dengan link folder         |
+| 502    | `DRIVE_CHECK_FAILED`    | Drive API gagal / timeout / kuota API habis. Bukan salah user, coba lagi           |
+| 500    | `DRIVE_API_KEY_MISSING` | server belum diberi `GOOGLE_DRIVE_API_KEY`                                         |
 
 ## Catatan
 

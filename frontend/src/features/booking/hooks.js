@@ -26,6 +26,7 @@ import {
 const RELATED_KEYS = [
   ["bookings"], // daftar booking (prefix dari ["bookings", params])
   ["dashboard"],
+  ["report"], // laporan: uang masuk dan penjualan ikut berubah
   ["pipeline"],
   ["calendar"],
   ["customers"],

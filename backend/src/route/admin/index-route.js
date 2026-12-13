@@ -7,12 +7,16 @@ import comproTemplateRouter from "./compro-template-route.js";
 import statsRouter from "./stats-route.js";
 import userRouter from "./user-route.js";
 import express from "express";
-
+import collageAssetRouter from "./collage-asset-route.js"; // route/admin/
+import dashboardRouter from "./dashboard-route.js";
 const adminRouter = express.Router();
 adminRouter.use("/collage-templates", collageTemplateRouter);
-
+adminRouter.use("/collage-templates", collageTemplateRouter);
 adminRouter.use(authMiddleware, requireRole("SUPER_ADMIN"));
+adminRouter.use("/dashboard", dashboardRouter);
+adminRouter.use("/collage-assets", collageAssetRouter);
+
 adminRouter.use("/users", userRouter);
 adminRouter.use("/stats", statsRouter);
-adminRouter.use("/company-profiles", comproTemplateRouter);
+adminRouter.use("/compro-templates", comproTemplateRouter);
 export default adminRouter;

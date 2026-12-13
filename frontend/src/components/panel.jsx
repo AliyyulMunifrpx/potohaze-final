@@ -9,6 +9,7 @@ export default function Panel({
   contentClassName = "",
   children,
   total,
+  description,
 }) {
   return (
     <section
@@ -37,6 +38,9 @@ export default function Panel({
       <div className={twMerge("min-h-0 flex-1", contentClassName)}>
         {children}
       </div>
+      {description && (
+        <p className="mt-2 text-sm text-secondary/60">{description}</p>
+      )}
     </section>
   );
 }

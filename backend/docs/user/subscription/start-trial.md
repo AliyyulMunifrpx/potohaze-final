@@ -23,24 +23,16 @@ Tanpa body.
     "pro_ends_at": null,
     "ends_at": "2026-12-11T03:27:00.000Z",
     "days_left": 7,
-    "limits": {
-      "booking": null,
-      "customer": null,
-      "checklist_template": null,
-      "booking_checklist_item": null,
-      "package": 15,
-      "modal_template": null,
-      "booking_modal_item": null
-    }
+    "limits": { "booking": null, "customer": null, "checklist_template": null, "booking_checklist_item": null, "package": 15, "modal_template": null, "booking_modal_item": null, "additional_cost": null, "workflow": null }
   }
 }
 ```
 
 ## Error
 
-| Status | Code                  | Kapan                                                        |
-| ------ | --------------------- | ------------------------------------------------------------ |
-| 409    | `TRIAL_NOT_AVAILABLE` | Akun sudah pernah trial atau sudah punya plan (bukan `NONE`) |
+| Status | Code | Kapan |
+| --- | --- | --- |
+| 409 | `TRIAL_NOT_AVAILABLE` | Akun sudah pernah trial atau sudah punya plan (bukan `NONE`) |
 
 ## Catatan frontend
 
