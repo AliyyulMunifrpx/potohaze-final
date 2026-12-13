@@ -327,3 +327,128 @@ export function getSchemaProblems(model) {
   if (schemaByteSize(model) > 64000) problems.push("Schema melebihi 64 KB.");
   return problems;
 }
+
+// ---------------------------------------------------------------------------
+// Edit: schema dari server -> model builder
+// ---------------------------------------------------------------------------
+
+const str = (v) => (v === undefined || v === null ? "" : String(v));
+
+function fromField(f) {
+  const type = f?.type ?? "text";
+  const base = newField(type, []);
+  const field = {
+    ...base,
+    key: str(f?.key),
+    type,
+    label: str(f?.label),
+    help: str(f?.help),
+    required: f?.required === true,
+    min_length: str(f?.min_length),
+    max_length: str(f?.max_length),
+    min: str(f?.min),
+    max: str(f?.max),
+    integer: f?.integer === true,
+  };
+
+  if (type === "boolean") field.default = f?.default === true;
+  else if (type === "image" || type === "list") field.default = "";
+  else field.default = str(f?.default);
+
+  if (type === "select") {
+    const options = Array.isArray(f?.options)
+      ? f.options.map((o) => ({ value: str(o?.value), label: str(o?.label) }))
+      : [];
+    field.options = options.length > 0 ? options : [{ value: "", label: "" }];
+  } else {
+    field.options = [];
+  }
+
+  field.fields =
+    type === "list" && Array.isArray(f?.fields) ? f.fields.map(fromField) : [];
+  if (type === "list" && field.fields.length === 0)
+    field.fields = [newField("text", [])];
+
+  return field;
+}
+
+/** Schema dari server ({ theme, sections }) -> model yang dipakai builder. */
+export function fromSchema(schema) {
+  return {
+    theme: Array.isArray(schema?.theme) ? schema.theme.map(fromField) : [],
+    sections: Array.isArray(schema?.sections)
+      ? schema.sections.map((s) => ({
+          uid: rid(),
+          key: str(s?.key),
+          label: str(s?.label),
+          help: str(s?.help),
+          fields: Array.isArray(s?.fields) ? s.fields.map(fromField) : [],
+        }))
+      : [],
+  };
+}
+
+// JSON dengan urutan key yang stabil, untuk membandingkan dua schema.
+export function stableStringify(value) {
+  if (Array.isArray(value)) return `[${value.map(stableStringify).join(",")}]`;
+  if (value && typeof value === "object") {
+    return `{${Object.keys(value)
+      .sort()
+      .map((k) => `${JSON.stringify(k)}:${stableStringify(value[k])}`)
+      .join(",")}}`;
+  }
+  return JSON.stringify(value);
+}
+
+const KNOWN_FIELD_PROPS = new Set([
+  "key",
+  "type",
+  "label",
+  "help",
+  "required",
+  "default",
+  "min_length",
+  "max_length",
+  "min",
+  "max",
+  "integer",
+  "options",
+  "fields",
+]);
+const KNOWN_SECTION_PROPS = new Set(["key", "label", "help", "fields"]);
+
+function unknownPropsIn(fields, where, out) {
+  (Array.isArray(fields) ? fields : []).forEach((f) => {
+    const at = `${where} → ${f?.key ?? "?"}`;
+    Object.keys(f ?? {}).forEach((k) => {
+      if (!KNOWN_FIELD_PROPS.has(k)) out.push(`${at}: properti "${k}"`);
+    });
+    if (f?.type === "list") unknownPropsIn(f.fields, at, out);
+  });
+}
+
+/**
+ * Builder hanya mengenal properti yang ditulis compileSchema(). Properti lain di schema dari server
+ * hilang kalau schema disimpan dari builder. (Nilai bawaan yang diisi backend, mis. max_length 200,
+ * bukan masalah: itu dikenal builder dan dikirim balik apa adanya.)
+ */
+export function getSchemaImportWarnings(schema) {
+  const unknown = [];
+  unknownPropsIn(schema?.theme, "theme", unknown);
+  (Array.isArray(schema?.sections) ? schema.sections : []).forEach((s) => {
+    const where = `Bagian ${s?.key ?? "?"}`;
+    Object.keys(s ?? {}).forEach((k) => {
+      if (!KNOWN_SECTION_PROPS.has(k))
+        unknown.push(`${where}: properti "${k}"`);
+    });
+    unknownPropsIn(s?.fields, where, unknown);
+  });
+  if (unknown.length === 0) return [];
+  return [
+    `Schema ini punya properti yang tidak dikenali builder dan akan hilang kalau disimpan: ${unknown
+      .slice(0, 5)
+      .join(
+        "; ",
+      )}${unknown.length > 5 ? ` (+${unknown.length - 5} lagi)` : ""}.`,
+  ];
+}
