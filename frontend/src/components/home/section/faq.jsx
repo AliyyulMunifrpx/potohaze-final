@@ -47,7 +47,7 @@ const FAQ = [
         Pro tetap aktif sampai masa berlakunya habis. Dana hanya dikembalikan
         kalau ada pembayaran ganda atau kesalahan sistem. Detailnya ada di{" "}
         <Link
-          href="/pembayaran-dan-pengembalian"
+          href="/payment-policy"
           className="text-accent underline underline-offset-4"
         >
           Kebijakan Pembayaran dan Pengembalian Dana
