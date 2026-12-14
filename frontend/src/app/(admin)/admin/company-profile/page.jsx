@@ -12,7 +12,11 @@ import Button from "../../../../components/button.jsx";
 import notify from "../../../../lib/notify.js";
 import { normalizeApiError } from "../../../../lib/api/errors.js";
 import CollageTemplateCard from "../../../../components/collage-template-card.jsx";
-import { useAdminComproTemplates } from "../../../../features/compro/hooks.js";
+import ConfirmModal from "../../../../components/confirm-modal.jsx";
+import {
+  useAdminComproTemplates,
+  useDeleteComproTemplate,
+} from "../../../../features/compro/hooks.js";
 
 const LIMIT = 12; // kelipatan 2, 3, dan 4 supaya grid terisi rapi di tiap lebar layar
 
@@ -26,7 +30,7 @@ const PLAN_OPTIONS = [
 ];
 
 // Card yang sama dengan daftar template kolase; yang beda hanya isi barisnya.
-function ComproCard({ template }) {
+function ComproCard({ template, onEdit, onDelete }) {
   const sectionCount = template.schema?.sections?.length ?? 0;
 
   return (
@@ -61,9 +65,29 @@ function ComproCard({ template }) {
           </p>
         </>
       }
+      actions={
+        <div className="flex gap-2">
+          <Button
+            type="button"
+            label="Edit"
+            className="w-full flex-1"
+            onClick={onEdit}
+          />
+          <Button
+            type="button"
+            secondary
+            label="Hapus"
+            className="bg-secondary/5 text-destructive"
+            onClick={onDelete}
+          />
+        </div>
+      }
     />
   );
 }
+
+const inUseMessage = (count) =>
+  `Template masih dipakai ${count} compro, jadi tidak bisa dihapus. Nonaktifkan saja lewat Edit.`;
 
 export default function AdminComproTemplatesPage() {
   const router = useRouter();
@@ -81,6 +105,40 @@ export default function AdminComproTemplatesPage() {
 
   const { data, isLoading, isFetching, error, refetch } =
     useAdminComproTemplates();
+
+  // Hapus template: tampilkan konfirmasi dulu. ConfirmModal mengunci tombolnya sendiri selama
+  // onConfirm berjalan, jadi di sini pakai mutateAsync dan error ditangani sendiri (tidak di-throw).
+  const [toDelete, setToDelete] = useState(null);
+  const { mutateAsync: deleteTemplate } = useDeleteComproTemplate();
+
+  const askDelete = (template) => {
+    // Sudah kelihatan dari daftar: tidak perlu membuka konfirmasi lalu ditolak server.
+    if ((template.profiles_using ?? 0) > 0) {
+      notify.error(inUseMessage(template.profiles_using));
+      return;
+    }
+    setToDelete(template);
+  };
+
+  const confirmDelete = async () => {
+    if (!toDelete) return;
+    try {
+      await deleteTemplate(toDelete.id);
+      notify.success("Template dihapus");
+      setToDelete(null);
+    } catch (err) {
+      const apiError = normalizeApiError(err);
+      if (apiError.code === "TEMPLATE_IN_USE") {
+        // details.used_by = jumlah compro (lokasi `details` di body kutebak, sama seperti di form)
+        const body = err?.response?.data;
+        const usedBy = (body?.errors?.details ?? body?.details)?.used_by;
+        notify.error(usedBy ? inUseMessage(usedBy) : apiError.message);
+      } else {
+        notify.error(apiError.message);
+      }
+      setToDelete(null);
+    }
+  };
 
   useEffect(() => {
     if (!error) return;
@@ -135,16 +193,6 @@ export default function AdminComproTemplatesPage() {
                 className="h-24 flex-1 animate-pulse bg-secondary/10"
               />
             ))}
-      </div>
-
-      <div className="flex justify-end">
-        <div className="w-full max-w-[200px]">
-          <Button
-            type="button"
-            label="Buat Template"
-            onClick={() => router.push("/admin/company-profile/create")}
-          />
-        </div>
       </div>
 
       <TableSection
@@ -208,11 +256,27 @@ export default function AdminComproTemplatesPage() {
         ) : (
           <ul className="grid grid-cols-1 gap-4 rounded-xl bg-primary p-4 sm:grid-cols-2 lg:grid-cols-4">
             {rows.map((template) => (
-              <ComproCard key={template.id} template={template} />
+              <ComproCard
+                key={template.id}
+                template={template}
+                onDelete={() => askDelete(template)}
+                onEdit={() =>
+                  router.push(`/admin/compro-templates/${template.id}`)
+                }
+              />
             ))}
           </ul>
         )}
       </TableSection>
+
+      <ConfirmModal
+        open={Boolean(toDelete)}
+        onClose={() => setToDelete(null)}
+        title="Hapus template?"
+        message={`Template "${toDelete?.name ?? ""}" dihapus permanen dan tidak bisa dikembalikan. Kalau hanya ingin menyembunyikannya dari user baru, nonaktifkan lewat Edit.`}
+        confirmLabel="Hapus"
+        onConfirm={confirmDelete}
+      />
     </div>
   );
 }

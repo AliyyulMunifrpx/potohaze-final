@@ -46,6 +46,20 @@ export const PAGES = {
       href: "/admin/collage-templates/create",
     },
   },
+  "/admin/company-profile": {
+    title: () => "Tempalte Landing Page",
+    action: {
+      key: "compro",
+      label: "Landing Page",
+      href: "/admin/company-profile/create",
+    },
+  },
+  "/admin/users": {
+    title: () => "Kelola Pengguna",
+  },
+  "/admin": {
+    title: (user) => `Selamat datang ${user?.name ?? ""}`,
+  },
 };
 
 // Cocok terpanjang, jadi /dashboard/booking/123 tetap memakai /dashboard/booking.

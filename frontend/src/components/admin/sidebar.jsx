@@ -24,24 +24,26 @@ import {
 } from "react-icons/io5";
 import TopbarActions from "../user/topbar-actions.jsx"; // sesuaikan path
 import { getPage } from "../user/page-config.js";
+import { FaImage } from "react-icons/fa";
 
 const MENU_GROUPS = [
   {
     title: "Admin",
     items: [
-      { label: "Dashboard", href: "/admin", icon: IoHome },
+      { label: "Beranda", href: "/admin", icon: IoHome },
+
+      { label: "Pengguna", href: "/admin/users", icon: IoPeople },
       { label: "Kolase", href: "/admin/collage-templates", icon: IoImages },
+
+      {
+        label: "Aset Kolase",
+        href: "/admin/collage-assets",
+        icon: FaImage,
+      },
       {
         label: "Company Profile",
         href: "/admin/company-profile",
         icon: IoBusiness,
-      },
-      { label: "User", href: "/user", icon: IoPeople },
-      { label: "Stats", href: "/stats", icon: IoStatsChart },
-      {
-        label: "Aset Kolase",
-        href: "/admin/collage-assets",
-        icon: IoStatsChart,
       },
     ],
   },

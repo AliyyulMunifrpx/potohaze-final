@@ -1,12 +1,31 @@
-import api from "../../lib/api/client.js"; // sesuaikan: samakan dengan import di file api Anda yang lain
+import api from "../../lib/api/client.js";
 
-// Semua template (aktif dan nonaktif), lengkap dengan schema dan profiles_using.
+// GET: Semua template (aktif dan nonaktif)
 export async function fetchAdminComproTemplates() {
   const res = await api.get("/admin/compro-templates");
   return res.data;
 }
 
+// GET: Detail satu template
+export async function fetchAdminComproTemplate(id) {
+  const res = await api.get(`/admin/compro-templates/${id}`);
+  return res.data;
+}
+
+// POST: Buat template
 export async function createComproTemplate(payload) {
   const res = await api.post("/admin/compro-templates", payload);
+  return res.data;
+}
+
+// PATCH: Update template (hanya field yang berubah)
+export async function updateComproTemplate(id, payload) {
+  const res = await api.patch(`/admin/compro-templates/${id}`, payload);
+  return res.data;
+}
+
+// DELETE: Hapus template
+export async function deleteComproTemplate(id) {
+  const res = await api.delete(`/admin/compro-templates/${id}`);
   return res.data;
 }
