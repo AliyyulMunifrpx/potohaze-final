@@ -93,7 +93,7 @@ export default function FaqSection() {
           className="relative z-10 max-w-6xl mx-auto rounded-3xl py-4 md:p-10 grid gap-10 lg:grid-cols-[2fr_3fr]"
         >
           {/* kiri: judul di atas, kontak di bawah, nempel pas discroll */}
-          <div className="flex flex-col justify-between gap-10 lg:sticky lg:top-40 lg:self-start lg:min-h-[28rem]">
+          <div className="flex flex-col justify-between gap-10 lg:sticky lg:top-56 lg:self-start lg:min-h-[28rem]">
             <div>
               <h2 className="mt-4 text-4xl md:text-5xl leading-tight text-secondary">
                 Pertanyaan yang sering ditanyain

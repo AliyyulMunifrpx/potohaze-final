@@ -15,15 +15,15 @@ import { PACKAGE_LIMIT_FREE, PACKAGE_LIMIT_PRO } from "./package.js";
 // lalu panggil assertQuota(user, "<key>", jumlahYangSudahAda) di service sebelum create.
 export const PLAN_QUOTA = Object.freeze({
   FREE: Object.freeze({
-    booking: 3, // semua booking selain CANCELLED (INQUIRY ikut dihitung)
-    customer: 3, // semua klien, termasuk yang dibuat lewat booking
-    checklist_template: 5, // item template checklist
+    booking: 5, // semua booking selain CANCELLED (INQUIRY ikut dihitung)
+    customer: 5, // semua klien, termasuk yang dibuat lewat booking
+    checklist_template: 7, // item template checklist
     booking_checklist_item: 0, // item per booking; 0 = tidak boleh nambah item (salinan template tetap ada)
     package: PACKAGE_LIMIT_FREE, // semua paket, aktif maupun nonaktif
-    modal_template: 5, // item template modal
+    modal_template: 7, // item template modal
     booking_modal_item: 0, // item modal per booking; 0 = tidak boleh nambah item (salinan template tetap ada)
-    additional_cost: 5, // jenis biaya tambahan (master)
-    workflow: 5, // tahap workflow (master)
+    additional_cost: 7, // jenis biaya tambahan (master)
+    workflow: 7, // tahap workflow (master)
   }),
   PRO: Object.freeze({
     booking: null,

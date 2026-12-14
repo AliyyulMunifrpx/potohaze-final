@@ -52,8 +52,11 @@ const PLANS = [
 function PlanCard({ plan }) {
   return (
     <div
-      className={`relative flex flex-col p-6 ${
-        plan.highlight ? "bg-gradasi rounded-3xl" : ""
+      data-speed={plan.highlight ? "0.06" : "-0.08"}
+      className={`max-lg:transform-none! relative flex flex-col p-6 lg:flex-1 ${
+        plan.highlight
+          ? "bg-gradasi rounded-3xl lg:z-10 order-first lg:order-none md:col-span-2 md:justify-self-center md:w-[calc(50%-1rem)] lg:w-auto"
+          : "lg:z-20"
       }`}
     >
       {plan.highlight && plan.badge && (
@@ -83,7 +86,7 @@ function PlanCard({ plan }) {
 }
 export default function PackageItem() {
   return (
-    <div className="w-full flex flex-col items-stretch gap-8 justify-center md:flex-row">
+    <div className="w-full max-w-6xl mx-auto flex flex-col gap-8 md:grid md:grid-cols-2 lg:flex lg:flex-row lg:items-stretch">
       {PLANS.map((plan) => (
         <PlanCard key={plan.id} plan={plan} />
       ))}

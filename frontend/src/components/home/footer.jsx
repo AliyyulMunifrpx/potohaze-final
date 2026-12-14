@@ -10,7 +10,7 @@ import { appData } from "../../data/app.js";
 
 const MENU = [
   {
-    judul: "Produk",
+    judul: "Navigasi",
     links: [
       { label: "Fitur unggulan", href: "/#features" },
       { label: "Harga", href: "/#price" },
@@ -49,12 +49,16 @@ const LINK = "text-secondary hover:text-accent transition-colors";
 export default function Footer() {
   return (
     <footer className="w-full min-h-[50dvh] md:pt-24 flex flex-col bg-landing">
-      <div className="w-full max-w-6xl mx-auto px-8 py-16 grid gap-10 md:grid-cols-4">
-        <Link href="/" className="flex items-center gap-1 self-start">
+      <div className="w-full max-w-6xl mx-auto px-8 py-16 grid gap-10 md:grid-cols-3 lg:grid-cols-4">
+        {" "}
+        <Link
+          href="/"
+          className="flex items-center gap-1 self-start md:row-span-2 lg:row-span-1"
+        >
+          {" "}
           <Image src={appData.logo_url} alt="" width={56} height={56} />
           <span className="text-lg text-secondary">{appData.name}</span>
         </Link>
-
         {MENU.map((grup) => (
           <nav key={grup.judul} aria-label={grup.judul}>
             <p className="mb-4 font-light uppercase text-secondary/70">
@@ -71,8 +75,8 @@ export default function Footer() {
             </ul>
           </nav>
         ))}
-
-        <div>
+        <div className="md:col-span-2 lg:col-span-1">
+          {" "}
           <p className="mb-4 font-light uppercase text-secondary/70">Kontak</p>
           <ul className="flex flex-col gap-3 text-sm">
             {KONTAK.map(({ label, href, Icon }) => (

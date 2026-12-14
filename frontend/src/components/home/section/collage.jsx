@@ -5,7 +5,7 @@ import Parallax from "../parallax.jsx";
 
 export default function CollageSection() {
   return (
-    <GridBackground fade="circle" background="transparent">
+    <GridBackground fade="circle" background="transparent" opacity="0">
       <Parallax />
       <section className="relative w-full h-full flex flex-col overflow-x-clip">
         <div className="flex flex-col gap-16 ">
@@ -40,7 +40,7 @@ export default function CollageSection() {
         {/* fan kiri */}
         <div
           data-speed="-0.15"
-          className="pointer-events-none absolute z-30 top-[60%] md:top-[70%] scale-20 md:scale-40 -left-40 md:-left-24"
+          className="pointer-events-none absolute z-30 top-[60%] md:top-[70%] scale-30 md:scale-40 -left-50 md:-left-24"
         >
           <SpinningFan reverse />
         </div>

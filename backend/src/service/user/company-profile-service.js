@@ -5,6 +5,7 @@ import { RESERVED_SLUGS } from "../../config/compro.js";
 import { validateContent, collectImageIds } from "../../lib/compro-schema.js";
 import { assertAssetsOwned, resolveAssetUrls } from "../../lib/compro-assets.js";
 import { isLocked } from "../../lib/pro-access.js";
+import { isPublishedTemplateLocked } from "../../lib/compro-access.js";
 import {
   createCompanyProfileValidation,
   updateCompanyProfileValidation,
@@ -27,7 +28,10 @@ const profileSelect = {
 
 // ---------------------------------------------------------------- helpers
 
-async function present(p) {
+// `locked`  : template compro ini (draft) terkunci untuk akun ini (template PRO, akun bukan trial / PRO aktif).
+//             Selama true, compro tidak bisa diedit / dipublish; satu-satunya jalan: PATCH pindah ke template free.
+// `is_live` : halaman publik benar-benar tampil sekarang (sudah publish DAN template yang tayang tidak terkunci).
+async function present(p, user) {
   const same =
     p.published_content !== null &&
     p.published_template_key === p.template.key &&
@@ -37,6 +41,8 @@ async function present(p) {
     id: p.id,
     slug: p.slug,
     is_published: p.is_published,
+    is_live: p.is_published && p.published_content !== null && !(await isPublishedTemplateLocked(prisma, p, user)),
+    locked: isLocked(p.template, user),
     published_at: p.published_at,
     has_unpublished_changes: !same,
     template: p.template,
@@ -63,8 +69,10 @@ async function findActiveTemplate(id) {
   return tpl;
 }
 
-// Template PRO hanya boleh DIPILIH akun trial / PRO aktif (membuat compro, atau pindah ke template itu).
-// Compro yang sudah memakai template PRO tidak dimatikan kalau akunnya turun: yang ditolak hanya pemilihan baru.
+// Template PRO hanya boleh dipakai akun trial / PRO aktif: dipilih (membuat compro, pindah template), diedit,
+// dan dipublish. Akun yang turun ke free: compro bertemplate PRO mati (publik 404, edit / publish ditolak) sampai
+// pindah ke template free atau kembali trial / PRO. Dipanggil dengan template HASIL perubahan, jadi PATCH yang
+// pindah ke template free lolos, sedangkan PATCH yang tetap di template PRO ditolak.
 function assertTemplateAllowed(user, template) {
   if (isLocked(template, user)) throw new ResponseError(403, "PRO_REQUIRED");
 }
@@ -113,7 +121,7 @@ async function get(user) {
     where: { user_id: user.id },
     select: profileSelect,
   });
-  return p ? present(p) : null;
+  return p ? present(p, user) : null;
 }
 
 async function create(user, params) {
@@ -135,7 +143,7 @@ async function create(user, params) {
       data: { user_id: user.id, template_id: template.id, slug: req.slug, content },
       select: profileSelect,
     });
-    return present(created);
+    return present(created, user);
   } catch (e) {
     throw mapUnique(e);
   }
@@ -159,6 +167,8 @@ async function update(user, params) {
     assertTemplateAllowed(user, template);
     data.template_id = template.id;
   }
+  // template hasil PATCH ini harus boleh dipakai akun ini (compro bertemplate PRO milik akun free: hanya pindah ke free yang lolos)
+  assertTemplateAllowed(user, template);
 
   if (req.content !== undefined) {
     data.content = validateContent(template.schema, req.content, { strict: false });
@@ -171,7 +181,7 @@ async function update(user, params) {
       data,
       select: profileSelect,
     });
-    return present(updated);
+    return present(updated, user);
   } catch (e) {
     throw mapUnique(e);
   }
@@ -180,6 +190,7 @@ async function update(user, params) {
 // Draft (content) disalin ke published_content; yang tayang tetap versi ini sampai publish lagi.
 async function publish(user) {
   const profile = await findMine(user);
+  assertTemplateAllowed(user, profile.template);
   const { schema } = profile.template;
 
   const content = validateContent(schema, profile.content, { strict: true, stripUnknown: true });
@@ -196,7 +207,7 @@ async function publish(user) {
     },
     select: profileSelect,
   });
-  return present(updated);
+  return present(updated, user);
 }
 
 async function unpublish(user) {
@@ -206,7 +217,7 @@ async function unpublish(user) {
     data: { is_published: false },
     select: profileSelect,
   });
-  return present(updated);
+  return present(updated, user);
 }
 
 // Menghapus compro (draft + yang tayang). Foto di galeri tetap ada.

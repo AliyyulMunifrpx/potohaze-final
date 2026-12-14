@@ -2,7 +2,7 @@ import Image from "next/image.js";
 
 export default function PreviewSection() {
   return (
-    <div className="w-full h-full px-4">
+    <div className="w-full  px-4">
       <div className="bg-gradasi w-fit h-fit mx-auto px-6 py-6 -translate-y-16 md:-translate-y-24 rounded-3xl">
         <Image
           alt="dashboard preview for desktop"

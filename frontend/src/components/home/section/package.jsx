@@ -20,7 +20,7 @@ export default function PackageSection() {
         </span>
       </h2>
 
-      <div data-speed="0.06" className="w-full flex flex-col items-center px-4">
+      <div className="w-full flex flex-col items-center px-4">
         <PackageItem />
       </div>
 

@@ -1,11 +1,12 @@
 import { prisma } from "../../lib/database.js";
 import { ResponseError } from "../../error/response-error.js";
 import { getAccess } from "../../lib/plan-access.js";
+import { isPublishedTemplateLocked } from "../../lib/compro-access.js";
 import { resolveAssetUrls } from "../../lib/compro-assets.js";
 import { PUBLIC_PROFILE_REQUIRES_ACTIVE_PLAN, SLUG_RE } from "../../config/compro.js";
 
 // Tanpa login. Hanya mengembalikan versi yang sudah di-publish; semua alasan "nggak tampil"
-// (belum publish, akun nonaktif, langganan habis, slug salah) dijawab sama: 404.
+// (belum publish, akun nonaktif, langganan habis, template PRO milik akun free, slug salah) dijawab sama: 404.
 async function getBySlug(rawSlug) {
   const slug = String(rawSlug ?? "").trim().toLowerCase();
   const notFound = () => new ResponseError(404, "COMPANY_PROFILE_NOT_FOUND");
@@ -20,6 +21,7 @@ async function getBySlug(rawSlug) {
       published_at: true,
       published_content: true,
       published_template_key: true,
+      template: { select: { key: true, pro_required: true } },
       user: {
         select: { is_active: true, role: true, plan: true, trial_ends_at: true, pro_ends_at: true },
       },
@@ -32,6 +34,10 @@ async function getBySlug(rawSlug) {
     const { status } = getAccess(p.user);
     if (status !== "TRIAL" && status !== "ACTIVE") throw notFound();
   }
+
+  // Template PRO yang tayang tapi pemiliknya sudah bukan trial / PRO: halaman mati (404 seragam). Hidup lagi sendiri
+  // begitu pemiliknya trial / PRO lagi, atau setelah pindah ke template free dan publish ulang.
+  if (await isPublishedTemplateLocked(prisma, p, p.user)) throw notFound();
 
   return {
     slug: p.slug,
