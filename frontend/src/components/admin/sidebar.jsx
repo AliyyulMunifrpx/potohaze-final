@@ -24,7 +24,7 @@ import {
 } from "react-icons/io5";
 import TopbarActions from "../user/topbar-actions.jsx"; // sesuaikan path
 import { getPage } from "../user/page-config.js";
-import { FaImage } from "react-icons/fa";
+import { FaImage, FaRegQuestionCircle } from "react-icons/fa";
 
 const MENU_GROUPS = [
   {
@@ -44,6 +44,11 @@ const MENU_GROUPS = [
         label: "Company Profile",
         href: "/admin/company-profile",
         icon: IoBusiness,
+      },
+      {
+        label: "Bantuan",
+        href: "/admin/help",
+        icon: FaRegQuestionCircle,
       },
     ],
   },

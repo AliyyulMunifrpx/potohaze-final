@@ -1,8 +1,8 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import Button from "../button.jsx";
 import ThemeToggle from "../theme-toggle.jsx";
+import HelpButton from "../help/help-button.jsx"; // ganti import Button
 import TopbarActions from "./topbar-actions.jsx";
 import { getPage } from "./page-config.js";
 
@@ -16,11 +16,7 @@ export default function Topbar({ title, user }) {
         <h1 className="truncate text-lg font-bold tracking-tight text-secondary">
           {title ?? page?.title(user) ?? ""}
         </h1>
-        <Button
-          secondary
-          label="?"
-          className="aspect-square w-10 bg-primary rounded-full"
-        />
+        <HelpButton /> {/* ganti <Button ... label="?" /> yang lama */}
       </div>
 
       <div className="flex items-center gap-2">

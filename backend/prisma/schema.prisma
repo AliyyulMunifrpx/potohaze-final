@@ -499,3 +499,42 @@ model collageTemplateAsset {
   @@id([template_id, asset_id])
   @@index([asset_id])
 }
+
+model helpPage {
+  id         String   @id @default(uuid())
+  key        String   @unique // pengenal halaman yang dipakai FE, mis. "dashboard", "booking-detail". Tidak bisa diubah
+  title      String
+  blocks     Json // lihat docs/help/block-format.md
+  is_active  Boolean  @default(true)
+  sort_order Int      @default(0)
+  created_at DateTime @default(now())
+  updated_at DateTime @default(now()) @updatedAt
+
+  assets helpPageAsset[]
+
+  @@index([is_active, sort_order])
+}
+
+model helpAsset {
+  id         String   @id @default(uuid())
+  name       String // label untuk admin, mis. "Tombol tambah booking"
+  path       String   @unique // lokasi di bucket, mis. assets/<uuid>.png
+  mime       String // image/png | image/webp | image/jpeg (dari isi file, bukan dari nama)
+  size       Int // byte
+  created_at DateTime @default(now())
+
+  pages helpPageAsset[]
+}
+
+// Gambar mana dipakai halaman bantuan mana. Dijaga otomatis oleh service.
+// onDelete: Restrict di sisi asset = database sendiri menolak menghapus gambar yang masih dipakai.
+model helpPageAsset {
+  page_id  String
+  asset_id String
+
+  page  helpPage  @relation(fields: [page_id], references: [id], onDelete: Cascade)
+  asset helpAsset @relation(fields: [asset_id], references: [id], onDelete: Restrict)
+
+  @@id([page_id, asset_id])
+  @@index([asset_id])
+}

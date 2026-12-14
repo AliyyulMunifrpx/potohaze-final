@@ -9,13 +9,15 @@ import userRouter from "./user-route.js";
 import express from "express";
 import collageAssetRouter from "./collage-asset-route.js"; // route/admin/
 import dashboardRouter from "./dashboard-route.js";
+import helpRouter from "./help-route.js"; // route/admin/
+
 const adminRouter = express.Router();
 adminRouter.use("/collage-templates", collageTemplateRouter);
 adminRouter.use("/collage-templates", collageTemplateRouter);
 adminRouter.use(authMiddleware, requireRole("SUPER_ADMIN"));
 adminRouter.use("/dashboard", dashboardRouter);
 adminRouter.use("/collage-assets", collageAssetRouter);
-
+adminRouter.use("/help", helpRouter);
 adminRouter.use("/users", userRouter);
 adminRouter.use("/stats", statsRouter);
 adminRouter.use("/compro-templates", comproTemplateRouter);

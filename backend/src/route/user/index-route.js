@@ -20,6 +20,7 @@ import modalTemplateRouter from "./modal-template-route.js";
 import chatTemplateRouter from "./chat-template-route.js";
 import reportRouter from "./report-route.js";
 import bankAccountRouter from "./bank-account-route.js";
+import helpRouter from "./help-route.js"; // route/user/
 
 const userRouter = express.Router();
 
@@ -38,6 +39,7 @@ userRouter.use("/business", authMiddleware, businessRouter);
 userRouter.use("/modal-template", authMiddleware, modalTemplateRouter);
 userRouter.use("/chat-templates", guard, chatTemplateRouter);
 userRouter.use("/bank-accounts", guard, bankAccountRouter);
+userRouter.use("/help", authMiddleware, helpRouter);
 
 userRouter.use("/reports", guard, reportRouter);
 userRouter.use("/additional-costs", authMiddleware, additionalCostRouter);

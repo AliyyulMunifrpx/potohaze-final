@@ -65,6 +65,10 @@ export const PAGES = {
   "/admin": {
     title: (user) => `Selamat datang ${user?.name ?? ""}`,
   },
+  "/admin/help": {
+    title: () => "Bantuan",
+    action: { key: "help", label: "Bantuan", href: "/admin/help/create" },
+  },
 };
 
 // Cocok terpanjang, jadi /dashboard/booking/123 tetap memakai /dashboard/booking.
