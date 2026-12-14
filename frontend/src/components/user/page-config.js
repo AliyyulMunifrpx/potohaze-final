@@ -38,6 +38,11 @@ export const PAGES = {
     title: () => "Template Chat",
     action: { key: "chat-template", label: "Template" },
   },
+  // BARU. Ganti "/packages" kalau halaman paket di proyekmu ada di path lain (mis. "/package").
+  "/packages": {
+    title: () => "Paket",
+    action: { key: "package", label: "Paket" },
+  },
   "/admin/collage-templates": {
     title: () => "Kolase Instagram",
     action: {

@@ -22,6 +22,7 @@ export const updatePackageValidation = Joi.object({
   name: Joi.string().trim().max(100),
   price: money,
   is_active: Joi.boolean(),
+  tag: Joi.optional(),
   items: Joi.array().items(itemInput).max(100),
 }).min(2);
 

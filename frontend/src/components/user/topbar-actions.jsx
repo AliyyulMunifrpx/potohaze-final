@@ -13,6 +13,7 @@ import ModalTemplateModal from "./modal-template-modal.jsx";
 import WorkflowModal from "./workflow-modal.jsx";
 import { getPage } from "./page-config.js";
 import ChatTemplateFormModal from "./chat-template-form-modal.jsx";
+import PackageModal from "./packages/package-modal.jsx"; // BARU
 
 export default function TopbarActions({ user, compact = false }) {
   const pathname = usePathname();
@@ -73,6 +74,7 @@ export default function TopbarActions({ user, compact = false }) {
         open={openAction === "chat-template"}
         onClose={closeAction}
       />
+      <PackageModal open={openAction === "package"} onClose={closeAction} />
     </>
   );
 }

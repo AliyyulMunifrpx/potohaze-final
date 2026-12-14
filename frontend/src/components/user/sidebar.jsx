@@ -12,8 +12,8 @@ import {
   FiMenu,
   FiX,
 } from "react-icons/fi";
-import { TbReportAnalyticsFilled } from "react-icons/tb";
-import { FaInstagram } from "react-icons/fa";
+import { TbReportAnalyticsFilled, TbWorld } from "react-icons/tb";
+import { FaInstagram, FaListUl } from "react-icons/fa";
 
 import {
   IoHome,
@@ -43,6 +43,7 @@ const MENU_GROUPS = [
       { label: "Klien", href: "/client", icon: IoPeople },
       { label: "Kalender", href: "/calendar", icon: IoCalendar },
       { label: "Kolase Instagram", href: "/collages", icon: FaInstagram },
+      { label: "Website", href: "/company-profile", icon: TbWorld },
     ],
   },
   {
@@ -52,6 +53,7 @@ const MENU_GROUPS = [
       { label: "Alur Kerja", href: "/workflow", icon: IoGitNetwork },
       { label: "Template Ceklis", href: "/checklist", icon: IoCheckbox },
       { label: "Template Chat", href: "/chat-template", icon: IoChatbubbles },
+      { label: "Paket Layanan", href: "/packages", icon: FaListUl },
     ],
   },
   {

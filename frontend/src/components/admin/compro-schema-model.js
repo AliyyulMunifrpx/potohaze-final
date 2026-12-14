@@ -400,14 +400,55 @@ export function stableStringify(value) {
   return JSON.stringify(value);
 }
 
+const KNOWN_FIELD_PROPS = new Set([
+  "key",
+  "type",
+  "label",
+  "help",
+  "required",
+  "default",
+  "min_length",
+  "max_length",
+  "min",
+  "max",
+  "integer",
+  "options",
+  "fields",
+]);
+const KNOWN_SECTION_PROPS = new Set(["key", "label", "help", "fields"]);
+
+function unknownPropsIn(fields, where, out) {
+  (Array.isArray(fields) ? fields : []).forEach((f) => {
+    const at = `${where} → ${f?.key ?? "?"}`;
+    Object.keys(f ?? {}).forEach((k) => {
+      if (!KNOWN_FIELD_PROPS.has(k)) out.push(`${at}: properti "${k}"`);
+    });
+    if (f?.type === "list") unknownPropsIn(f.fields, at, out);
+  });
+}
+
 /**
- * Builder hanya mengenal properti schema yang ada di compileSchema(). Kalau schema dari server
- * punya hal lain, hal itu hilang saat disimpan. Fungsi ini memberi tahu kalau itu terjadi.
+ * Builder hanya mengenal properti yang ditulis compileSchema(). Properti lain di schema dari server
+ * hilang kalau schema disimpan dari builder. (Nilai bawaan yang diisi backend, mis. max_length 200,
+ * bukan masalah: itu dikenal builder dan dikirim balik apa adanya.)
  */
 export function getSchemaImportWarnings(schema) {
-  const roundTrip = compileSchema(fromSchema(schema));
-  if (stableStringify(roundTrip) === stableStringify(schema)) return [];
+  const unknown = [];
+  unknownPropsIn(schema?.theme, "theme", unknown);
+  (Array.isArray(schema?.sections) ? schema.sections : []).forEach((s) => {
+    const where = `Bagian ${s?.key ?? "?"}`;
+    Object.keys(s ?? {}).forEach((k) => {
+      if (!KNOWN_SECTION_PROPS.has(k))
+        unknown.push(`${where}: properti "${k}"`);
+    });
+    unknownPropsIn(s?.fields, where, unknown);
+  });
+  if (unknown.length === 0) return [];
   return [
-    "Schema ini punya properti yang tidak dikenali builder (atau urutan/nilai bawaan yang dirapikan). Kalau disimpan, bagian itu bisa berubah atau hilang. Lihat JSON schema di kanan sebelum menyimpan.",
+    `Schema ini punya properti yang tidak dikenali builder dan akan hilang kalau disimpan: ${unknown
+      .slice(0, 5)
+      .join(
+        "; ",
+      )}${unknown.length > 5 ? ` (+${unknown.length - 5} lagi)` : ""}.`,
   ];
 }
