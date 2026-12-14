@@ -21,7 +21,7 @@ export default function AdminComproCreatePage() {
     createTemplate(payload, {
       onSuccess: () => {
         notify.success("Template berhasil dibuat");
-        router.replace("/admin/compro-templates");
+        router.replace("/admin/company-profile");
       },
       onError: (err) => {
         const info = toServerError(err);

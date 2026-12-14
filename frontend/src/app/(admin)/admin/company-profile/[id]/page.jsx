@@ -2,24 +2,24 @@
 
 // Taruh sebagai app/admin/compro-templates/[id]/page.jsx
 // (segmen statis "create" tetap diprioritaskan Next daripada [id], jadi tidak bentrok.)
-// Jumlah "../" di import mengikuti kedalaman folder; sesuaikan kalau berbeda.
+// Jumlah "../../" di import mengikuti kedalaman folder; sesuaikan kalau berbeda.
 
 import { useEffect, useMemo, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
-import Button from "../../../../components/button.jsx";
-import notify from "../../../../lib/notify.js";
-import { normalizeApiError } from "../../../../lib/api/errors.js";
+import Button from "../../../../../components/button.jsx";
+import notify from "../../../../../lib/notify.js";
+import { normalizeApiError } from "../../../../../lib/api/errors.js";
 import ComproTemplateForm, {
   toServerError,
-} from "../../../../components/admin/compro-template-form.jsx";
+} from "../../../../../components/admin/compro-template-form.jsx";
 import {
   fromSchema,
   getSchemaImportWarnings,
-} from "../../../../components/admin/compro-schema-model.js";
+} from "../../../../../components/admin/compro-schema-model.js";
 import {
   useAdminComproTemplate,
   useUpdateComproTemplate,
-} from "../../../../features/compro/hooks.js";
+} from "../../../../../features/compro/hooks.js";
 
 export default function AdminComproEditPage() {
   const { id } = useParams();
@@ -63,7 +63,7 @@ export default function AdminComproEditPage() {
     updateTemplate(patch, {
       onSuccess: () => {
         notify.success("Perubahan disimpan");
-        router.replace("/admin/compro-templates");
+        router.replace("/admin/company-profile");
       },
       onError: (err) => {
         const info = toServerError(err);

@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import ThemeToggle from "../theme-toggle.jsx";
-import HelpButton from "../help/help-button.jsx"; // ganti import Button
+import HelpButton from "./help/help-button.jsx"; // ganti import Button
 import TopbarActions from "./topbar-actions.jsx";
 import { getPage } from "./page-config.js";
 

@@ -7,10 +7,10 @@
 import { useState } from "react";
 import { usePathname } from "next/navigation";
 import { IoHelpCircleOutline } from "react-icons/io5";
-import Button from "../button.jsx";
+import Button from "../../button.jsx";
 import HelpModal from "./help-modal.jsx";
-import { getHelpEntry } from "../../lib/help-keys.js";
-import { useHelpPages } from "../../features/help/hooks.js";
+import { getHelpEntry } from "../../../lib/help-keys.js";
+import { useHelpPages } from "../../../features/help/hooks.js";
 
 export default function HelpButton() {
   const pathname = usePathname();

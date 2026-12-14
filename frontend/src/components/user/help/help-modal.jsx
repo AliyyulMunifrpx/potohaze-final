@@ -6,13 +6,13 @@
 
 import { useEffect } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import ResponsiveModal from "../responsive-modal.jsx";
-import Button from "../button.jsx";
-import HelpBlocksView from "./help-blocks-view.jsx";
-import { normalizeApiError } from "../../lib/api/errors.js";
-import { formatDate } from "../../lib/format.js";
-import { useMe } from "../../features/auth/hooks.js";
-import { useHelpPage } from "../../features/help/hooks.js";
+import ResponsiveModal from "../../responsive-modal.jsx";
+import Button from "../../button.jsx";
+import HelpBlocksView from "../../help/help-blocks-view.jsx";
+import { normalizeApiError } from "../../../lib/api/errors.js";
+import { formatDate } from "../../../lib/format.js";
+import { useMe } from "../../../features/auth/hooks.js";
+import { useHelpPage } from "../../../features/help/hooks.js";
 
 function Body({ helpKey, onClose }) {
   const queryClient = useQueryClient();

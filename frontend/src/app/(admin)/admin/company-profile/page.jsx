@@ -261,7 +261,7 @@ export default function AdminComproTemplatesPage() {
                 template={template}
                 onDelete={() => askDelete(template)}
                 onEdit={() =>
-                  router.push(`/admin/compro-templates/${template.id}`)
+                  router.push(`/admin/company-profile/${template.id}`)
                 }
               />
             ))}
