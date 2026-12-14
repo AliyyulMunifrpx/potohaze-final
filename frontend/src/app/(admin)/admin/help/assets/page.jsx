@@ -15,7 +15,7 @@ import { readDetails } from "../../../../../components/admin/help/blocks-model.j
 import {
   useAdminHelpAssets,
   useDeleteHelpAsset,
-} from "../../../../../features/help/admin-hooks.js";
+} from "../../../../../features/admin/help/hooks.js";
 
 const USAGE_OPTIONS = [
   { value: "used", label: "Sedang dipakai" },
