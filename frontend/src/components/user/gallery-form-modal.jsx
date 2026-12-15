@@ -39,10 +39,7 @@ export default function GalleryFormModal({
         payload: diffGallery(gallery, values),
       });
     } catch (error) {
-      throw toFormError(error, {
-        DRIVE_LINK_NOT_PUBLIC: { field: "drive_url" },
-        DRIVE_LINK_NOT_FOLDER: { field: "drive_url" },
-      });
+      notify.error(normalizeApiError(error).message);
     }
 
     notify.success(

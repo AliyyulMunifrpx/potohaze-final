@@ -36,7 +36,7 @@ function EmailSection({ email }) {
     try {
       await changeMutation.mutateAsync(next);
     } catch (error) {
-      throw toFormError(error, { EMAIL_ALREADY_EXIST: { field: "email" } });
+      notify.error(normalizeApiError(error).message);
     }
 
     setSentTo(next);
@@ -96,12 +96,7 @@ function PasswordSection({ user }) {
 
       // Kalau backend memakai ulang kode login untuk password lama yang salah,
       // pesan "Email atau kata sandi salah" menyesatkan di halaman ini.
-      throw toFormError(error, {
-        INCORRECT_EMAIL_OR_PASSWORD: {
-          field: "current_password",
-          message: "Kata sandi lama salah.",
-        },
-      });
+      notify.error(normalizeApiError(error).message);
     }
 
     notify.success("Kata sandi diganti. Perangkat lain otomatis keluar.");

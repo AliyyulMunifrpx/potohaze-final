@@ -42,6 +42,7 @@ function BusinessForm({ business }) {
       const formError = toFormError(error);
 
       notify.error(formError.message);
+      throw formError;
     }
 
     notify.success("Data usaha berhasil disimpan.");

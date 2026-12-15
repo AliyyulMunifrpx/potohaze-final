@@ -42,7 +42,9 @@ function ProfileForm({ user }) {
     try {
       await updateMutation.mutateAsync(payload);
     } catch (error) {
-      throw toFormError(error);
+      const formError = toFormError(error);
+      notify.error(formError.message);
+      throw formError;
     }
 
     notify.success("Profil berhasil disimpan.");

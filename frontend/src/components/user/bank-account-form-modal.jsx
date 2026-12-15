@@ -46,7 +46,9 @@ export default function BankAccountFormModal({ open, onClose, account }) {
         await createMutation.mutateAsync(payload);
       }
     } catch (error) {
-      throw toFormError(error);
+      const formError = toFormError(error);
+      notify.error(formError.message);
+      throw formError;
     }
 
     notify.success(
