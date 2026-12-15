@@ -11,6 +11,11 @@
 export const HELP_PAGES = [
   { key: "dashboard", href: "/dashboard", name: "Dashboard" },
   { key: "booking", href: "/booking", name: "Booking" },
+  {
+    key: "booking-requests",
+    href: "/booking-requests",
+    name: "Permintaan Booking",
+  },
   { key: "client", href: "/client", name: "Klien" },
   { key: "calendar", href: "/calendar", name: "Kalender" },
   { key: "collages", href: "/collages", name: "Kolase Instagram" },

@@ -5,8 +5,8 @@ import Form from "../form.jsx";
 import Input from "../input-field.jsx"; // sesuaikan path
 import ResponsiveModal from "../responsive-modal.jsx";
 import WhatsappLookupField from "./whatsapp-lookup-field.jsx";
-import AdditionalCostsField from "./additional-costs-field.jsx";
-import ModalItemsField from "./modal-items-field.jsx";
+import AdditionalCostsField from "./booking/additional-costs-field.jsx";
+import ModalItemsField from "./booking/modal-items-field.jsx";
 import notify from "../../lib/notify.js";
 import useIsDesktop from "../../lib/use-is-desktop.js";
 import { normalizeApiError } from "../../lib/api/errors.js";
@@ -26,11 +26,11 @@ import {
   validateAdditionalCosts,
   validateModalItems,
 } from "../../lib/validate.js";
-import { useCreateBooking } from "../../features/booking/hooks.js";
-import { usePackages } from "../../features/package/hooks.js";
-import { useAdditionalCosts } from "../../features/additional-cost/hooks.js";
-import { useModalTemplate } from "../../features/modal-template/hooks.js"; // sesuaikan nama hook
-import { useSubscription } from "../../features/subscription/hooks.js";
+import { useCreateBooking } from "../../features/user/booking/hooks.js";
+import { usePackages } from "../../features/user/package/hooks.js";
+import { useAdditionalCosts } from "../../features/user/additional-cost/hooks.js";
+import { useModalTemplate } from "../../features/user/modal-template/hooks.js"; // sesuaikan nama hook
+import { useSubscription } from "../../features/user/subscription/hooks.js";
 
 /* ------------------------------ Helper ------------------------------ */
 

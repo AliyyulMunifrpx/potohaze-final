@@ -1,6 +1,6 @@
 "use client";
 
-// Taruh di folder yang sama dengan customer-modal.jsx (kukira components/user/package-modal.jsx).
+// Taruh sebagai components/user/packages/package-modal.jsx
 // Modal buat / ubah paket, polanya sama dengan CustomerModal:
 //   <PackageModal open onClose />            -> paket baru (dipanggil dari TopbarActions)
 //   <PackageModal open onClose pkg={paket} /> -> ubah paket (dipanggil dari halaman daftar)
@@ -17,11 +17,12 @@ import ResponsiveModal from "../../responsive-modal.jsx";
 import notify from "../../../lib/notify.js";
 import { normalizeApiError } from "../../../lib/api/errors.js";
 import { formatRupiah } from "../../../lib/format.js";
+import { toList } from "../../../lib/to-list.js";
 import {
   useCreatePackage,
   usePackages,
   useUpdatePackage,
-} from "../../../features/package/hooks.js";
+} from "../../../features/user/package/hooks.js";
 
 const UPGRADE_HREF = "/pricing"; // GANTI ke halaman upgrade / pilih plan di proyekmu
 const MAX_PRICE = 500_000_000;
@@ -122,6 +123,9 @@ function PackageModalBody({ pkg, onClose }) {
   const [isActive, setIsActive] = useState(
     pkg ? pkg.is_active !== false : true,
   );
+  const [showPublic, setShowPublic] = useState(
+    pkg ? pkg.show_public !== false : true,
+  );
   const [rows, setRows] = useState(() => toRows(pkg?.items));
   const [serverError, setServerError] = useState(null);
 
@@ -135,7 +139,7 @@ function PackageModalBody({ pkg, onClose }) {
   // Tag hanya boleh dipegang satu paket: kalau ada paket LAIN yang bertag, beri tahu tag-nya akan pindah.
   const { data: listData } = usePackages();
   const tagHolder = useMemo(
-    () => (listData?.data ?? []).find((p) => p.tag && p.id !== pkg?.id) ?? null,
+    () => toList(listData).find((p) => p.tag && p.id !== pkg?.id) ?? null,
     [listData, pkg?.id],
   );
 
@@ -199,6 +203,7 @@ function PackageModalBody({ pkg, onClose }) {
           name: cleanName,
           price: priceNumber,
           is_active: isActive,
+          show_public: showPublic,
           items,
           ...(tagTrim && { tag: tagTrim }),
         });
@@ -209,6 +214,8 @@ function PackageModalBody({ pkg, onClose }) {
         if (cleanName !== pkg.name) patch.name = cleanName;
         if (priceNumber !== Number(pkg.price)) patch.price = priceNumber;
         if (isActive !== (pkg.is_active !== false)) patch.is_active = isActive;
+        if (showPublic !== (pkg.show_public !== false))
+          patch.show_public = showPublic;
         if (tagTrim !== (pkg.tag ?? "")) patch.tag = tagTrim || null;
         if (
           JSON.stringify(items) !== JSON.stringify(toItems(toRows(pkg.items)))
@@ -293,6 +300,22 @@ function PackageModalBody({ pkg, onClose }) {
       >
         Aktif (bisa dipilih di booking baru)
       </CheckRow>
+
+      <div className="flex flex-col gap-1">
+        <CheckRow
+          checked={showPublic}
+          onChange={(e) => setShowPublic(e.target.checked)}
+          disabled={isPending}
+        >
+          Tampil di publik (form booking dan company profile)
+        </CheckRow>
+        <p className="text-sm text-secondary/60">
+          Paket tampil ke klien kalau aktif dan tampil di publik. Matikan untuk
+          paket internal: tetap bisa dipakai di booking biasa, tapi tidak muncul
+          di form publik. Kalau semua paket publik disembunyikan, form booking
+          publik mati sementara.
+        </p>
+      </div>
 
       <section className="flex flex-col gap-3 rounded-2xl bg-primary p-3">
         <div>

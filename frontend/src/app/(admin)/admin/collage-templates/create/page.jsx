@@ -10,7 +10,7 @@ import notify from "../../../../../lib/notify.js";
 import CollageTemplateForm, {
   toServerError,
 } from "../../../../../components/admin/collage-template-form.jsx";
-import { useCreateCollageTemplate } from "../../../../../features/collage/hooks.js";
+import { useCreateCollageTemplate } from "../../../../../features/user/collage/hooks.js";
 
 export default function AdminCollageCreatePage() {
   const router = useRouter();

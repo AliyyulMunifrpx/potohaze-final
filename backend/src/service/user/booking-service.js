@@ -8,6 +8,7 @@ import { userTimeZone } from "../../lib/user-timezone.js";
 import { dpFields, remainingFields } from "../../lib/dp-status.js";
 import { profitFields } from "../../lib/modal-profit.js";
 import { prepareBookingModalItems } from "../../lib/modal-items.js";
+import { prepareBookingChecklistItems } from "../../lib/checklist-items.js";
 import { syncBookingsCompletion } from "../../lib/booking-completion.js";
 import { localDate, localMidnight, shiftLocalDate } from "../../lib/zoned-time.js";
 import {
@@ -108,7 +109,9 @@ async function detail(user, id) {
   return toDetail(booking, paid, dpPaid, modal._sum.amount ?? 0);
 }
 
-async function create(user, params) {
+// `hooks.inTransaction(tx, created)` (opsional) berjalan DI DALAM transaksi yang membuat booking: kalau melempar error,
+// booking ikut dibatalkan. Dipakai "terima permintaan booking" supaya booking dan penandaan permintaan satu kesatuan.
+async function create(user, params, { inTransaction } = {}) {
   const req = validate(createBookingValidation, params);
 
   // deadline harus SETELAH end_at (deadline == end_at juga ditolak)
@@ -149,12 +152,14 @@ async function create(user, params) {
     select: { id: true },
   });
 
-  // checklist template milik user disalin ke booking ini (bebas diubah per booking)
+  // checklist booking = semua item template milik user + `checklist_items` tambahan dari client (kalau ada).
+  // Dicek (termasuk kuota plan) SEBELUM transaksi, jadi kalau ditolak nggak ada yang terbentuk.
   const checklistTemplate = await prisma.checklistTemplateItem.findMany({
     where: { user_id: user.id },
     select: { title: true },
     orderBy: { order: "asc" },
   });
+  const checklistItems = prepareBookingChecklistItems(user, req.checklist_items, checklistTemplate);
 
   // modal booking: `modal_items` dari client kalau dikirim, kalau nggak template milik user disalin (nominal
   // default). Dicek (termasuk kuota plan) SEBELUM transaksi, jadi kalau ditolak nggak ada yang terbentuk.
@@ -168,7 +173,7 @@ async function create(user, params) {
   const created = await prisma.$transaction(async (tx) => {
     const c = await resolveCustomerForBooking(tx, user, req);
 
-    return tx.booking.create({
+    const booking = await tx.booking.create({
       data: {
         user_id: user.id,
         customer_id: c.customer_id,
@@ -202,14 +207,16 @@ async function create(user, params) {
           create: workflows.map((w) => ({ workflow_id: w.id })),
         },
         checklist_item: {
-          create: checklistTemplate.map((t, i) => ({ title: t.title, order: i + 1 })),
+          create: checklistItems,
         },
         modal_item: {
           create: modalItems,
         },
       },
-      select: { id: true },
+      select: { id: true, customer_id: true },
     });
+    if (inTransaction) await inTransaction(tx, booking);
+    return booking;
   });
 
   return detail(user, created.id);

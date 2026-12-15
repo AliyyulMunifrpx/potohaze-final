@@ -1,5 +1,6 @@
 import { maxLen, trim, validateEmail, validateWhatsapp } from "./validate.js";
 import { timezoneOptions, validateAccountNumber } from "./settings-utils.js";
+import { cleanSlug } from "./slug.js";
 
 /*
   Field untuk komponen Form (components/form.jsx) di halaman pengaturan.
@@ -111,6 +112,7 @@ export const passwordFields = () => [
 
 const BUSINESS_KEYS = [
   "business_name",
+  "slug",
   "whatsapp",
   "instagram",
   "tiktok",
@@ -128,6 +130,13 @@ export const businessFields = () => [
     span: 2,
     validate: maxLen(100),
     hint: "Juga dipakai di akun Anda.",
+  },
+  {
+    name: "slug",
+    label: "Alamat publik (slug)",
+    placeholder: "studio-hann",
+    hint: "Dipakai untuk alamat website dan form booking, misalnya domainmu.com/studio-hann",
+    format: cleanSlug,
   },
   {
     name: "whatsapp",

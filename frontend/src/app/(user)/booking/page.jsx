@@ -22,7 +22,7 @@ import {
   formatRupiah,
   formatTimeRange,
 } from "../../../lib/format.js";
-import { useBookings } from "../../../features/booking/hooks.js";
+import { useBookings } from "../../../features/user/booking/hooks.js";
 import { useMe } from "../../../features/auth/hooks.js";
 import BookingStatusTag from "../../../components/booking-status-tag.jsx";
 import BookingDetailModal from "../../../components/user/booking-detail-modal.jsx";

@@ -15,7 +15,7 @@ import {
   formatRupiah,
   zoneLabel,
 } from "../../lib/format.js";
-import { useReceipt } from "../../features/receipt/hooks.js"; // sesuaikan path
+import { useReceipt } from "../../features/user/receipt/hooks.js"; // sesuaikan path
 
 const PAYMENT_TYPE = {
   DP: "DP",

@@ -23,7 +23,7 @@ import {
   getInitialValues,
   loadImage,
 } from "../../../components/admin/collage-render.js";
-import { useCollageTemplates } from "../../../features/collage/hooks.js";
+import { useCollageTemplates } from "../../../features/user/collage/hooks.js";
 
 const LIMIT = 12; // kelipatan 2, 3, dan 4 supaya grid terisi rapi di tiap lebar layar
 const MAX_SIDE = 2400; // foto yang lebih besar diperkecil sekali saat dipilih, supaya pratinjau tetap ringan

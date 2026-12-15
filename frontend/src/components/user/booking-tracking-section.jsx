@@ -9,13 +9,13 @@ import UniversalTag from "../tag.jsx";
 import notify from "../../lib/notify.js";
 import { normalizeApiError } from "../../lib/api/errors.js";
 import { usesProQuota } from "../../lib/settings-utils.js";
-import { useSubscription } from "../../features/subscription/hooks.js";
+import { useSubscription } from "../../features/user/subscription/hooks.js";
 import {
   useBookingTracking,
   useSetBookingTracking,
   useRegenerateBookingTracking,
-} from "../../features/tracking/hooks.js";
-import { trackingUrl } from "../../features/tracking/utils.js";
+} from "../../features/public/tracking/hooks.js";
+import { trackingUrl } from "../../features/public/tracking/utils.js";
 
 /*
   Link tracking publik satu booking (/track/[token]). Mati secara default, dinyalakan

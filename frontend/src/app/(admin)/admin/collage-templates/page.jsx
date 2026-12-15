@@ -15,7 +15,7 @@ import ConfirmModal from "../../../../components/confirm-modal.jsx";
 import {
   useAdminCollageTemplates,
   useDeleteCollageTemplate,
-} from "../../../../features/collage/hooks.js";
+} from "../../../../features/user/collage/hooks.js";
 import CollageTemplateCard from "../../../../components/collage-template-card.jsx";
 
 const LIMIT = 12; // kelipatan 2, 3, dan 4 supaya grid terisi rapi di tiap lebar layar

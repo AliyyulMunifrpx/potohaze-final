@@ -9,14 +9,14 @@ import UniversalTag from "../tag.jsx";
 import Button from "../button.jsx";
 import BookingWorkflowModal from "./booking-workflow-modal.jsx";
 import BookingPaymentModal from "./booking-payment-modal.jsx";
-import { receiptPath } from "../../features/receipt/utils.js";
+import { receiptPath } from "../../features/user/receipt/utils.js";
 import { dateKey, formatDate, formatRupiah } from "../../lib/format.js";
 import {
   useBookingPayments,
   useBookingModalItems,
   useBookingChecklist,
   useBookingWorkflows,
-} from "../../features/booking/hooks.js";
+} from "../../features/user/booking/hooks.js";
 import ReceiptModal from "./receipt-modal.jsx";
 
 const PAYMENT_TYPE = { DP: "DP", INSTALLMENT: "Cicilan" };

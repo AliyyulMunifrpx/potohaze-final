@@ -4,14 +4,14 @@ import ResponsiveModal from "../responsive-modal.jsx";
 import Form from "../form.jsx"; // sesuaikan path
 import notify from "../../lib/notify.js";
 import { toFormError } from "../../lib/form-errors.js";
-import { useSaveGallery } from "../../features/gallery/hooks.js";
+import { useSaveGallery } from "../../features/user/gallery/hooks.js";
 import {
   NO_CHANGES,
   galleryFields,
   galleryValues,
   diffGallery,
   galleryChanged,
-} from "../../features/gallery/utils.js";
+} from "../../features/user/gallery/utils.js";
 
 /*
   gallery = null  -> buat gallery baru (status DRAFT, klien belum melihat apa-apa)

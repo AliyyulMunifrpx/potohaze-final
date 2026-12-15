@@ -12,7 +12,7 @@ import {
   useCreateChatTemplate,
   useUpdateChatTemplate,
   useDeleteChatTemplate,
-} from "../../features/chat-template/hooks.js";
+} from "../../features/user/chat-template/hooks.js";
 import {
   KIND_LABELS,
   kindLabel,
@@ -20,7 +20,7 @@ import {
   findUnknownPlaceholders,
   previewBody,
   insertAtCaret,
-} from "../../features/chat-template/utils.js";
+} from "../../features/user/chat-template/utils.js";
 
 const DEFAULT_MAX_BODY = 2000;
 const MAX_NAME = 100;

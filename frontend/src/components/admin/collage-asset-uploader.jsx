@@ -9,7 +9,7 @@ import Input from "../input-field.jsx";
 import Button from "../button.jsx";
 import notify from "../../lib/notify.js";
 import { normalizeApiError } from "../../lib/api/errors.js";
-import { useUploadCollageAsset } from "../../features/collage/hooks.js";
+import { useUploadCollageAsset } from "../../features/user/collage/hooks.js";
 
 const MAX_BYTES = 2 * 1024 * 1024; // sama dengan batas backend (2 MB)
 const ALLOWED = ["image/png", "image/webp", "image/jpeg"];

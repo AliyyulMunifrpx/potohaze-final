@@ -10,7 +10,7 @@ import { IoHelpCircleOutline } from "react-icons/io5";
 import Button from "../../button.jsx";
 import HelpModal from "./help-modal.jsx";
 import { getHelpEntry } from "../../../lib/help-keys.js";
-import { useHelpPages } from "../../../features/help/hooks.js";
+import { useHelpPages } from "../../../features/user/help/hooks.js";
 
 export default function HelpButton() {
   const pathname = usePathname();

@@ -9,12 +9,12 @@ import { whatsappUrl } from "../../lib/format.js";
 import {
   useDriveImages,
   useSaveSelection,
-} from "../../features/tracking/hooks.js";
+} from "../../features/public/tracking/hooks.js";
 import {
   driveApiKey,
   thumbSrc,
   thumbnailUrl,
-} from "../../features/gallery/drive-api.js";
+} from "../../features/user/gallery/drive-api.js";
 import {
   deadlineText,
   selectionLimit,
@@ -22,7 +22,7 @@ import {
   selectionDirty,
   selectionIds,
   clientSelectionText,
-} from "../../features/gallery/utils.js";
+} from "../../features/user/gallery/utils.js";
 
 // Jumlah foto yang ditampilkan sekaligus. Membatasi request thumbnail bersamaan
 // ke Google supaya tidak kena 429 (Too Many Requests).

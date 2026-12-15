@@ -1,0 +1,13 @@
+// ===== Slug bersama compro + form booking publik =====
+//
+// 1) Model `user`: TAMBAH satu kolom
+//      public_slug  String?  @unique
+//
+// 2) Model `companyProfile`: HAPUS kolom
+//      slug  String  @unique
+//
+// 3) Model `bookingForm` (dari booking-public.prisma): HAPUS kolom
+//      slug  String  @unique
+//
+// Lalu: npx prisma migrate dev --name shared_slug
+// (belum ada data, jadi aman; Prisma akan memperingatkan kolom yang dihapus.)

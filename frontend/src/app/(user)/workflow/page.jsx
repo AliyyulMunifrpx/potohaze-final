@@ -16,7 +16,7 @@ import {
   useWorkflows,
   useDeleteWorkflow,
   useReorderWorkflows,
-} from "../../../features/workflow/hooks.js";
+} from "../../../features/user/workflow/hooks.js";
 
 const ICON_BUTTON =
   "rounded-full bg-surface p-2 enabled:cursor-pointer disabled:cursor-not-allowed disabled:opacity-40";

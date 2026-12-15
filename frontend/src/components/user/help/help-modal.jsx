@@ -12,7 +12,7 @@ import HelpBlocksView from "../../help/help-blocks-view.jsx";
 import { normalizeApiError } from "../../../lib/api/errors.js";
 import { formatDate } from "../../../lib/format.js";
 import { useMe } from "../../../features/auth/hooks.js";
-import { useHelpPage } from "../../../features/help/hooks.js";
+import { useHelpPage } from "../../../features/user/help/hooks.js";
 
 function Body({ helpKey, onClose }) {
   const queryClient = useQueryClient();

@@ -11,7 +11,7 @@ import { normalizeApiError } from "../../lib/api/errors.js";
 import {
   useAdminCollageAssets,
   useUploadCollageAsset,
-} from "../../features/collage/hooks.js";
+} from "../../features/user/collage/hooks.js";
 import { useUndoableState } from "./use-undoable-state.js";
 import { useCollageShortcuts } from "./use-collage-shortcuts.js";
 import CollageSidePanel from "./collage-side-panel.jsx";

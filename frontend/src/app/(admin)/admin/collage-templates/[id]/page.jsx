@@ -19,7 +19,7 @@ import {
 import {
   useAdminCollageTemplate,
   useUpdateCollageTemplate,
-} from "../../../../../features/collage/hooks.js";
+} from "../../../../../features/user/collage/hooks.js";
 
 export default function AdminCollageEditPage() {
   const { id } = useParams();

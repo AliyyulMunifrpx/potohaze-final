@@ -11,13 +11,13 @@ import { formatRupiah, whatsappUrl } from "../../lib/format.js";
 import {
   useChatTemplates,
   useRenderChatTemplate,
-} from "../../features/chat-template/hooks.js";
-import { useBookingPayments } from "../../features/booking/hooks.js";
+} from "../../features/user/chat-template/hooks.js";
+import { useBookingPayments } from "../../features/user/booking/hooks.js";
 import {
   KIND_LABELS,
   kindLabel,
   describeMissing,
-} from "../../features/chat-template/utils.js";
+} from "../../features/user/chat-template/utils.js";
 
 const PAYMENT_TYPE = { DP: "DP", INSTALLMENT: "Cicilan", FULL: "Pelunasan" };
 

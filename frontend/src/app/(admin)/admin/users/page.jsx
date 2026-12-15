@@ -17,7 +17,7 @@ import { useMe } from "../../../../features/auth/hooks.js";
 import {
   useAdminUsers,
   useUpdateUserStatus,
-} from "../../../../features/users/hooks.js";
+} from "../../../../features/admin/users/hooks.js";
 
 const LIMIT = 20;
 const DEBOUNCE_MS = 400;

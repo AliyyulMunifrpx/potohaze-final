@@ -10,7 +10,7 @@ import Button from "../../button.jsx";
 import Input from "../../input-field.jsx";
 import notify from "../../../lib/notify.js";
 import { normalizeApiError } from "../../../lib/api/errors.js";
-import { usePackages } from "../../../features/package/hooks.js";
+import { usePackages } from "../../../features/user/package/hooks.js";
 
 // GANTI kalau halaman paket di proyekmu ada di path lain (dipakai semua halaman paket untuk navigasi).
 export const PACKAGES_PATH = "/packages";

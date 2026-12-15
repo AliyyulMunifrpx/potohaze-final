@@ -1,0 +1,13 @@
+// ===== Tambahkan ke schema.prisma =====
+//
+// Notifikasi dalam aplikasi (ikon lonceng). Tabel ini sumber kebenarannya: semua kejadian menulis ke sini lewat
+// satu fungsi notify() (src/lib/notify.js), FE membacanya lewat polling (GET /api/notifications/unread-count).
+// Lalu: npx prisma migrate dev --name notifications
+
+// Di model user yang sudah ada, TAMBAHKAN satu baris relasi ini:
+//
+//   notifications notification[]
+//
+// OPSIONAL (kalau tabel sudah besar; penjadwal memindai rentang waktu lintas user):
+//   di model booking:          @@index([start_at])  dan  @@index([end_at])
+//   di model workflowBooking:  @@index([deadline])

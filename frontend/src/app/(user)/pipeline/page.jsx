@@ -15,7 +15,7 @@ import {
 import {
   useMovePipelineStage,
   usePipeline,
-} from "../../../features/pipeline/hooks.js";
+} from "../../../features/user/pipeline/hooks.js";
 import UniversalTag from "./../../../components/tag";
 
 const FINISHED_KEY = "finished"; // pengenal kolom "Selesai" saat drag

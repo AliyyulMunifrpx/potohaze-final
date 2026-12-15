@@ -246,3 +246,11 @@ export function formatDaysLeft(daysLeft) {
 // "2026-11-30T03:00:00.000Z" -> "30 November 2026, 10.00"
 export const formatDateTime = (iso, timeZone = "Asia/Jakarta") =>
   `${formatDate(iso, timeZone)}, ${formatTime(iso, timeZone)}`;
+// "20 Desember 2026, 10.00–12.00"; beda hari: "29 November 2026, 23.00 – 30 November 2026, 02.00"
+export const formatSchedule = (startIso, endIso, timeZone = "Asia/Jakarta") => {
+  if (!startIso) return "-";
+  if (!endIso) return formatDateTime(startIso, timeZone);
+  return dateKey(startIso, timeZone) === dateKey(endIso, timeZone)
+    ? `${formatDate(startIso, timeZone)}, ${formatTimeRange(startIso, endIso, timeZone)}`
+    : `${formatDateTime(startIso, timeZone)} – ${formatDateTime(endIso, timeZone)}`;
+};

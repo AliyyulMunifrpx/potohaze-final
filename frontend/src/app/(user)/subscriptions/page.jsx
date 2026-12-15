@@ -30,8 +30,8 @@ import {
   useOrder,
   useStartTrial,
   useCheckout,
-} from "../../../features/subscription/hooks.js";
-import { loadSnap } from "../../../features/subscription/snap.js";
+} from "../../../features/user/subscription/hooks.js";
+import { loadSnap } from "../../../features/user/subscription/snap.js";
 
 // Anjuran dokumen: polling tiap +-3 detik (di hook), maksimal +-2 menit.
 const POLL_MS = 2 * 60 * 1000;

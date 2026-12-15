@@ -8,7 +8,7 @@ import { trim, maxLen } from "../../lib/validate.js";
 import {
   useCreateChecklistItem,
   useUpdateChecklistItem,
-} from "../../features/checklist/hooks.js";
+} from "../../features/user/checklist/hooks.js";
 
 // Tanpa `item` = tambah baru. Dengan `item` ({ id, title }) = ubah judul.
 export default function ChecklistModal({ open, onClose, item }) {

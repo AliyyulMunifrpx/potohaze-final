@@ -14,6 +14,7 @@ import {
 } from "react-icons/fi";
 import { TbReportAnalyticsFilled, TbWorld } from "react-icons/tb";
 import { FaInstagram, FaListUl } from "react-icons/fa";
+import { HiMiniInboxArrowDown } from "react-icons/hi2";
 
 import {
   IoHome,
@@ -40,6 +41,11 @@ const MENU_GROUPS = [
     items: [
       { label: "Dashboard", href: "/dashboard", icon: IoHome },
       { label: "Booking", href: "/booking", icon: IoClipboard },
+      {
+        label: "Permintaan Booking",
+        href: "/booking-requests",
+        icon: HiMiniInboxArrowDown,
+      },
       { label: "Klien", href: "/client", icon: IoPeople },
       { label: "Kalender", href: "/calendar", icon: IoCalendar },
       { label: "Kolase Instagram", href: "/collages", icon: FaInstagram },

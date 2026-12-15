@@ -1,0 +1,59 @@
+// ===== Tambahkan ke schema.prisma =====
+// Lalu: npx prisma migrate dev --name booking_public
+
+// Form booking publik milik fotografer (1 per akun). Hidup hanya kalau is_enabled DAN akun trial / PRO aktif.
+model bookingForm {
+  id         String   @id @default(uuid())
+  user_id    String   @unique
+  slug       String   @unique // /book/{slug} di frontend; terpisah dari slug compro
+  is_enabled Boolean  @default(false)
+  intro_text String? // sapaan di atas form, maks 500 karakter
+  created_at DateTime @default(now())
+  updated_at DateTime @default(now()) @updatedAt
+
+  user user @relation(fields: [user_id], references: [id], onDelete: Cascade)
+}
+
+enum BookingRequestStatus {
+  PENDING
+  ACCEPTED
+  REJECTED
+}
+
+// Kotak masuk: permintaan dari klien. BELUM berupa booking (tidak masuk dashboard / kuota / pipeline) sampai
+// fotografer menerimanya (POST /api/booking-requests/:id/accept membuat booking sungguhan dalam satu transaksi).
+model bookingRequest {
+  id                   String               @id @default(ulid())
+  user_id              String
+  status               BookingRequestStatus @default(PENDING)
+  name                 String
+  whatsapp             String // sudah dinormalisasi (08xxxxxxxxxx)
+  instagram            String? // username saja
+  package_id           String // sengaja tanpa relasi: paket boleh dihapus, snapshot di bawah tetap ada
+  package_name         String
+  package_price        Int
+  session_type         String
+  number_of_people     Int
+  university_or_agency String?
+  client_source        String? // "tahu dari mana", diisi klien; null hanya untuk baris lama
+  start_at             DateTime
+  end_at               DateTime?
+  location             String
+  note                 String?              @db.Text
+  booking_id           String?              @unique // diisi saat diterima (tanpa relasi)
+  handled_at           DateTime?
+  created_at           DateTime             @default(now())
+
+  user user @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@index([user_id, status, created_at])
+  @@index([user_id, whatsapp, status])
+}
+
+// Di model user yang sudah ada, TAMBAHKAN dua baris relasi ini:
+//
+//   booking_form     bookingForm?
+//   booking_requests bookingRequest[]
+
+// ===== Juga: tambah SATU baris ini ke model bookingPackage (setelah is_active) =====
+//   show_public  Boolean  @default(true)   // tampil di form booking publik dan compro

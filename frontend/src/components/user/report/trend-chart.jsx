@@ -10,7 +10,7 @@ import {
   seriesTotal,
   tooltipText,
   xLabels,
-} from "../../../features/report/chart.js";
+} from "../../../features/user/report/chart.js";
 
 // Grafik batang SVG tanpa dependensi. Hanya token tema: aksen untuk nilai positif,
 // destructive untuk negatif (keuntungan rugi), secondary berpudar untuk garis dan label.

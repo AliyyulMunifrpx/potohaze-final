@@ -16,7 +16,7 @@ import ConfirmModal from "../../../../components/confirm-modal.jsx";
 import {
   useAdminComproTemplates,
   useDeleteComproTemplate,
-} from "../../../../features/compro/hooks.js";
+} from "../../../../features/admin/compro/hooks.js";
 
 const LIMIT = 12; // kelipatan 2, 3, dan 4 supaya grid terisi rapi di tiap lebar layar
 

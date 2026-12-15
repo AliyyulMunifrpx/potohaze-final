@@ -13,7 +13,7 @@ import {
   nowLocal,
   zoneLabel,
 } from "../../lib/datetime.js";
-import { useUpdateBookingWorkflow } from "../../features/booking/hooks.js";
+import { useUpdateBookingWorkflow } from "../../features/user/booking/hooks.js";
 import ConfirmModal from "../confirm-modal.jsx";
 
 const toLocal = (iso, timeZone) => (iso ? isoToZonedLocal(iso, timeZone) : "");

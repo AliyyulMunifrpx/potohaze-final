@@ -14,8 +14,8 @@ import {
   whatsappUrl,
   zoneLabel,
 } from "../../../../lib/format.js";
-import { usePublicTracking } from "../../../../features/tracking/hooks.js";
-import { stepInfo } from "../../../../features/tracking/utils.js";
+import { usePublicTracking } from "../../../../features/public/tracking/hooks.js";
+import { stepInfo } from "../../../../features/public/tracking/utils.js";
 
 /*
   Rute: app/track/[token]/page.jsx  (publik, di luar layout yang butuh login)

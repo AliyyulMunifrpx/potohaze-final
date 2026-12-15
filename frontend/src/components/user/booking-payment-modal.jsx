@@ -27,7 +27,7 @@ import {
   useCreateBookingPayment,
   useUpdateBookingPayment,
   useDeleteBookingPayment,
-} from "../../features/booking/hooks.js";
+} from "../../features/user/booking/hooks.js";
 import { maxLen } from "../../lib/validate.js";
 
 const TYPE_OPTIONS = [

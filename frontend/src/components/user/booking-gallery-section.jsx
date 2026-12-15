@@ -8,17 +8,17 @@ import { LoadError } from "../query-state.jsx";
 import GalleryFormModal from "./gallery-form-modal.jsx";
 import notify from "../../lib/notify.js";
 import { normalizeApiError } from "../../lib/api/errors.js";
-import { useBookingTracking } from "../../features/tracking/hooks.js";
+import { useBookingTracking } from "../../features/public/tracking/hooks.js";
 import {
   useGallery,
   useSendGallery,
   useDeleteGallery,
-} from "../../features/gallery/hooks.js";
+} from "../../features/user/gallery/hooks.js";
 import {
   galleryStatus,
   deadlineText,
   photographerSelectionText,
-} from "../../features/gallery/utils.js";
+} from "../../features/user/gallery/utils.js";
 import RawGroupingPanel from "./raw-grouping-panel.jsx";
 
 function Info({ label, children }) {

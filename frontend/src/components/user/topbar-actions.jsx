@@ -30,6 +30,7 @@ export default function TopbarActions({ user, compact = false }) {
         label={compact ? undefined : proLabel}
         aria-label={proLabel}
         Icon={RiVipCrownFill}
+        href={"/pricing"}
         className={
           compact ? "size-10 p-0 [&>svg]:mr-0" : "rounded-md border-none py-2"
         }

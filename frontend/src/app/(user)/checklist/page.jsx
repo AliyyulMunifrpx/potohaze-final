@@ -13,7 +13,7 @@ import {
   useChecklistTemplate,
   useDeleteChecklistItem,
   useReorderChecklistTemplate,
-} from "../../../features/checklist/hooks.js";
+} from "../../../features/user/checklist/hooks.js";
 
 // Gaya sama dengan tombol pagination di TableSection
 const ICON_BUTTON =

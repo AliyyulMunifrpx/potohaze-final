@@ -16,10 +16,11 @@ import notify from "../../../lib/notify.js";
 import { normalizeApiError } from "../../../lib/api/errors.js";
 import PackageModal from "../../../components/user/packages/package-modal.jsx";
 import { formatRupiah } from "../../../lib/format.js";
+import { toList } from "../../../lib/to-list.js";
 import {
   useDeletePackage,
   usePackages,
-} from "../../../features/package/hooks.js";
+} from "../../../features/user/package/hooks.js";
 
 const STATUS_OPTIONS = [
   { value: "active", label: "Aktif" },
@@ -38,7 +39,12 @@ function PackageCard({ pkg, onEdit, onDelete }) {
           <p className="min-w-0 break-words text-xl text-secondary">
             {pkg.name}
           </p>
-          {!pkg.is_active && <UniversalTag danger>Nonaktif</UniversalTag>}
+          <div className="flex shrink-0 flex-col items-end gap-1">
+            {!pkg.is_active && <UniversalTag danger>Nonaktif</UniversalTag>}
+            {pkg.show_public === false && (
+              <UniversalTag warning>Internal</UniversalTag>
+            )}
+          </div>
         </div>
         <p className="text-lg font-semibold text-secondary">
           {formatRupiah(pkg.price)}
@@ -123,7 +129,7 @@ export default function UserPackagesPage() {
     setToDelete(null);
   };
 
-  const all = useMemo(() => data ?? [], [data]);
+  const all = useMemo(() => toList(data), [data]);
 
   // Maks 15 paket dan tanpa paging dari server, jadi filter dikerjakan di sini.
   const rows = useMemo(() => {

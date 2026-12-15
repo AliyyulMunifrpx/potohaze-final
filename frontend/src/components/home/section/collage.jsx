@@ -7,7 +7,10 @@ export default function CollageSection() {
   return (
     <GridBackground fade="circle" background="transparent" opacity="0">
       <Parallax />
-      <section className="relative w-full h-full flex flex-col overflow-x-clip">
+      <section
+        id="features"
+        className="relative w-full h-full flex flex-col overflow-x-clip"
+      >
         <div className="flex flex-col gap-16 ">
           {/* tulisan: di depan grid */}
           <h2

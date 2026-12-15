@@ -1,6 +1,10 @@
 import { prisma } from "./database.js";
 import { getTransactionStatus, mapTransactionStatus } from "./midtrans.js";
 import { computeNextEnd } from "./subscription-period.js";
+import { notify, safely } from "./notify.js";
+import { NOTIFICATION_TYPES } from "../config/notification.js";
+import { fmtDateTime } from "./notification-text.js";
+import { canonicalTimeZone } from "./zoned-time.js";
 import {
   EXPIRE_GRACE_MS,
   SYNC_LOOKBACK_MS,
@@ -31,6 +35,50 @@ async function flagForReview(order, fromStatuses, reason) {
     data: { status: "NEEDS_REVIEW" },
   });
   if (res.count) console.error(`[billing] order ${order.id} -> NEEDS_REVIEW: ${reason}`);
+}
+
+// ---- notifikasi (dipanggil SETELAH transaksi / update selesai, tidak pernah menggagalkan pembayaran) ----
+// Idempoten lewat dedupe_key, jadi webhook / sinkron yang diulang tidak menggandakan notifikasi.
+async function notifyPaid(order, endsAt, now) {
+  return safely(async () => {
+    const user = await prisma.user.findUnique({ where: { id: order.user_id }, select: { timezone: true } });
+    const tz = canonicalTimeZone(user?.timezone) ?? "Asia/Jakarta";
+    await notify(
+      {
+        user_id: order.user_id,
+        type: NOTIFICATION_TYPES.SUBSCRIPTION_PAID,
+        dedupe_key: `sub_order:${order.id}:paid`,
+        title: "Pembayaran berhasil",
+        body: endsAt ? `Akun PRO aktif sampai ${fmtDateTime(endsAt, tz)}.` : "Akun PRO aktif.",
+        data: { order_id: order.id, plan_code: order.plan_code, days: order.days, ends_at: endsAt ? endsAt.toISOString() : null },
+      },
+      { now },
+    );
+    // pengingat "hampir habis / sudah habis" yang lama sudah tidak berlaku setelah perpanjangan
+    await prisma.notification.updateMany({
+      where: { user_id: order.user_id, type: { in: [NOTIFICATION_TYPES.PLAN_ENDING, NOTIFICATION_TYPES.PLAN_EXPIRED] }, read_at: null },
+      data: { read_at: now },
+    });
+  });
+}
+
+async function notifyOrderFailed(order, status, now) {
+  return safely(() =>
+    notify(
+      {
+        user_id: order.user_id,
+        type: NOTIFICATION_TYPES.SUBSCRIPTION_PAYMENT_FAILED,
+        dedupe_key: `sub_order:${order.id}:${status}`,
+        title: status === "EXPIRED" ? "Pembayaran kedaluwarsa" : "Pembayaran gagal",
+        body:
+          status === "EXPIRED"
+            ? "Batas waktu pembayaran langganan sudah habis. Silakan buat pesanan baru."
+            : "Pembayaran langganan tidak berhasil. Silakan coba lagi.",
+        data: { order_id: order.id, plan_code: order.plan_code, reason: status },
+      },
+      { now },
+    ),
+  );
 }
 
 async function grant(order, meta, now) {
@@ -82,7 +130,9 @@ export async function applyGatewayStatus(order, gw, now = new Date()) {
       await flagForReview(order, CLAIMABLE, `nominal gateway ${gw.gross_amount} != order ${order.amount}`);
       return { granted: false };
     }
-    return grant(order, meta, now);
+    const result = await grant(order, meta, now);
+    if (result.granted) await notifyPaid(order, result.ends_at, now);
+    return result;
   }
 
   if (order.status === "PAID") {
@@ -99,10 +149,14 @@ export async function applyGatewayStatus(order, gw, now = new Date()) {
     return { granted: false };
   }
 
-  await prisma.subscription_order.updateMany({
+  const updated = await prisma.subscription_order.updateMany({
     where: { id: order.id, status: { in: OPEN } },
     data: { status: target, ...definedOnly(meta) },
   });
+  // hanya saat status benar-benar berubah menjadi gagal / kedaluwarsa (FAILED -> FAILED berulang tidak dihitung)
+  if (updated.count && order.status !== target && (target === "FAILED" || target === "EXPIRED")) {
+    await notifyOrderFailed(order, target, now);
+  }
   return { granted: false };
 }
 
@@ -123,7 +177,8 @@ export async function syncOrder(orderId, { now = new Date(), timeoutMs = 10000 }
     // Midtrans belum punya transaksinya = belum ada yang memilih metode bayar di halaman Snap. Setelah halaman
     // Snap habis (+ jeda), order itu nggak akan pernah dibayar.
     if (order.status === "PENDING" && order.expires_at.getTime() + EXPIRE_GRACE_MS < now.getTime()) {
-      await prisma.subscription_order.updateMany({ where: { id: order.id, status: "PENDING" }, data: { status: "EXPIRED" } });
+      const expired = await prisma.subscription_order.updateMany({ where: { id: order.id, status: "PENDING" }, data: { status: "EXPIRED" } });
+      if (expired.count) await notifyOrderFailed(order, "EXPIRED", now);
     }
   } else {
     await applyGatewayStatus(order, gw, now);

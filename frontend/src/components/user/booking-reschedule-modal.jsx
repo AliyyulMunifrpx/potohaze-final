@@ -13,7 +13,7 @@ import {
   shiftLocal,
   zoneLabel,
 } from "../../lib/datetime.js";
-import { useUpdateBooking } from "../../features/booking/hooks.js";
+import { useUpdateBooking } from "../../features/user/booking/hooks.js";
 
 const HOUR = 60 * 60 * 1000;
 

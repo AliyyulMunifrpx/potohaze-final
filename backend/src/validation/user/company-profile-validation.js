@@ -1,13 +1,11 @@
 import Joi from "joi";
-import { SLUG_RE } from "../../config/compro.js";
-
-const slug = Joi.string().trim().lowercase().min(3).max(40).pattern(SLUG_RE);
 const templateId = Joi.string().uuid();
 
+// Slug (alamat publik) bukan milik compro: diatur di pengaturan bisnis (PATCH /api/business, field `slug`) dan
+// dipakai bersama form booking publik.
 // `content` berbentuk bebas di sini; isinya divalidasi terhadap schema template di service.
 export const createCompanyProfileValidation = Joi.object({
   template_id: templateId.required(),
-  slug: slug.required(),
   content: Joi.object().default({}),
 });
 
@@ -15,7 +13,6 @@ export const createCompanyProfileValidation = Joi.object({
 // karena frontend yang tahu field mana yang sama di kedua template).
 export const updateCompanyProfileValidation = Joi.object({
   template_id: templateId,
-  slug,
   content: Joi.object(),
 })
   .min(1)

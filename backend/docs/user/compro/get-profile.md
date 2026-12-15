@@ -8,7 +8,7 @@ Compro milik user (draft + status tayang). **Belum punya compro = `{ "data": nul
 ```json
 { "data": {
   "id": "uuid",
-  "slug": "studio-hann",
+  "slug": "studio-hann",   // slug akun (pengaturan bisnis), sama dengan alamat form booking; null = belum diisi
   "is_published": true,
   "published_at": "2026-11-26T08:00:00.000Z",
   "is_live": true,

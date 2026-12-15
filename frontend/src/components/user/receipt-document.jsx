@@ -9,7 +9,7 @@ import {
 import {
   receiptTitle,
   paymentSummaryRows,
-} from "../../features/receipt/utils.js";
+} from "../../features/user/receipt/utils.js";
 
 // receipt = respons GET /bookings/:id/payments/:paymentId/invoice
 export default function ReceiptDocument({ receipt }) {

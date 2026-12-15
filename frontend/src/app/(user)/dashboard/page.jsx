@@ -12,7 +12,7 @@ import notify from "../../../lib/notify.js";
 import { normalizeApiError } from "../../../lib/api/errors.js";
 import { toMetricList } from "../../../lib/metricts/dashboard.js";
 import { formatRupiah, whatsappUrl } from "../../../lib/format";
-import { useDashboard } from "../../../features/dashboard/hooks.js";
+import { useDashboard } from "../../../features/user/dashboard/hooks.js";
 
 const unpaidColumns = [
   { header: "No", render: (_, i) => i + 1, className: "w-12" },

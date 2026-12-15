@@ -11,8 +11,8 @@ import BankAccountFormModal from "../../../components/user/bank-account-form-mod
 import notify from "../../../lib/notify.js";
 import { normalizeApiError } from "../../../lib/api/errors.js";
 import { usesProQuota } from "../../../lib/settings-utils.js";
-import { useBankAccounts } from "../../../features/bank-account/hooks.js";
-import { useSubscription } from "../../../features/subscription/hooks.js";
+import { useBankAccounts } from "../../../features/user/bank-account/hooks.js";
+import { useSubscription } from "../../../features/user/subscription/hooks.js";
 
 // Batas dari dokumen. Kalau server memakai angka lain, kesalahannya tetap
 // muncul sebagai BANK_ACCOUNT_LIMIT_REACHED.

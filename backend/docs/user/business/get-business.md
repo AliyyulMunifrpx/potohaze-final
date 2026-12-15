@@ -10,6 +10,7 @@ Ambil data usaha milik akun yang login.
 {
   "data": {
     "business_name": "Hann Photo",
+    "slug": "hann-photo",
     "instagram": "hann.photo",
     "facebook": null,
     "tiktok": null,
@@ -21,7 +22,7 @@ Ambil data usaha milik akun yang login.
 }
 ```
 
-Belum pernah diisi: semua `null`. Selalu `200`.
+`slug` = alamat publik akun (compro dan form booking publik memakainya); `null` = belum diisi. Belum pernah diisi: semua `null`. Selalu `200`.
 
 ## Error
 

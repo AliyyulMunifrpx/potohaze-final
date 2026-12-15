@@ -14,6 +14,7 @@ const packageSelect = {
   name: true,
   price: true,
   is_active: true,
+  show_public: true,
   tag: true,
   created_at: true,
   updated_at: true,
@@ -85,6 +86,7 @@ async function create(user, params) {
           name: req.name,
           price: req.price,
           is_active: req.is_active ?? true,
+          show_public: req.show_public ?? true,
           tag,
           package_items: {
             create: (req.items ?? []).map((item, index) => ({

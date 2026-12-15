@@ -19,7 +19,7 @@ import {
 import {
   useAdminComproTemplate,
   useUpdateComproTemplate,
-} from "../../../../../features/compro/hooks.js";
+} from "../../../../../features/admin/compro/hooks.js";
 
 export default function AdminComproEditPage() {
   const { id } = useParams();

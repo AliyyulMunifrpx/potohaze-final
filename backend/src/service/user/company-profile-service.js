@@ -1,9 +1,11 @@
 import { prisma } from "../../lib/database.js";
 import { validate } from "../../validation/validation.js";
 import { ResponseError } from "../../error/response-error.js";
-import { RESERVED_SLUGS } from "../../config/compro.js";
 import { validateContent, collectImageIds } from "../../lib/compro-schema.js";
-import { assertAssetsOwned, resolveAssetUrls } from "../../lib/compro-assets.js";
+import {
+  assertAssetsOwned,
+  resolveAssetUrls,
+} from "../../lib/compro-assets.js";
 import { isLocked } from "../../lib/pro-access.js";
 import { isPublishedTemplateLocked } from "../../lib/compro-access.js";
 import {
@@ -12,18 +14,25 @@ import {
   templateIdValidation,
 } from "../../validation/user/company-profile-validation.js";
 
-const templateSelect = { id: true, key: true, name: true, pro_required: true, schema: true, schema_version: true };
+const templateSelect = {
+  id: true,
+  key: true,
+  name: true,
+  pro_required: true,
+  schema: true,
+  schema_version: true,
+};
 
 const profileSelect = {
   id: true,
   user_id: true,
-  slug: true,
   is_published: true,
   published_at: true,
   content: true,
   published_content: true,
   published_template_key: true,
   template: { select: templateSelect },
+  user: { select: { public_slug: true } }, // slug bersama compro + form (pengaturan bisnis)
 };
 
 // ---------------------------------------------------------------- helpers
@@ -39,25 +48,19 @@ async function present(p, user) {
 
   return {
     id: p.id,
-    slug: p.slug,
+    slug: p.user.public_slug, // null = belum diisi; compro tidak bisa dipublish sebelum ada slug
     is_published: p.is_published,
-    is_live: p.is_published && p.published_content !== null && !(await isPublishedTemplateLocked(prisma, p, user)),
+    is_live:
+      p.is_published &&
+      p.published_content !== null &&
+      !(await isPublishedTemplateLocked(prisma, p, user)),
     locked: isLocked(p.template, user),
-    published_at: p.published_at,
+    published_at: p.is_published ? p.published_at : null, // di-unpublish = tidak ada waktu tayang (data di DB tetap disimpan)
     has_unpublished_changes: !same,
     template: p.template,
     content: p.content, // draft; foto = id asset
     assets: await resolveAssetUrls(p.user_id, p.content), // { id: url }
   };
-}
-
-function assertSlugAllowed(slug) {
-  if (RESERVED_SLUGS.has(slug)) throw new ResponseError(400, "SLUG_RESERVED");
-}
-
-async function assertSlugFree(slug, exceptId) {
-  const taken = await prisma.companyProfile.findUnique({ where: { slug }, select: { id: true } });
-  if (taken && taken.id !== exceptId) throw new ResponseError(409, "SLUG_TAKEN");
 }
 
 async function findActiveTemplate(id) {
@@ -86,13 +89,11 @@ async function findMine(user) {
   return p;
 }
 
-// race condition: dua request bikin slug / profile yang sama bersamaan
+// race condition: dua request bikin compro bersamaan
 function mapUnique(e) {
-  if (e?.code !== "P2002") return e;
-  const target = [e.meta?.target].flat().join(",");
-  return target.includes("slug")
-    ? new ResponseError(409, "SLUG_TAKEN")
-    : new ResponseError(409, "COMPANY_PROFILE_EXISTS");
+  return e?.code === "P2002"
+    ? new ResponseError(409, "COMPANY_PROFILE_EXISTS")
+    : e;
 }
 
 // ---------------------------------------------------------------- template (pilihan untuk user)
@@ -101,7 +102,14 @@ function mapUnique(e) {
 async function listTemplates(user) {
   const rows = await prisma.comproTemplate.findMany({
     where: { is_active: true },
-    select: { id: true, key: true, name: true, description: true, preview_url: true, pro_required: true },
+    select: {
+      id: true,
+      key: true,
+      name: true,
+      description: true,
+      preview_url: true,
+      pro_required: true,
+    },
     orderBy: [{ sort_order: "asc" }, { name: "asc" }],
   });
   return rows.map((t) => ({ ...t, locked: isLocked(t, user) }));
@@ -127,20 +135,29 @@ async function get(user) {
 async function create(user, params) {
   const req = validate(createCompanyProfileValidation, params);
 
-  assertSlugAllowed(req.slug);
-  if (await prisma.companyProfile.findUnique({ where: { user_id: user.id }, select: { id: true } })) {
+  if (
+    await prisma.companyProfile.findUnique({
+      where: { user_id: user.id },
+      select: { id: true },
+    })
+  ) {
     throw new ResponseError(409, "COMPANY_PROFILE_EXISTS");
   }
-  await assertSlugFree(req.slug);
 
   const template = await findActiveTemplate(req.template_id);
   assertTemplateAllowed(user, template);
-  const content = validateContent(template.schema, req.content, { strict: false });
-  await assertAssetsOwned(prisma, user.id, collectImageIds(template.schema, content));
+  const content = validateContent(template.schema, req.content, {
+    strict: false,
+  });
+  await assertAssetsOwned(
+    prisma,
+    user.id,
+    collectImageIds(template.schema, content),
+  );
 
   try {
     const created = await prisma.companyProfile.create({
-      data: { user_id: user.id, template_id: template.id, slug: req.slug, content },
+      data: { user_id: user.id, template_id: template.id, content },
       select: profileSelect,
     });
     return present(created, user);
@@ -155,14 +172,11 @@ async function update(user, params) {
 
   const data = {};
 
-  if (req.slug !== undefined && req.slug !== profile.slug) {
-    assertSlugAllowed(req.slug);
-    await assertSlugFree(req.slug, profile.id);
-    data.slug = req.slug;
-  }
-
   let template = profile.template;
-  if (req.template_id !== undefined && req.template_id !== profile.template.id) {
+  if (
+    req.template_id !== undefined &&
+    req.template_id !== profile.template.id
+  ) {
     template = await findActiveTemplate(req.template_id);
     assertTemplateAllowed(user, template);
     data.template_id = template.id;
@@ -171,8 +185,14 @@ async function update(user, params) {
   assertTemplateAllowed(user, template);
 
   if (req.content !== undefined) {
-    data.content = validateContent(template.schema, req.content, { strict: false });
-    await assertAssetsOwned(prisma, user.id, collectImageIds(template.schema, data.content));
+    data.content = validateContent(template.schema, req.content, {
+      strict: false,
+    });
+    await assertAssetsOwned(
+      prisma,
+      user.id,
+      collectImageIds(template.schema, data.content),
+    );
   }
 
   try {
@@ -190,10 +210,16 @@ async function update(user, params) {
 // Draft (content) disalin ke published_content; yang tayang tetap versi ini sampai publish lagi.
 async function publish(user) {
   const profile = await findMine(user);
+  // tanpa slug halaman publik tidak punya alamat
+  if (!profile.user.public_slug)
+    throw new ResponseError(400, "PUBLIC_SLUG_REQUIRED");
   assertTemplateAllowed(user, profile.template);
   const { schema } = profile.template;
 
-  const content = validateContent(schema, profile.content, { strict: true, stripUnknown: true });
+  const content = validateContent(schema, profile.content, {
+    strict: true,
+    stripUnknown: true,
+  });
   await assertAssetsOwned(prisma, user.id, collectImageIds(schema, content));
 
   const updated = await prisma.companyProfile.update({

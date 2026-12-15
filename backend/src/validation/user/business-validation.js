@@ -6,6 +6,7 @@ import {
   isValidWhatsapp,
   isHttpUrl,
 } from "../../lib/business-normalize.js";
+import { SLUG_RE } from "../../config/compro.js";
 import {
   MAX_BUSINESS_NAME_LENGTH,
   MAX_ADDRESS_LENGTH,
@@ -18,6 +19,9 @@ const clearable = (schema) => schema.allow("", null);
 const normalized = (fn) => (v, helpers) => fn(v) ?? helpers.error("any.invalid");
 
 export const updateBusinessValidation = Joi.object({
+  // Alamat publik akun, dipakai bersama compro dan form booking publik. Bisa diganti, TIDAK bisa dikosongkan
+  // (mengosongkan = semua halaman publik mati diam-diam). Uniknya dicek di service.
+  slug: Joi.string().trim().lowercase().min(3).max(40).pattern(SLUG_RE),
   business_name: clearable(
     Joi.string().trim().max(MAX_BUSINESS_NAME_LENGTH).pattern(/^[^\u0000-\u001f\u007f]+$/)
   ),

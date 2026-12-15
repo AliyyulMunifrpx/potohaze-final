@@ -2,6 +2,11 @@ import Joi from "joi";
 
 const money = Joi.number().integer().min(0).max(500_000_000);
 
+// Tag bebas ("Recommended", "Best Seller", "Promo", dst), maks 30 karakter, tanpa karakter kontrol.
+// "" atau null = tanpa tag / lepas tag. Hanya satu paket per user yang boleh bertag.
+// eslint-disable-next-line no-control-regex
+const tag = Joi.string().trim().max(30).pattern(/^[^\u0000-\u001f\u007f]*$/).allow("", null);
+
 const itemInput = Joi.object({
   name: Joi.string().trim().max(150).required(),
   note: Joi.string().trim().max(500).allow("", null),
@@ -12,7 +17,8 @@ export const createPackageValidation = Joi.object({
   name: Joi.string().trim().max(100).required(),
   price: money.required(),
   is_active: Joi.boolean().default(true),
-  tag: Joi.string().trim().max(100),
+  show_public: Joi.boolean().default(true), // tampil di form booking publik dan compro
+  tag,
   items: Joi.array().items(itemInput).max(100).default([]),
 });
 
@@ -22,7 +28,8 @@ export const updatePackageValidation = Joi.object({
   name: Joi.string().trim().max(100),
   price: money,
   is_active: Joi.boolean(),
-  tag: Joi.optional(),
+  show_public: Joi.boolean(),
+  tag,
   items: Joi.array().items(itemInput).max(100),
 }).min(2);
 

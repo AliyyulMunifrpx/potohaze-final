@@ -1,5 +1,7 @@
 # GET /api/public/company-profiles/:slug
 
+`:slug` = slug akun (pengaturan bisnis), sama dengan slug form booking publik.
+
 **Auth**: tidak ada (publik). Tidak ada pengecekan plan kecuali `PUBLIC_PROFILE_REQUIRES_ACTIVE_PLAN` diaktifkan.
 
 

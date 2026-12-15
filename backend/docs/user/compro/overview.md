@@ -46,7 +46,7 @@ Field bertipe `image` berisi **id foto** (hasil upload). Response compro (draft 
 
 **Fotografer (dashboard)**
 1. `GET /company-profile` → `null` = belum punya: tampilkan pemilih template (`GET /company-profile/templates`).
-2. `POST /company-profile` dengan `template_id` + `slug` (+ `content` opsional).
+2. `POST /company-profile` dengan `template_id` (+ `content` opsional). Slug (alamat publik) bukan isian compro: diatur sekali di pengaturan bisnis (`PATCH /api/business` `{ slug }`), dan dipakai bersama form booking publik.
 3. Editor: ambil `template.schema` dari `GET /company-profile`, render form, simpan dengan `PATCH /company-profile` `{ content }` (kirim **seluruh** isi, bukan sebagian).
 4. Upload foto: `POST /company-profile/assets` (multipart, field `file`) → dapat `id` + `url`, taruh `id` di field `image`.
 5. `POST /company-profile/publish`. Kalau `400 COMPANY_PROFILE_INCOMPLETE`, `details.errors[].path` menunjuk field yang belum terisi (mis. `sections.hero.title`).
@@ -68,7 +68,7 @@ Field bertipe `image` berisi **id foto** (hasil upload). Response compro (draft 
 
 ## Aturan
 
-- 1 akun = 1 compro. Slug: huruf kecil, angka, tanda hubung, 3–40 karakter, unik, dan nggak boleh kata yang dicadangkan (`admin`, `api`, `login`, ...). Mengganti slug saat sudah tayang **langsung** mengubah URL publik (link lama jadi 404).
+- 1 akun = 1 compro. Slug adalah slug **akun** (huruf kecil, angka, tanda hubung, 3–40 karakter, unik, bukan kata yang dicadangkan), diatur di `PATCH /api/business` dan dipakai bersama form booking publik. Publish tanpa slug ditolak `400 PUBLIC_SLUG_REQUIRED`. Mengganti slug **langsung** mengubah URL publik (link lama jadi 404).
 - Foto: JPEG / PNG / WebP, maks 5 MB, maks 100 foto per user. Tipe dicek dari isi file, bukan nama / header. SVG ditolak. Foto yang masih dipakai (di draft atau yang tayang) nggak bisa dihapus.
 - Isi compro maks 80.000 byte (JSON).
 - Plan: **tidak dicek** untuk semua endpoint compro. Akun free (belum pilih plan / trial habis / PRO habis) tetap bisa membuat, mengisi, upload, dan publish compro dengan template **free**; template **PRO** dibatasi ([bagian di bawah](#template-free-dan-pro-pro_required)), termasuk yang sudah terlanjur dipakai ([turun ke free](#turun-ke-free-compro-template-pro-mati)). Soal halaman publik saat langganan habis: lihat `PUBLIC_PROFILE_REQUIRES_ACTIVE_PLAN` di `src/config/compro.js` (default `false` = tetap tayang).
@@ -127,8 +127,7 @@ Catatan:
 |---|---|---|
 | 404 | `COMPANY_PROFILE_NOT_FOUND` | belum punya compro (endpoint publik: juga untuk belum publish / akun nonaktif / slug salah) |
 | 409 | `COMPANY_PROFILE_EXISTS` | akun sudah punya compro |
-| 409 | `SLUG_TAKEN` | slug dipakai |
-| 400 | `SLUG_RESERVED` | slug dicadangkan |
+| 400 | `PUBLIC_SLUG_REQUIRED` | publish compro tapi akun belum punya slug |
 | 404 | `TEMPLATE_NOT_FOUND` | template tidak ada / nonaktif |
 | 400 | `COMPANY_PROFILE_INVALID` | isi tidak sesuai schema; `details.errors[] = { path, type, limit? }` |
 | 400 | `COMPANY_PROFILE_INCOMPLETE` | publish: ada field wajib / minimal panjang yang belum terpenuhi; bentuk `details` sama |

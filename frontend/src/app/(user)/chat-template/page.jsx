@@ -9,12 +9,12 @@ import Button from "../../../components/button.jsx";
 import ChatTemplateFormModal from "../../../components/user/chat-template-form-modal.jsx";
 import notify from "../../../lib/notify.js";
 import { normalizeApiError } from "../../../lib/api/errors.js";
-import { useChatTemplates } from "../../../features/chat-template/hooks.js";
+import { useChatTemplates } from "../../../features/user/chat-template/hooks.js";
 import {
   KIND_LABELS,
   kindLabel,
   isBuiltInTemplate,
-} from "../../../features/chat-template/utils.js";
+} from "../../../features/user/chat-template/utils.js";
 
 const KIND_OPTIONS = Object.entries(KIND_LABELS).map(([value, label]) => ({
   value,

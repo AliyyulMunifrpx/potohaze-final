@@ -11,7 +11,7 @@ import Button from "../button.jsx";
 import notify from "../../lib/notify.js";
 import { normalizeApiError } from "../../lib/api/errors.js";
 import { toAdminStatsMetricList } from "../../lib/metricts/admin-stats.js";
-import { useAdminStats } from "../../features/users/hooks.js";
+import { useAdminStats } from "../../features/admin/users/hooks.js";
 
 const GRID = "grid grid-cols-2 gap-2 md:grid-cols-3 lg:grid-cols-5";
 

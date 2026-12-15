@@ -13,7 +13,7 @@ import BookingRescheduleModal from "./booking-reschedule-modal.jsx";
 import BookingChatModal from "./booking-chat-modal.jsx";
 import BookingGallerySection from "./booking-gallery-section.jsx";
 import BookingTrackingSection from "./booking-tracking-section.jsx";
-import { invoicePath } from "../../features/invoice/utils.js";
+import { invoicePath } from "../../features/user/invoice/utils.js";
 import {
   PaymentsSection,
   ModalItemsSection,
@@ -34,7 +34,7 @@ import {
   useBooking,
   useUpdateBooking,
   useDeleteBooking,
-} from "../../features/booking/hooks.js";
+} from "../../features/user/booking/hooks.js";
 import { useMe } from "../../features/auth/hooks.js";
 
 const STATUS_OPTIONS = [

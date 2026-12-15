@@ -1,31 +1,41 @@
 "use client";
 
-// Taruh sebagai app/.../compro/page.jsx (halaman "Company Profile" untuk fotografer)
+// Taruh sebagai app/.../compro/page.jsx (halaman "Website" untuk fotografer)
 // Jumlah "../" di import mengikuti kedalaman folder (3 tingkat seperti halaman kolase); sesuaikan.
 //
-// Alur: belum punya compro -> pilih template -> isi slug -> editor (form dari schema) ->
-// simpan draft -> publish. Template terkunci (PRO) tetap tampil; memilihnya mengarah ke halaman upgrade.
+// Alur: belum punya compro -> pilih template -> buat -> editor -> simpan draft -> publish.
+// Alamat publik = slug akun, diatur di halaman Bisnis (bukan di sini). Halaman ini hanya menampilkannya.
+// Editor: EDITOR VISUAL saja, yaitu halaman asli dengan pensil di tiap elemen dan panel edit di samping.
+// (Template yang komponennya belum punya `inlineEditable` otomatis memakai formulir dari schema, tanpa tombol pilihan.)
+// Template terkunci (PRO) tetap tampil; memilihnya mengarah ke halaman upgrade.
+// Satu tombol "Kelola website" di header membuka modal berisi: ganti template, alamat (hanya tampil), turunkan halaman, hapus.
 // Ganti template: isian yang key + tipenya sama dipindahkan, sisanya dilaporkan dulu lewat konfirmasi.
-// Di bagian bawah editor: turunkan halaman (unpublish) dan hapus compro. Keduanya tetap boleh saat akun terkunci.
+// Turunkan dan hapus tetap boleh saat akun terkunci.
 
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { RiLockFill } from "react-icons/ri";
 import Button from "../../../components/button.jsx";
-import Input from "../../../components/input-field.jsx";
 import ConfirmModal from "../../../components/confirm-modal.jsx";
+import ResponsiveModal from "../../../components/responsive-modal.jsx";
 import notify from "../../../lib/notify.js";
 import { normalizeApiError } from "../../../lib/api/errors.js";
 import CollageTemplateCard from "../../../components/collage-template-card.jsx";
-import ComproFieldForm from "../../../components/user/compro-field-form.jsx";
-import { AssetUrlContext } from "../../../components/user/compro-image-field.jsx";
+import { toList } from "../../../lib/to-list.js";
+import { COMPRO_TEMPLATES } from "../../../components/compro/templates/index.js";
+import ComproFieldForm from "../../../components/user/compro/compro-field-form.jsx";
+import ComproVisualEditor from "../../../components/user/compro/compro-visual-editor.jsx";
+import { AssetUrlContext } from "../../../components/user/compro/compro-image-field.jsx";
 import {
   cleanContent,
   describePath,
   migrateContent,
   parseContentErrors,
   setIn,
-} from "../../../components/user/compro-content-model.js";
+} from "../../../components/user/compro/compro-content-model.js";
+import { usePackages } from "../../../features/user/package/hooks.js";
+import { useBookingForm } from "../../../features/user/booking-form/hooks.js";
+import { useBusiness } from "../../../features/user/business/hooks.js";
 import {
   fetchComproTemplate,
   useComproTemplates,
@@ -35,26 +45,12 @@ import {
   usePublishCompro,
   useUnpublishCompro,
   useUpdateCompro,
-} from "../../../features/compro/user-hooks.js";
+} from "../../../features/user/compro/user-hooks.js";
+import UniversalTag from "../../../components/tag.jsx";
 
 const UPGRADE_HREF = "/pricing"; // GANTI ke halaman upgrade / pilih plan di proyekmu
-const SLUG_PATTERN = /^[a-z0-9-]{3,40}$/;
+const BUSINESS_HREF = "/business"; // GANTI ke halaman Bisnis (tempat mengatur slug) di proyekmu
 const NO_ERRORS = { errors: new Map(), list: [] };
-
-const slugify = (v) => v.toLowerCase().replace(/[^a-z0-9-]/g, "");
-
-function Chip({ children, tone = "neutral" }) {
-  const tones = {
-    neutral: "bg-secondary/10 text-secondary",
-    good: "bg-accent/20 text-secondary",
-    bad: "bg-destructive/10 text-destructive",
-  };
-  return (
-    <span className={`rounded-full px-3 py-1 text-sm ${tones[tone]}`}>
-      {children}
-    </span>
-  );
-}
 
 // ---------------------------------------------------------------------------
 // Pemilih template (dipakai saat membuat dan saat mengganti template)
@@ -73,7 +69,6 @@ function TemplateChooser({ title, currentId, busyId, onChoose, onCancel }) {
   return (
     <div className="flex min-h-full w-full flex-col gap-4 bg-surface">
       <div className="flex items-center justify-between gap-2">
-        <p className="text-2xl font-semibold text-secondary">{title}</p>
         {onCancel && (
           <div className="w-full max-w-[160px]">
             <Button
@@ -125,7 +120,7 @@ function TemplateChooser({ title, currentId, busyId, onChoose, onCancel }) {
               <CollageTemplateCard
                 key={t.id}
                 template={t}
-                subtitle={t.description || "Template company profile"}
+                subtitle={t.description || "Template website"}
                 media={
                   t.preview_url ? (
                     <img
@@ -149,6 +144,7 @@ function TemplateChooser({ title, currentId, busyId, onChoose, onCancel }) {
                 actions={
                   <Button
                     type="button"
+                    className="w-full"
                     label={
                       t.locked
                         ? "Buka dengan PRO"
@@ -174,81 +170,99 @@ function TemplateChooser({ title, currentId, busyId, onChoose, onCancel }) {
 }
 
 // ---------------------------------------------------------------------------
-// Belum punya compro: pilih template -> isi slug -> buat
+// Belum punya compro: pilih template -> buat
 // ---------------------------------------------------------------------------
 
 function CreateFlow() {
+  const router = useRouter();
   const [chosen, setChosen] = useState(null);
-  const [slug, setSlug] = useState("");
-  const [slugError, setSlugError] = useState("");
+  const [error, setError] = useState(null); // { message, needSlug }
+  const { data: business } = useBusiness();
   const { mutateAsync: createCompro, isPending } = useCreateCompro();
 
   if (!chosen) {
-    return (
-      <TemplateChooser
-        title="Pilih template company profile"
-        onChoose={setChosen}
-      />
-    );
+    return <TemplateChooser onChoose={setChosen} />;
   }
+
+  const slug = business?.slug ?? null;
 
   const submit = async () => {
     if (isPending) return;
-    if (!SLUG_PATTERN.test(slug)) {
-      setSlugError(
-        "Alamat 3-40 karakter: huruf kecil, angka, dan tanda hubung (-).",
-      );
-      return;
-    }
-    setSlugError("");
+    setError(null);
     try {
-      await createCompro({ template_id: chosen.id, slug });
-      notify.success("Company profile dibuat");
+      await createCompro({ template_id: chosen.id });
+      notify.success("Website dibuat");
       // halaman otomatis berganti ke editor karena data compro dimuat ulang
     } catch (err) {
-      const message = normalizeApiError(err).message;
-      setSlugError(message);
-      notify.error(message);
+      const api = normalizeApiError(err);
+      setError({
+        message: api.message,
+        needSlug: api.code === "PUBLIC_SLUG_REQUIRED",
+      });
+      notify.error(api.message);
     }
   };
 
   return (
-    <div className="flex min-h-full w-full max-w-md flex-col gap-4 bg-surface">
-      <p className="text-2xl font-semibold text-secondary">
-        Alamat company profile
-      </p>
+    <div className="flex h-fit w-full max-w-xl flex-col gap-4 bg-primary p-4 rounded-xl">
+      <p className="text-2xl font-semibold text-secondary">Buat website</p>
       <p className="text-secondary/70">
-        Template:{" "}
+        Template dipilih:{" "}
         <span className="font-medium text-secondary">{chosen.name}</span>
       </p>
-      <Input
-        name="compro-slug"
-        label="Alamat (slug)"
-        placeholder="studio-hann"
-        value={slug}
-        onChange={(e) => setSlug(slugify(e.target.value))}
-        disabled={isPending}
-      />
-      <p className="-mt-2 text-sm text-secondary/60">
-        Halaman publikmu nanti ada di /{slug || "alamat-kamu"}. Huruf kecil,
-        angka, dan tanda hubung, 3-40 karakter.
-      </p>
-      {slugError && <p className="text-sm text-destructive">{slugError}</p>}
-      <div className="flex gap-3">
+      {slug ? (
+        <p className="text-sm text-secondary/70">
+          Alamat websitemu:{" "}
+          <span className="font-medium text-secondary">/{slug}</span>. Alamat
+          ini sama dengan alamat form booking dan diatur di halaman Bisnis.
+        </p>
+      ) : (
+        <div className="flex flex-col gap-2 rounded-xl bg-accent/10 p-3 text-sm text-secondary">
+          <p>
+            Alamat websitemu belum diatur. Kamu tetap bisa membuat dan mengisi
+            website, tapi baru bisa tayang setelah alamatnya diatur di halaman
+            Bisnis.
+          </p>
+          <div className="max-w-[220px]">
+            <Button
+              type="button"
+              secondary
+              label="Atur di halaman Bisnis"
+              onClick={() => router.push(BUSINESS_HREF)}
+            />
+          </div>
+        </div>
+      )}
+      {error && (
+        <div className="flex flex-col gap-2 text-sm text-destructive">
+          <p>{error.message}</p>
+          {error.needSlug && (
+            <div className="max-w-[220px]">
+              <Button
+                type="button"
+                label="Atur di halaman Bisnis"
+                onClick={() => router.push(BUSINESS_HREF)}
+              />
+            </div>
+          )}
+        </div>
+      )}
+      <div className="flex w-full gap-3">
         <Button
           type="button"
-          className="w-full"
-          label={isPending ? "Membuat..." : "Buat Company Profile"}
+          className="w-full whitespace-nowrap"
+          label={isPending ? "Membuat..." : "Buat Website"}
           disabled={isPending}
           onClick={submit}
         />
+
         <Button
           type="button"
           secondary
           className="w-full"
-          label="Ganti template"
-          disabled={isPending}
+          label="Batal"
           onClick={() => setChosen(null)}
+          disabled={isPending}
         />
       </div>
     </div>
@@ -268,14 +282,48 @@ function ProfileEditor({ profile }) {
   const [savedSnap, setSavedSnap] = useState(() =>
     JSON.stringify(cleanContent(schema, profile.content)),
   );
+  // isi terakhir yang tersimpan di server; tujuan kembali kalau perubahan dibatalkan
+  const [savedContent, setSavedContent] = useState(() => profile.content ?? {});
+  const [editorKey, setEditorKey] = useState(0); // naik saat batal: editor dibuat ulang (panel tertutup)
+  const [discardConfirm, setDiscardConfirm] = useState(false);
   const [fieldErrors, setFieldErrors] = useState(NO_ERRORS);
   const [urls, setUrls] = useState(() => profile.assets ?? {});
-  const [slug, setSlug] = useState(profile.slug);
-  const [slugConfirm, setSlugConfirm] = useState(false);
   const [switching, setSwitching] = useState(false);
   const [switchBusyId, setSwitchBusyId] = useState(null);
   const [pendingSwitch, setPendingSwitch] = useState(null);
   const [confirm, setConfirm] = useState(null); // "unpublish" | "delete" | null
+  const [manageOpen, setManageOpen] = useState(false);
+
+  // Editor visual hanya untuk template yang komponennya mendukung; selebihnya formulir.
+  const Template = COMPRO_TEMPLATES[profile.template?.key];
+  const canVisual = Boolean(Template?.inlineEditable);
+
+  // Paket dan form booking di tampilan diambil dari data Paket dan Pengaturan Form, bukan diisi di compro.
+  const { data: packagesData } = usePackages();
+  const { data: bookingFormData } = useBookingForm();
+  // slug akun = alamat publik (diatur di halaman Bisnis). Fallback ke slug di respons compro kalau ada.
+  const { data: business } = useBusiness();
+  const publicSlug = business?.slug ?? profile.slug ?? null;
+  const needsSlug = Boolean(business) && !business.slug; // akun sudah dimuat dan memang belum punya slug
+  const publicPackages = useMemo(
+    () =>
+      toList(packagesData)
+        .filter((p) => p.is_active !== false && p.show_public !== false)
+        .sort((a, b) => a.price - b.price)
+        .map(({ id, name, price, tag, items }) => ({
+          id,
+          name,
+          price,
+          tag: tag ?? null,
+          items: items ?? [],
+        })),
+    [packagesData],
+  );
+  // slug form = slug akun; form baru ditampilkan kalau aktif dan alamatnya sudah ada
+  const bookingForm =
+    bookingFormData?.is_enabled && bookingFormData.slug
+      ? { slug: bookingFormData.slug }
+      : null;
 
   const { mutateAsync: unpublish } = useUnpublishCompro();
   const { mutateAsync: deleteCompro } = useDeleteCompro();
@@ -332,6 +380,7 @@ function ProfileEditor({ profile }) {
     try {
       await update({ content: cleaned }); // PATCH harus membawa SELURUH isi
       setSavedSnap(JSON.stringify(cleaned));
+      setSavedContent(cleaned);
       return true;
     } catch (err) {
       showError(err);
@@ -343,25 +392,23 @@ function ProfileEditor({ profile }) {
     if (await saveDraft()) notify.success("Draft disimpan");
   };
 
+  // Batal: buang semua perubahan yang belum disimpan, kembali ke isi tersimpan. Tidak ada request ke server.
+  const handleDiscard = () => {
+    setContent(savedContent);
+    setFieldErrors(NO_ERRORS);
+    setEditorKey((k) => k + 1);
+    setDiscardConfirm(false);
+  };
+
   // Publish memvalidasi draft di server, jadi perubahan lokal disimpan dulu.
   const handlePublish = async () => {
     if (dirty && !(await saveDraft())) return;
     try {
       await publish();
-      notify.success("Company profile tayang");
+      notify.success("Website tayang");
     } catch (err) {
       showError(err);
     }
-  };
-
-  const doSlugChange = async () => {
-    try {
-      await update({ slug });
-      notify.success("Alamat diperbarui");
-    } catch (err) {
-      notify.error(normalizeApiError(err).message);
-    }
-    setSlugConfirm(false);
   };
 
   const confirmManage = async () => {
@@ -372,7 +419,7 @@ function ProfileEditor({ profile }) {
         notify.success("Halaman diturunkan");
       } else if (action === "delete") {
         await deleteCompro();
-        notify.success("Company profile dihapus");
+        notify.success("Website dihapus");
         // data dimuat ulang -> halaman berganti ke pemilih template
       }
     } catch (err) {
@@ -380,9 +427,6 @@ function ProfileEditor({ profile }) {
     }
     setConfirm(null);
   };
-
-  const slugChanged = slug !== profile.slug;
-  const slugValid = SLUG_PATTERN.test(slug);
 
   // --- ganti template ---
   const chooseNewTemplate = async (t) => {
@@ -455,6 +499,7 @@ function ProfileEditor({ profile }) {
 
   const canPublish =
     !locked &&
+    !needsSlug &&
     (dirty || profile.has_unpublished_changes || !profile.is_published);
 
   return (
@@ -463,47 +508,45 @@ function ProfileEditor({ profile }) {
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-col">
             <p className="text-2xl font-semibold text-secondary">
-              Company Profile
+              Atur Website
             </p>
             <p className="text-secondary/70">
               Template: {profile.template.name} · schema v
               {profile.template.schema_version}
             </p>
           </div>
-          <div className="w-full max-w-[200px]">
+          <div className="flex flex-wrap items-center gap-2 mr-auto ml-4 ">
+            {profile.is_live ? (
+              <UniversalTag success>Tayang</UniversalTag>
+            ) : profile.is_published ? (
+              <UniversalTag danger>
+                Tidak tayang (website terkunci)
+              </UniversalTag>
+            ) : (
+              <UniversalTag info>Belum tayang</UniversalTag>
+            )}
+            {dirty ? (
+              <UniversalTag danger>Belum disimpan</UniversalTag>
+            ) : profile.has_unpublished_changes ? (
+              <UniversalTag warning>Draft belum dipublish</UniversalTag>
+            ) : null}
+          </div>
+          <div className="flex gap-2">
             <Button
               type="button"
-              secondary
-              label="Ganti template"
+              label="Kelola website"
               disabled={busy}
-              onClick={() => setSwitching(true)}
+              onClick={() => setManageOpen(true)}
             />
+            {profile.is_live && (
+              <Button
+                href={`/${publicSlug}`}
+                target="_blank"
+                rel="noreferrer"
+                label={"Buka website"}
+              ></Button>
+            )}
           </div>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2">
-          {profile.is_live ? (
-            <Chip tone="good">Tayang</Chip>
-          ) : profile.is_published ? (
-            <Chip tone="bad">Tidak tayang (template terkunci)</Chip>
-          ) : (
-            <Chip>Belum tayang</Chip>
-          )}
-          {dirty ? (
-            <Chip tone="bad">Belum disimpan</Chip>
-          ) : profile.has_unpublished_changes ? (
-            <Chip>Draft belum dipublish</Chip>
-          ) : null}
-          {profile.is_live && (
-            <a
-              href={`/${profile.slug}`}
-              target="_blank"
-              rel="noreferrer"
-              className="text-sm text-secondary underline"
-            >
-              Buka halaman publik (/{profile.slug})
-            </a>
-          )}
         </div>
 
         {locked && (
@@ -513,14 +556,14 @@ function ProfileEditor({ profile }) {
               publish dikunci. Pilih template gratis atau perpanjang akses.
             </p>
             <div className="flex flex-wrap gap-2">
-              <div className="w-full max-w-[200px]">
+              <div>
                 <Button
                   type="button"
                   label="Buka dengan PRO"
                   onClick={() => router.push(UPGRADE_HREF)}
                 />
               </div>
-              <div className="w-full max-w-[200px]">
+              <div>
                 <Button
                   type="button"
                   secondary
@@ -528,6 +571,23 @@ function ProfileEditor({ profile }) {
                   onClick={() => setSwitching(true)}
                 />
               </div>
+            </div>
+          </div>
+        )}
+
+        {needsSlug && (
+          <div className="flex flex-col gap-3 rounded-xl bg-accent/10 p-4 text-secondary">
+            <p>
+              Alamat website belum diatur, jadi website belum bisa tayang. Atur
+              alamatnya di halaman Bisnis. Kamu tetap bisa mengisi dan menyimpan
+              draft.
+            </p>
+            <div>
+              <Button
+                type="button"
+                label="Atur di halaman Bisnis"
+                onClick={() => router.push(BUSINESS_HREF)}
+              />
             </div>
           </div>
         )}
@@ -540,136 +600,191 @@ function ProfileEditor({ profile }) {
           </div>
         )}
 
-        {fieldErrors.list.length > 0 && (
-          <div className="rounded-xl bg-destructive/10 p-4 text-destructive">
-            <p className="font-medium">Ada isian yang perlu dibereskan:</p>
-            <ul className="mt-1 list-disc pl-5 text-sm">
-              {fieldErrors.list.map((e) => (
-                <li key={e.path}>
-                  {describePath(schema, e.path)}: {e.text}
-                </li>
-              ))}
-            </ul>
-          </div>
+        {canVisual ? (
+          <ComproVisualEditor
+            key={editorKey}
+            schema={schema}
+            content={content}
+            onChange={handleChange}
+            errors={fieldErrors.errors}
+            errorList={fieldErrors.list}
+            Template={Template}
+            assets={urls}
+            publicPackages={publicPackages}
+            bookingForm={bookingForm}
+            disabled={locked}
+          />
+        ) : (
+          <>
+            {fieldErrors.list.length > 0 && (
+              <div className="rounded-xl bg-destructive/10 p-4 text-destructive">
+                <p className="font-medium">Ada isian yang perlu dibereskan:</p>
+                <ul className="mt-1 list-disc pl-5 text-sm">
+                  {fieldErrors.list.map((e) => (
+                    <li key={e.path}>
+                      {describePath(schema, e.path)}: {e.text}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            <ComproFieldForm
+              key={editorKey}
+              schema={schema}
+              content={content}
+              onChange={handleChange}
+              errors={fieldErrors.errors}
+              disabled={locked || busy}
+            />
+          </>
         )}
 
-        <ComproFieldForm
-          schema={schema}
-          content={content}
-          onChange={handleChange}
-          errors={fieldErrors.errors}
-          disabled={locked || busy}
-        />
-
-        <section className="flex max-w-md flex-col gap-3 rounded-2xl bg-primary p-4">
-          <p className="text-xl font-semibold text-secondary">Alamat</p>
-          <Input
-            name="compro-slug"
-            label="Alamat (slug)"
-            value={slug}
-            onChange={(e) => setSlug(slugify(e.target.value))}
-            disabled={locked || busy}
+        <div className="sticky bottom-0 flex gap-3  bg-surface p-2 shadow-lg">
+          <Button
+            type="button"
+            label={isPublishing ? "Memublikasikan..." : "Publish"}
+            disabled={busy || !canPublish}
+            onClick={handlePublish}
           />
-          {profile.is_published && (
-            <p className="text-sm text-secondary/60">
-              Halaman ini sudah tayang. Mengganti alamat langsung mengubah URL
-              publik, link lama jadi 404.
-            </p>
-          )}
-          <div className="max-w-[200px]">
-            <Button
-              type="button"
-              secondary
-              label="Simpan alamat"
-              disabled={locked || busy || !slugChanged || !slugValid}
-              onClick={() =>
-                profile.is_published ? setSlugConfirm(true) : doSlugChange()
-              }
-            />
-          </div>
-        </section>
-
-        <section className="flex max-w-md flex-col gap-3 rounded-2xl bg-primary p-4">
-          <p className="text-xl font-semibold text-secondary">Kelola</p>
-          {profile.is_published && (
-            <div className="flex flex-col gap-1">
-              <div className="max-w-[240px]">
-                <Button
-                  type="button"
-                  secondary
-                  label="Turunkan halaman"
-                  disabled={busy}
-                  onClick={() => setConfirm("unpublish")}
-                />
-              </div>
-              <p className="text-sm text-secondary/60">
-                Halaman publik jadi 404. Draft tetap tersimpan, publish lagi
-                untuk menayangkan kembali.
-              </p>
-            </div>
-          )}
-          <div className="flex flex-col gap-1">
-            <div className="max-w-[240px]">
-              <Button
-                type="button"
-                secondary
-                label="Hapus company profile"
-                className="bg-secondary/5 text-destructive"
-                disabled={busy}
-                onClick={() => setConfirm("delete")}
-              />
-            </div>
-            <p className="text-sm text-secondary/60">
-              Draft dan versi tayang dihapus, alamat dilepas. Foto di galeri
-              tetap ada.
-            </p>
-          </div>
-        </section>
-
-        <div className="sticky bottom-2 flex gap-3 rounded-2xl bg-surface p-2 shadow-lg">
           <Button
             type="button"
             secondary
-            className="w-full"
+            className="bg-primary"
             label={isSaving ? "Menyimpan..." : "Simpan Draft"}
             disabled={locked || busy || !dirty}
             onClick={handleSave}
           />
           <Button
             type="button"
-            className="w-full"
-            label={isPublishing ? "Memublikasikan..." : "Publish"}
-            disabled={busy || !canPublish}
-            onClick={handlePublish}
+            secondary
+            className="bg-primary"
+            label="Batal"
+            disabled={locked || busy || !dirty}
+            onClick={() => setDiscardConfirm(true)}
           />
         </div>
 
+        <ResponsiveModal
+          open={manageOpen}
+          onClose={() => setManageOpen(false)}
+          title="Kelola website"
+        >
+          <div className="flex flex-col gap-6 p-1">
+            <section className="flex flex-col gap-2">
+              <p className="text-lg font-semibold text-secondary">Template</p>
+              <p className="text-sm text-secondary/70">
+                Sekarang memakai {profile.template.name}. Isian yang key dan
+                tipenya sama ikut dipindahkan.
+              </p>
+              <div className="max-w-[240px]">
+                <Button
+                  type="button"
+                  label="Ganti template"
+                  disabled={busy}
+                  onClick={() => {
+                    setManageOpen(false);
+                    setSwitching(true);
+                  }}
+                />
+              </div>
+            </section>
+
+            <section className="flex flex-col gap-2">
+              <p className="text-lg font-semibold text-secondary">Alamat</p>
+              <p className="break-all text-secondary">
+                {publicSlug ? `/${publicSlug}` : "Belum diatur"}
+              </p>
+              <p className="text-sm text-secondary/60">
+                Alamat ini sama dengan alamat form booking dan diatur di halaman
+                Bisnis.
+                {profile.is_published &&
+                  " Mengganti alamat mengubah URL publik, link lama jadi 404."}
+              </p>
+              <div className="max-w-[240px]">
+                <Button
+                  type="button"
+                  secondary
+                  className="bg-primary"
+                  label="Ubah di halaman Bisnis"
+                  onClick={() => router.push(BUSINESS_HREF)}
+                />
+              </div>
+            </section>
+
+            <section className="flex flex-col gap-4">
+              <p className="text-lg font-semibold text-secondary">
+                Kelola halaman
+              </p>
+              {profile.is_published && (
+                <div className="flex flex-col gap-1">
+                  <div>
+                    <Button
+                      type="button"
+                      secondary
+                      className="bg-primary"
+                      label="Turunkan halaman"
+                      disabled={busy}
+                      onClick={() => {
+                        setManageOpen(false);
+                        setConfirm("unpublish");
+                      }}
+                    />
+                  </div>
+                  <p className="text-sm text-secondary/60">
+                    Halaman publik jadi 404. Draft tetap tersimpan, publish lagi
+                    untuk menayangkan kembali.
+                  </p>
+                </div>
+              )}
+              <div className="flex flex-col gap-1">
+                <div>
+                  <Button
+                    type="button"
+                    secondary
+                    label="Hapus website"
+                    className="bg-red-500"
+                    disabled={busy}
+                    onClick={() => {
+                      setManageOpen(false);
+                      setConfirm("delete");
+                    }}
+                  />
+                </div>
+                <p className="text-sm text-secondary/60">
+                  Draft dan versi tayang dihapus, alamat dilepas. Foto di galeri
+                  tetap ada.
+                </p>
+              </div>
+            </section>
+          </div>
+        </ResponsiveModal>
+
+        <ConfirmModal
+          open={discardConfirm}
+          onClose={() => setDiscardConfirm(false)}
+          title="Batalkan perubahan?"
+          message="Semua perubahan yang belum disimpan dibuang dan isi kembali ke draft terakhir yang tersimpan."
+          confirmLabel="Buang perubahan"
+          onConfirm={handleDiscard}
+        />
         <ConfirmModal
           open={confirm === "unpublish"}
           onClose={() => setConfirm(null)}
           title="Turunkan halaman?"
-          message={`Halaman /${profile.slug} tidak bisa dibuka lagi oleh klien sampai kamu publish ulang. Draft tidak hilang.`}
+          message={`Halaman /${publicSlug} tidak bisa dibuka lagi oleh klien sampai kamu publish ulang. Draft tidak hilang.`}
           confirmLabel="Turunkan"
           onConfirm={confirmManage}
         />
         <ConfirmModal
           open={confirm === "delete"}
           onClose={() => setConfirm(null)}
-          title="Hapus company profile?"
-          message={`Draft dan versi tayang dihapus permanen dan alamat /${profile.slug} dilepas${
+          title="Hapus website?"
+          message={`Draft dan versi tayang dihapus permanen${
             dirty ? ". Perubahan yang belum disimpan juga hilang" : ""
           }. Foto di galeri tetap ada. Tindakan ini tidak bisa dibatalkan.`}
           confirmLabel="Hapus"
           onConfirm={confirmManage}
-        />
-
-        <ConfirmModal
-          open={slugConfirm}
-          onClose={() => setSlugConfirm(false)}
-          title="Ganti alamat?"
-          message={`Alamat publik langsung berubah ke /${slug}. Link lama (/${profile.slug}) jadi tidak bisa dibuka.`}
-          confirmLabel="Ganti"
-          onConfirm={doSlugChange}
         />
       </div>
     </AssetUrlContext.Provider>
@@ -700,7 +815,7 @@ export default function UserComproPage() {
   if (!data) {
     return (
       <div className="flex flex-col items-center gap-4 py-10">
-        <p className="text-secondary/70">Company profile tidak bisa dimuat.</p>
+        <p className="text-secondary/70">Website tidak bisa dimuat.</p>
         <div className="w-full max-w-xs">
           <Button
             type="button"

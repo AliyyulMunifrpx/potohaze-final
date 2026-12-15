@@ -13,7 +13,7 @@ import notify from "../../../lib/notify.js";
 import { normalizeApiError } from "../../../lib/api/errors.js";
 import { formatRupiah, todayKey } from "../../../lib/format.js";
 import { useMe } from "../../../features/auth/hooks.js";
-import { useReport } from "../../../features/report/hooks.js";
+import { useReport } from "../../../features/user/report/hooks.js";
 import {
   PRESET_OPTIONS,
   presetRange,
@@ -27,7 +27,7 @@ import {
   statusRows,
   breakdownRows,
   isEmptyReport,
-} from "../../../features/report/utils.js";
+} from "../../../features/user/report/utils.js";
 
 // Kolom tabel rincian. Penjualan dan keuntungan per kelompok; biaya tambahan dan modal
 // hanya punya satu angka.

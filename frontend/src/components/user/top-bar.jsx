@@ -1,8 +1,12 @@
 "use client";
 
+// Topbar milikmu + lonceng notifikasi di kiri ThemeToggle.
+// Import NotificationBell mengasumsikan file ini ada satu tingkat di bawah components/ (seperti "../theme-toggle.jsx").
+
 import { usePathname } from "next/navigation";
 import ThemeToggle from "../theme-toggle.jsx";
 import HelpButton from "./help/help-button.jsx"; // ganti import Button
+import NotificationBell from "../user/notifications/notification-bell.jsx";
 import TopbarActions from "./topbar-actions.jsx";
 import { getPage } from "./page-config.js";
 
@@ -20,6 +24,7 @@ export default function Topbar({ title, user }) {
       </div>
 
       <div className="flex items-center gap-2">
+        <NotificationBell timeZone={user?.timezone} />
         <ThemeToggle />
         <TopbarActions user={user} />
       </div>

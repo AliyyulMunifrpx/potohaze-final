@@ -23,7 +23,7 @@ import {
   useUpdateBusiness,
   useUploadBusinessLogo,
   useDeleteBusinessLogo,
-} from "../../../features/business/hooks.js";
+} from "../../../features/user/business/hooks.js";
 
 function BusinessForm({ business }) {
   const updateMutation = useUpdateBusiness();

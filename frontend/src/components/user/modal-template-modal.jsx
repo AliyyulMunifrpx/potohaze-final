@@ -7,7 +7,7 @@ import { normalizeApiError } from "../../lib/api/errors.js";
 import {
   useCreateModalTemplate,
   useUpdateModalTemplate,
-} from "../../features/modal-template/hooks.js";
+} from "../../features/user/modal-template/hooks.js";
 import { trim, maxLen } from "../../lib/validate.js";
 import { formatRupiahInput, parseRupiahInput } from "../../lib/format.js";
 

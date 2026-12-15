@@ -6,7 +6,7 @@ import notify from "../../lib/notify.js";
 import { normalizeWhatsapp } from "../../lib/format.js";
 import { normalizeApiError } from "../../lib/api/errors.js";
 import { validateWhatsapp } from "../../lib/validate.js";
-import { useCustomerByWhatsapp } from "../../features/customer/hooks.js";
+import { useCustomerByWhatsapp } from "../../features/user/customer/hooks.js";
 
 const MIN_DIGITS = 9; // jangan mencari saat nomor baru diketik setengah
 const DELAY = 400;

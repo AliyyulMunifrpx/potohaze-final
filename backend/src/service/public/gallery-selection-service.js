@@ -7,6 +7,8 @@ import {
   PUBLIC_TRACKING_REQUIRES_ACTIVE_PLAN,
   TRACKING_TOKEN_RE,
 } from "../../config/tracking.js";
+import { notifyRefresh, safely } from "../../lib/notify.js";
+import { NOTIFICATION_TYPES } from "../../config/notification.js";
 import { saveGallerySelectionValidation } from "../../validation/public/gallery-selection-validation.js";
 
 // Klien menyimpan foto pilihannya (mengganti seluruh pilihan sebelumnya).
@@ -23,6 +25,8 @@ async function save(rawToken, body) {
     where: { tracking_token: token },
     select: {
       id: true,
+      name: true,
+      user_id: true,
       tracking_enabled: true,
       status: true,
       gallery: {
@@ -65,6 +69,24 @@ async function save(rawToken, body) {
     data: { selected_items: items, selected_at: now },
   });
   if (count === 0) throw new ResponseError(409, "GALLERY_NOT_OPEN");
+
+  // Kabari fotografer. Satu notifikasi per booking: menyimpan ulang memperbarui yang sama (muncul lagi sebagai
+  // belum dibaca). Gagal membuat notifikasi tidak boleh menggagalkan simpan pilihan klien. Pilihan dikosongkan = tidak ada kabar.
+  if (items.length > 0) {
+    await safely(() =>
+      notifyRefresh(
+        {
+          user_id: b.user_id,
+          type: NOTIFICATION_TYPES.GALLERY_SELECTED,
+          dedupe_key: `gallery_selected:${b.id}`,
+          title: "Klien sudah memilih foto",
+          body: `${b.name} memilih ${items.length} foto${quota !== null ? ` (kuota ${quota})` : ""}.`,
+          data: { booking_id: b.id, count: items.length },
+        },
+        { now },
+      ),
+    );
+  }
 
   return { count: items.length, updated_at: now, items };
 }

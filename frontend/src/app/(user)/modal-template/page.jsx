@@ -12,7 +12,7 @@ import {
   useModalTemplate,
   useDeleteModalTemplate,
   useReorderModalTemplate,
-} from "../../../features/modal-template/hooks.js";
+} from "../../../features/user/modal-template/hooks.js";
 import Button from "../../../components/button.jsx";
 
 const ICON_BUTTON =

@@ -16,7 +16,7 @@ import {
   useCustomer,
   useUpdateCustomer,
   useDeleteCustomer,
-} from "../../features/customer/hooks.js";
+} from "../../features/user/customer/hooks.js";
 import { useMe } from "../../features/auth/hooks.js";
 
 // optional: true -> kalau kosong, tampil sebagai tautan "+ Tambah ..."

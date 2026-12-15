@@ -9,7 +9,7 @@ import notify from "../../../../../lib/notify.js";
 import ComproTemplateForm, {
   toServerError,
 } from "../../../../../components/admin/compro-template-form.jsx";
-import { useCreateComproTemplate } from "../../../../../features/compro/hooks.js";
+import { useCreateComproTemplate } from "../../../../../features/admin/compro/hooks.js";
 
 export default function AdminComproCreatePage() {
   const router = useRouter();

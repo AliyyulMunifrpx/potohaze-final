@@ -15,7 +15,7 @@ import { formatDate, formatInstagram } from "../../../lib/format.js";
 import {
   useCustomers,
   useCustomerSources,
-} from "../../../features/customer/hooks.js";
+} from "../../../features/user/customer/hooks.js";
 import { useMe } from "../../../features/auth/hooks.js";
 import CustomerDetailModal from "../../../components/user/customer-detail-modal.jsx";
 import QueryState from "../../../components/query-state.jsx";

@@ -18,7 +18,7 @@ import {
   useCreateBankAccount,
   useUpdateBankAccount,
   useDeleteBankAccount,
-} from "../../features/bank-account/hooks.js";
+} from "../../features/user/bank-account/hooks.js";
 
 /*
   account = null  -> tambah rekening

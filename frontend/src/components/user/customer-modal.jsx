@@ -11,7 +11,7 @@ import {
   validateEmail,
   validateWhatsapp,
 } from "../../lib/validate.js";
-import { useCreateCustomer } from "../../features/customer/hooks.js";
+import { useCreateCustomer } from "../../features/user/customer/hooks.js";
 
 // Kosong -> undefined, jadi tidak ikut terkirim (hanya `name` yang wajib)
 const optional = (value) => trim(value) || undefined;

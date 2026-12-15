@@ -8,7 +8,7 @@ import { trim, maxLen } from "../../lib/validate.js";
 import {
   useCreateWorkflow,
   useUpdateWorkflow,
-} from "../../features/workflow/hooks.js";
+} from "../../features/user/workflow/hooks.js";
 
 // Tanpa item = tambah.
 // Dengan item = edit.
