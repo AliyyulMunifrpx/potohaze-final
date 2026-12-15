@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
+import { useRouter, usePathname, useSearchParams } from "next/navigation";
 import Link from "next/link.js";
-import { useRouter } from "next/navigation";
 import MetricCard from "../../../components/metric-card.jsx";
 import DataTable from "../../../components/data-table.jsx";
 import ClickableRows from "../../../components/clickable-rows.jsx";
@@ -29,12 +29,21 @@ import BookingDetailModal from "../../../components/user/booking-detail-modal.js
 
 const LIMIT = 20;
 
-export default function BookingPage() {
-  const router = useRouter();
+function BookingPageContent() {
   const { data: user } = useMe();
   const timeZone = user?.timezone ?? "Asia/Jakarta";
-  const [selectedBookingId, setSelectedBookingId] = useState(null);
-  const closeBookingDetail = () => setSelectedBookingId(null);
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+
+  // Modal terbuka kalau ada ?booking=<id> di URL
+  const selectedBookingId = searchParams.get("booking");
+
+  const openBookingDetail = (id) =>
+    router.push(`${pathname}?booking=${encodeURIComponent(id)}`, {
+      scroll: false,
+    });
+  const closeBookingDetail = () => router.replace(pathname, { scroll: false });
   const [filters, setFilters] = useState({
     status: "",
     from: "",
@@ -127,7 +136,7 @@ export default function BookingPage() {
         <Button
           secondary
           label="Detail"
-          onClick={() => setSelectedBookingId(row.id)}
+          onClick={() => openBookingDetail(row.id)}
         />
       ),
     },
@@ -226,5 +235,12 @@ export default function BookingPage() {
         bookingId={selectedBookingId}
       />
     </div>
+  );
+}
+export default function BookingPage() {
+  return (
+    <Suspense fallback={null}>
+      <BookingPageContent />
+    </Suspense>
   );
 }

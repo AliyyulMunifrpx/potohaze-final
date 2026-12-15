@@ -5,8 +5,8 @@ import { formatDate } from "../../../lib/format.js";
 
 // SESUAIKAN dengan route di proyekmu. Hanya di sini yang perlu diubah.
 export const NOTIFICATION_ROUTES = {
-  bookings: "/bookings",
-  booking: (id) => `/bookings?booking=${encodeURIComponent(id)}`, // buka booking tertentu
+  bookings: "/booking",
+  booking: (id) => `/booking?booking=${encodeURIComponent(id)}`, // buka booking tertentu
   bookingRequests: "/booking-requests",
   plan: "/pricing", // halaman langganan / upgrade
 };
