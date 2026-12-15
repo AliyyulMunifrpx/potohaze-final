@@ -39,7 +39,9 @@ function BusinessForm({ business }) {
     try {
       await updateMutation.mutateAsync(payload);
     } catch (error) {
-      throw toFormError(error);
+      const formError = toFormError(error);
+
+      notify.error(formError.message);
     }
 
     notify.success("Data usaha berhasil disimpan.");
