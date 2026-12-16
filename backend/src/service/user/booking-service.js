@@ -3,6 +3,7 @@ import { validate } from "../../validation/validation.js";
 import { ResponseError } from "../../error/response-error.js";
 import { assertQuota } from "../../lib/plan-access.js";
 import { MAX_INT, recalcTotal } from "../../lib/booking-total.js";
+import { hasProAccess } from "../../lib/pro-access.js";
 import { resolveCustomerForBooking } from "../../lib/customer-resolve.js";
 import { userTimeZone } from "../../lib/user-timezone.js";
 import { dpFields, remainingFields } from "../../lib/dp-status.js";
@@ -58,6 +59,7 @@ const detailSelect = {
     select: {
       id: true,
       additional_cost_id: true,
+      name: true,
       price: true,
       note: true,
       additionalCost: { select: { name: true } },
@@ -70,8 +72,9 @@ function toDetail({ additional_cost_booking, ...booking }, paid, dpPaid = 0, tot
     ...booking,
     additional_costs: additional_cost_booking.map((c) => ({
       id: c.id,
-      additional_cost_id: c.additional_cost_id,
-      name: c.additionalCost.name,
+      additional_cost_id: c.additional_cost_id, // null = biaya custom (khusus booking ini)
+      is_custom: c.additional_cost_id === null,
+      name: c.additionalCost?.name ?? c.name,
       price: c.price,
       note: c.note,
     })),
@@ -129,7 +132,11 @@ async function create(user, params, { inTransaction } = {}) {
   const pkg = await findActivePackage(user.id, req.package_id);
 
   const costs = req.additional_costs ?? [];
-  const costIds = costs.map((c) => c.additional_cost_id);
+  // biaya custom (`name`, tanpa jenis dari master) hanya untuk trial / PRO
+  if (costs.some((c) => c.name !== undefined) && !hasProAccess(user)) {
+    throw new ResponseError(403, "PRO_REQUIRED");
+  }
+  const costIds = costs.filter((c) => c.name === undefined).map((c) => c.additional_cost_id);
   if (new Set(costIds).size !== costIds.length) {
     throw new ResponseError(400, "DUPLICATE_ADDITIONAL_COST");
   }
@@ -198,7 +205,8 @@ async function create(user, params, { inTransaction } = {}) {
         deadline: req.deadline,
         additional_cost_booking: {
           create: costs.map((c) => ({
-            additional_cost_id: c.additional_cost_id,
+            additional_cost_id: c.additional_cost_id ?? null,
+            name: c.name ?? null,
             price: c.price,
             note: c.note || null,
           })),

@@ -149,7 +149,7 @@ export default function BookingRescheduleModal({
           value={form.deadline}
           min={form.end || undefined}
           disabled={saving}
-          hint="Harus setelah jam selesai. Kosongkan kalau tidak ada deadline."
+          hint="Harus setelah jam selesai"
           onChange={(value) =>
             setForm((prev) => ({ ...prev, deadline: value }))
           }

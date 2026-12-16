@@ -47,6 +47,7 @@ import {
   useUpdateCompro,
 } from "../../../features/user/compro/user-hooks.js";
 import UniversalTag from "../../../components/tag.jsx";
+import { refreshCompro } from "../../actions.js";
 
 const UPGRADE_HREF = "/pricing"; // GANTI ke halaman upgrade / pilih plan di proyekmu
 const BUSINESS_HREF = "/business"; // GANTI ke halaman Bisnis (tempat mengatur slug) di proyekmu
@@ -406,6 +407,7 @@ function ProfileEditor({ profile }) {
     try {
       await publish();
       notify.success("Website tayang");
+      await refreshCompro(publicSlug);
     } catch (err) {
       showError(err);
     }
@@ -417,9 +419,12 @@ function ProfileEditor({ profile }) {
       if (action === "unpublish") {
         await unpublish();
         notify.success("Halaman diturunkan");
+        await refreshCompro(publicSlug);
       } else if (action === "delete") {
         await deleteCompro();
         notify.success("Website dihapus");
+        await refreshCompro(publicSlug);
+
         // data dimuat ulang -> halaman berganti ke pemilih template
       }
     } catch (err) {

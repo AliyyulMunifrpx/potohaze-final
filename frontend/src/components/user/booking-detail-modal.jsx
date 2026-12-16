@@ -1,19 +1,18 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
 import ResponsiveModal from "../responsive-modal.jsx";
 import ConfirmModal from "../confirm-modal.jsx";
-import DataTable from "../data-table.jsx";
 import MetricCard from "../metric-card.jsx";
 import QueryState from "../query-state.jsx";
 import UniversalTag from "../tag.jsx";
 import EditableField from "../editable-field.jsx";
 import BookingRescheduleModal from "./booking-reschedule-modal.jsx";
 import BookingChatModal from "./booking-chat-modal.jsx";
+import BookingInvoiceModal from "./booking-invoice-modal.jsx";
+import AdditionalCostsSection from "./booking-additional-costs-section.jsx";
 import BookingGallerySection from "./booking-gallery-section.jsx";
 import BookingTrackingSection from "./booking-tracking-section.jsx";
-import { invoicePath } from "../../features/user/invoice/utils.js";
 import {
   PaymentsSection,
   ModalItemsSection,
@@ -103,7 +102,6 @@ function SectionTitle({ children }) {
 }
 
 export default function BookingDetailModal({ open, onClose, bookingId }) {
-  const router = useRouter();
   const { data: user } = useMe();
   const timezone = user?.timezone ?? "Asia/Jakarta";
 
@@ -128,6 +126,7 @@ export default function BookingDetailModal({ open, onClose, bookingId }) {
   const [cancelBecausePaid, setCancelBecausePaid] = useState(false);
   const [rescheduling, setRescheduling] = useState(false);
   const [chatting, setChatting] = useState(false);
+  const [invoicing, setInvoicing] = useState(false);
 
   useEffect(() => {
     if (!open || !booking) return;
@@ -315,12 +314,6 @@ export default function BookingDetailModal({ open, onClose, bookingId }) {
     }
   };
 
-  const costColumns = [
-    { header: "Nama", key: "name", align: "left", primary: true },
-    { header: "Harga", render: (row) => formatRupiah(row.price) },
-    { header: "Catatan", align: "left", render: (row) => row.note || "-" },
-  ];
-
   const busy = savingAll || savingField !== null || savingStatus;
 
   return (
@@ -404,7 +397,6 @@ export default function BookingDetailModal({ open, onClose, bookingId }) {
                       <>
                         <Button
                           type="button"
-                          secondary
                           label="Reschedule"
                           disabled={busy}
                           onClick={() => setRescheduling(true)}
@@ -412,12 +404,13 @@ export default function BookingDetailModal({ open, onClose, bookingId }) {
                         <Button
                           type="button"
                           secondary
+                          className="bg-primary"
                           label="Edit"
                           onClick={() => setEditing(true)}
                         />
                         <Button
                           type="button"
-                          secondary
+                          className="bg-red-500"
                           label="Hapus"
                           disabled={deleteMutation.isPending || busy}
                           onClick={() => setConfirmDelete(true)}
@@ -504,10 +497,9 @@ export default function BookingDetailModal({ open, onClose, bookingId }) {
                   <SectionTitle>Ringkasan Keuangan</SectionTitle>
                   <Button
                     type="button"
-                    secondary
                     className="py-2"
                     label="Invoice"
-                    onClick={() => router.push(invoicePath(booking.id))}
+                    onClick={() => setInvoicing(true)}
                   />
                 </div>
 
@@ -572,29 +564,10 @@ export default function BookingDetailModal({ open, onClose, bookingId }) {
 
               <ModalItemsSection bookingId={booking.id} />
 
-              {/* Biaya tambahan */}
-              <div className="flex flex-col gap-2">
-                <div className="flex items-center justify-between">
-                  <SectionTitle>Biaya Tambahan</SectionTitle>
-
-                  <span className="text-xs text-secondary/60">
-                    {booking.additional_costs?.length ?? 0} item
-                  </span>
-                </div>
-
-                {!booking.additional_costs?.length ? (
-                  <p className="py-8 text-center text-secondary/70">
-                    Booking ini belum punya biaya tambahan.
-                  </p>
-                ) : (
-                  <DataTable
-                    accentHeader
-                    columns={costColumns}
-                    data={booking.additional_costs}
-                    rowKey={(row) => row.id}
-                  />
-                )}
-              </div>
+              <AdditionalCostsSection
+                bookingId={booking.id}
+                costs={booking.additional_costs}
+              />
 
               <ChecklistSection bookingId={booking.id} timezone={timezone} />
             </div>
@@ -637,6 +610,12 @@ export default function BookingDetailModal({ open, onClose, bookingId }) {
         onClose={() => setRescheduling(false)}
         booking={booking}
         timezone={timezone}
+      />
+
+      <BookingInvoiceModal
+        open={invoicing}
+        onClose={() => setInvoicing(false)}
+        bookingId={booking?.id}
       />
     </>
   );

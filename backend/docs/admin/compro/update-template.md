@@ -2,15 +2,14 @@
 
 **Auth**: cookie, role `SUPER_ADMIN`.
 
-
 Ubah template. Kirim hanya field yang berubah (minimal satu). `key` tidak bisa diubah.
 
-| Field | Keterangan |
-|---|---|
-| `name`, `description`, `preview_url`, `sort_order` | metadata |
-| `pro_required` | `true` / `false`. **Berlaku juga untuk compro yang sudah memakai template ini**: `false` → `true` mematikan compro akun free yang sedang memakainya (publik 404, edit / publish ditolak), `true` → `false` menghidupkannya lagi ([aturan](../overview.md#turun-ke-free-compro-template-pro-mati)). `schema_version` tidak naik |
-| `is_active` | `false` = hilang dari pilihan user baru; compro yang sudah memakainya tetap jalan |
-| `schema` | schema baru (divalidasi penuh); `schema_version` naik 1 |
+| Field                                              | Keterangan                                                                                                                                                                                              |
+| -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `name`, `description`, `preview_url`, `sort_order` | metadata. Untuk upload gambar dari komputer pakai [PUT /:id/preview](upload-template-preview.md); kalau `preview_url` diganti / dikosongkan, file hasil upload yang lama ikut dihapus                   |
+| `pro_required`                                     | `true` / `false`. Hanya memengaruhi **pemilihan baru**; compro yang sudah memakai template ini tidak berubah ([aturan](../overview.md#template-free-dan-pro-pro_required)). `schema_version` tidak naik |
+| `is_active`                                        | `false` = hilang dari pilihan user baru; compro yang sudah memakainya tetap jalan                                                                                                                       |
+| `schema`                                           | schema baru (divalidasi penuh); `schema_version` naik 1                                                                                                                                                 |
 
 Dampak mengubah `schema` ke compro yang sudah ada: lihat bagian "Menambah / mengubah template" di [overview.md](../overview.md).
 

@@ -17,36 +17,14 @@ import {
   useBookingForm,
   useSaveBookingForm,
 } from "../../../features/user/booking-form/hooks.js";
+import { useBusiness } from "../../../features/user/business/hooks.js";
+import { refreshCompro } from "../../../app/actions.js"; // sesuaikan path actions.js
 
-const UPGRADE_HREF = "/pricing"; // GANTI ke halaman upgrade / pilih plan di proyekmu
-const PACKAGES_HREF = "/packages";
 const BUSINESS_HREF = "/business"; // GANTI ke halaman Bisnis (tempat mengatur slug) di proyekmu
 const INTRO_MAX = 500;
 
 const NO_SLUG_MESSAGE =
   "Alamat publik belum diatur. Atur dulu di halaman Bisnis, lalu aktifkan form.";
-
-function toSaveError(err) {
-  const api = normalizeApiError(err);
-  switch (api.code) {
-    case "PUBLIC_SLUG_REQUIRED":
-      return { message: NO_SLUG_MESSAGE, business: true };
-    case "NO_PUBLIC_PACKAGE":
-      return {
-        message:
-          "Belum ada paket publik. Aktifkan dan tampilkan minimal 1 paket di halaman Paket, lalu aktifkan form.",
-        packages: true,
-      };
-    case "PRO_REQUIRED":
-      return {
-        message:
-          "Form booking publik butuh akun trial atau PRO. Form yang sedang aktif hanya bisa dinonaktifkan sampai kamu upgrade.",
-        upgrade: true,
-      };
-    default:
-      return { message: api.message, detail: api.detail ?? "" };
-  }
-}
 
 function StatusBadge({ form }) {
   if (!form) return null;
@@ -66,8 +44,9 @@ function Body({ initial, onClose }) {
   const isNew = !initial;
   const [enabled, setEnabled] = useState(initial?.is_enabled ?? false);
   const [intro, setIntro] = useState(initial?.intro_text ?? "");
-  const [error, setError] = useState(null);
   const { mutateAsync: save, isPending } = useSaveBookingForm();
+  // slug dipakai untuk membuang cache halaman website
+  const { data: business } = useBusiness();
 
   const origin = typeof window !== "undefined" ? window.location.origin : "";
   const slug = initial?.slug ?? null; // slug akun, hanya dibaca di sini
@@ -86,17 +65,13 @@ function Body({ initial, onClose }) {
 
   const handleSave = async () => {
     if (isPending) return;
-    setError(null);
 
     if (enabled && noSlug) {
-      setError({ message: NO_SLUG_MESSAGE, business: true });
+      notify.error(NO_SLUG_MESSAGE);
       return;
     }
     if (intro.length > INTRO_MAX) {
-      setError({
-        field: "intro",
-        message: `Sapaan maksimal ${INTRO_MAX} karakter.`,
-      });
+      notify.error(`Sapaan maksimal ${INTRO_MAX} karakter.`);
       return;
     }
 
@@ -117,10 +92,10 @@ function Body({ initial, onClose }) {
       await save(payload);
       notify.success("Pengaturan form disimpan");
       onClose();
+      // tanpa await: pengaturan sudah tersimpan, gagal refresh jangan dianggap gagal simpan
+      if (business?.slug) refreshCompro(business.slug).catch(console.error);
     } catch (err) {
-      const info = toSaveError(err);
-      setError(info);
-      notify.error(info.message);
+      notify.error(normalizeApiError(err)?.message);
     }
   };
 
@@ -186,9 +161,6 @@ function Body({ initial, onClose }) {
         <p className="text-sm text-secondary/60">
           {intro.length}/{INTRO_MAX}
         </p>
-        {error?.field === "intro" && (
-          <p className="text-sm text-destructive">{error.message}</p>
-        )}
       </div>
 
       {link && (
@@ -218,42 +190,6 @@ function Body({ initial, onClose }) {
         publik&quot;. Atur lewat halaman Paket. Form mati sementara kalau tidak
         ada paket publik.
       </p>
-
-      {error && !error.field && (
-        <div className="flex flex-col gap-3 rounded-xl bg-destructive/10 p-3 text-destructive">
-          <div>
-            <p className="font-medium">{error.message}</p>
-            {error.detail && <p className="mt-1 text-sm">{error.detail}</p>}
-          </div>
-          {error.upgrade && (
-            <div className="max-w-[200px]">
-              <Button
-                type="button"
-                label="Upgrade"
-                onClick={() => router.push(UPGRADE_HREF)}
-              />
-            </div>
-          )}
-          {error.business && (
-            <div className="max-w-[240px]">
-              <Button
-                type="button"
-                label="Atur di halaman Bisnis"
-                onClick={() => router.push(BUSINESS_HREF)}
-              />
-            </div>
-          )}
-          {error.packages && (
-            <div className="max-w-[200px]">
-              <Button
-                type="button"
-                label="Buka halaman Paket"
-                onClick={() => router.push(PACKAGES_HREF)}
-              />
-            </div>
-          )}
-        </div>
-      )}
 
       <div className="flex gap-2 pt-2">
         <Button

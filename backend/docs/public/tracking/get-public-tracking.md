@@ -64,7 +64,7 @@
 
 - `steps` urut sesuai urutan workflow. `status`: `DONE` | `IN_PROGRESS` | `PENDING`.
 - `business.logo_url` dan `business.whatsapp`: logo dan nomor WhatsApp **studio** (diisi fotografer di [`/business`](../../business/overview.md)), `null` kalau belum diisi. Pakai untuk tombol "Hubungi studio". Ini nomor fotografer, bukan nomor klien.
-- `compro_slug` terisi kalau compro fotografer sudah publish (untuk tautan ke profilnya), selain itu `null`.
+- `compro_slug` = slug akun fotografer (sama dengan slug compro dan form booking), terisi hanya kalau compro-nya benar-benar tayang di `/api/public/company-profiles/:slug` (sudah publish dan nggak terkunci template PRO), supaya tautannya nggak berujung 404. Selain itu `null`.
 - `business.timezone`: zona waktu fotografer (IANA). Pakai untuk menampilkan jam sesi dan batas waktu memilih foto.
 - `gallery`: bagian pilih foto, `null` kalau nggak ada yang perlu ditampilkan (belum ada gallery, belum dikirim ke klien, atau booking dibatalkan). Isinya:
   - `status`: `OPEN` | `EXPIRED`.

@@ -10,7 +10,9 @@ async function list(req, res, next) {
 
 async function getById(req, res, next) {
   try {
-    res.json({ data: await comproTemplateService.getById({ id: req.params.id }) });
+    res.json({
+      data: await comproTemplateService.getById({ id: req.params.id }),
+    });
   } catch (e) {
     next(e);
   }
@@ -18,7 +20,9 @@ async function getById(req, res, next) {
 
 async function create(req, res, next) {
   try {
-    res.status(201).json({ data: await comproTemplateService.create(req.body) });
+    res
+      .status(201)
+      .json({ data: await comproTemplateService.create(req.body) });
   } catch (e) {
     next(e);
   }
@@ -26,7 +30,22 @@ async function create(req, res, next) {
 
 async function update(req, res, next) {
   try {
-    const result = await comproTemplateService.update({ ...req.body, id: req.params.id });
+    const result = await comproTemplateService.update({
+      ...req.body,
+      id: req.params.id,
+    });
+    res.json({ data: result });
+  } catch (e) {
+    next(e);
+  }
+}
+
+async function uploadPreview(req, res, next) {
+  try {
+    const result = await comproTemplateService.uploadPreview(
+      { id: req.params.id },
+      req.file,
+    );
     res.json({ data: result });
   } catch (e) {
     next(e);
@@ -42,4 +61,4 @@ async function remove(req, res, next) {
   }
 }
 
-export default { list, getById, create, update, remove };
+export default { list, getById, create, update, uploadPreview, remove };

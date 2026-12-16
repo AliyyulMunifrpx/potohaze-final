@@ -139,9 +139,10 @@ export default function BookingTrackingSection({ bookingId }) {
               <div className="flex flex-wrap items-center gap-2">
                 <Button
                   type="button"
-                  className="py-2"
+                  className={
+                    tracking.enabled ? "bg-red-500 text-white py-2" : "py-2"
+                  }
                   label={tracking.enabled ? "Matikan" : "Nyalakan"}
-                  secondary={tracking.enabled}
                   disabled={!canWrite || busy}
                   onClick={() => handleToggle(tracking.enabled)}
                 />
@@ -151,18 +152,19 @@ export default function BookingTrackingSection({ bookingId }) {
                     <Button
                       type="button"
                       secondary
-                      className="py-2"
+                      className="bg-primary py-2"
                       label="Salin link"
                       onClick={() => handleCopy(url)}
                     />
-                    <a
+                    <Button
                       href={url}
                       target="_blank"
+                      label={"Buka"}
                       rel="noopener noreferrer"
-                      className="text-sm text-accent hover:underline"
+                      className="py-2"
                     >
                       Buka
-                    </a>
+                    </Button>
                   </>
                 )}
 
@@ -170,7 +172,7 @@ export default function BookingTrackingSection({ bookingId }) {
                   <Button
                     type="button"
                     secondary
-                    className="py-2"
+                    className="bg-primary py-2"
                     label="Buat link baru"
                     disabled={!canWrite || busy}
                     onClick={() => setConfirmRegenerate(true)}

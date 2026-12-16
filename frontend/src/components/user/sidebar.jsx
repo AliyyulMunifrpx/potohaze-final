@@ -35,6 +35,7 @@ import {
 import TopbarActions from "./topbar-actions.jsx"; // sesuaikan path
 import { getPage } from "./page-config.js"; // sesuaikan path
 import NotificationBell from "./notifications/notification-bell.jsx";
+import HelpButton from "./help/help-button.jsx";
 
 const MENU_GROUPS = [
   {
@@ -511,6 +512,7 @@ export default function Sidebar({ user, app, onLogout }) {
         </span>
 
         <div className="flex shrink-0 items-center gap-2">
+          <HelpButton /> {/* ganti <Button ... label="?" /> yang lama */}
           <NotificationBell timeZone={user?.timezone} />
           <TopbarActions user={user} compact />
         </div>

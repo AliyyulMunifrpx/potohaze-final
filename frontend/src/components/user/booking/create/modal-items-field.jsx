@@ -1,8 +1,8 @@
 "use client";
 
 import { IoAddOutline, IoTrashOutline } from "react-icons/io5";
-import Input from "../../input-field.jsx"; // sesuaikan path
-import { formatRupiahInput } from "../../../lib/format.js";
+import Input from "../../../input-field.jsx"; // sesuaikan path
+import { formatRupiahInput } from "../../../../lib/format.js";
 
 const MAX_ROWS = 100;
 

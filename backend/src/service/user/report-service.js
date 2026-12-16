@@ -156,7 +156,7 @@ async function get(user, params, now = new Date()) {
       where: {
         booking: { user_id: userId, status: { in: SALES_STATUSES }, [REPORT_SALES_BY]: { gte: fromAt, lt: toAt } },
       },
-      select: { price: true, additionalCost: { select: { id: true, name: true } } },
+      select: { name: true, price: true, additionalCost: { select: { id: true, name: true } } },
     }),
   ]);
 
@@ -231,8 +231,9 @@ async function get(user, params, now = new Date()) {
       (r) => ({ customer_id: r.customer_id ?? null }),
     ),
     additional_costs: groupTop(addOnRows, {
-      key: (r) => r.additionalCost.id,
-      name: (r) => r.additionalCost.name,
+      // jenis master dikelompokkan per id; biaya custom per nama (tanpa beda huruf besar/kecil)
+      key: (r) => (r.additionalCost ? r.additionalCost.id : `c:${norm(r.name)}`),
+      name: (r) => (r.additionalCost ? r.additionalCost.name : r.name.trim()),
       value: (r) => ({ total: r.price, bookings: 1 }),
       fields: ["total", "bookings"],
     }),

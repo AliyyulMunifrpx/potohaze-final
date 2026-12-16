@@ -9,7 +9,6 @@
 // dan diurutkan) yang tidak muat di `fields`. Tanpa <form>, jadi Enter di kolom isian tidak mengirim apa pun.
 
 import { useMemo, useState } from "react";
-import { useRouter } from "next/navigation";
 import { IoChevronDown, IoChevronUp, IoClose } from "react-icons/io5";
 import Button from "../../button.jsx";
 import Input from "../../input-field.jsx";
@@ -23,8 +22,9 @@ import {
   usePackages,
   useUpdatePackage,
 } from "../../../features/user/package/hooks.js";
+import { useBusiness } from "../../../features/user/business/hooks.js";
+import { refreshCompro } from "../../../app/actions.js"; // sesuaikan path actions.js
 
-const UPGRADE_HREF = "/pricing"; // GANTI ke halaman upgrade / pilih plan di proyekmu
 const MAX_PRICE = 500_000_000;
 const MAX_ITEMS = 100;
 
@@ -49,39 +49,6 @@ const toItems = (rows) =>
       ...(r.note.trim() && { note: r.note.trim() }),
       is_active: r.is_active,
     }));
-
-/**
- * Error API -> { message, detail, upgrade }.
- * `details` kubaca di body.errors.details atau body.details (cek tab Network kalau angkanya tidak muncul).
- */
-function toServerError(err) {
-  const apiError = normalizeApiError(err);
-  const body = err?.response?.data;
-  const details = body?.errors?.details ?? body?.details ?? {};
-
-  if (apiError.code === "PACKAGE_LIMIT_REACHED") {
-    const free = details.plan === "FREE";
-    return {
-      message: `Batas jumlah paket tercapai${details.limit ? ` (maksimal ${details.limit})` : ""}.`,
-      detail: free
-        ? "Hapus paket yang tidak dipakai, atau upgrade untuk menambah slot."
-        : "Hapus paket yang tidak dipakai untuk mengosongkan slot.",
-      upgrade: free,
-    };
-  }
-  if (apiError.code === "PACKAGE_TAG_CONFLICT") {
-    return {
-      message: "Ada perubahan tag yang bersamaan. Coba simpan sekali lagi.",
-      detail: "",
-      upgrade: false,
-    };
-  }
-  return {
-    message: apiError.message,
-    detail: apiError.detail ?? "",
-    upgrade: false,
-  };
-}
 
 function CheckRow({ checked, onChange, disabled, children }) {
   return (
@@ -114,7 +81,6 @@ function IconButton({ label, onClick, disabled, danger, children }) {
 
 // Dirender hanya saat modal terbuka, jadi isiannya selalu mulai dari awal (atau dari paket yang diedit).
 function PackageModalBody({ pkg, onClose }) {
-  const router = useRouter();
   const isEdit = Boolean(pkg);
 
   const [name, setName] = useState(pkg?.name ?? "");
@@ -127,7 +93,6 @@ function PackageModalBody({ pkg, onClose }) {
     pkg ? pkg.show_public !== false : true,
   );
   const [rows, setRows] = useState(() => toRows(pkg?.items));
-  const [serverError, setServerError] = useState(null);
 
   const { mutateAsync: createPackage, isPending: creating } =
     useCreatePackage();
@@ -135,6 +100,8 @@ function PackageModalBody({ pkg, onClose }) {
     pkg?.id,
   );
   const isPending = creating || updating;
+  // slug dipakai untuk membuang cache halaman website
+  const { data: business } = useBusiness();
 
   // Tag hanya boleh dipegang satu paket: kalau ada paket LAIN yang bertag, beri tahu tag-nya akan pindah.
   const { data: listData } = usePackages();
@@ -192,7 +159,6 @@ function PackageModalBody({ pkg, onClose }) {
       notify.error(problems[0]);
       return;
     }
-    setServerError(null);
 
     const items = toItems(rows);
     const cleanName = name.trim();
@@ -230,10 +196,10 @@ function PackageModalBody({ pkg, onClose }) {
         notify.success("Perubahan disimpan");
       }
       onClose();
+      // tanpa await: paket sudah tersimpan, gagal refresh jangan dianggap gagal simpan
+      if (business?.slug) refreshCompro(business.slug).catch(console.error);
     } catch (err) {
-      const info = toServerError(err);
-      setServerError(info);
-      notify.error(info.message);
+      notify.error(normalizeApiError(err)?.message);
     }
   };
 
@@ -405,26 +371,6 @@ function PackageModalBody({ pkg, onClose }) {
             <li key={p}>{p}</li>
           ))}
         </ul>
-      )}
-
-      {serverError && (
-        <div className="flex flex-col gap-3 rounded-xl bg-destructive/10 p-3 text-destructive">
-          <div>
-            <p className="font-medium">{serverError.message}</p>
-            {serverError.detail && (
-              <p className="mt-1 text-sm">{serverError.detail}</p>
-            )}
-          </div>
-          {serverError.upgrade && (
-            <div className="max-w-[200px]">
-              <Button
-                type="button"
-                label="Upgrade"
-                onClick={() => router.push(UPGRADE_HREF)}
-              />
-            </div>
-          )}
-        </div>
       )}
 
       <div className="flex gap-2 pt-2">

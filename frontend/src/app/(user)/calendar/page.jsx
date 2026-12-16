@@ -1,11 +1,13 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import TableSection from "../../../components/table-section.jsx";
 import MonthGrid from "../../../components/user/month-grid.jsx";
 import DayEventsModal from "../../../components/user/day-events-modal.jsx";
+import DayEventsPanel from "../../../components/user/day-events-panel.jsx";
 import Button from "../../../components/button.jsx";
 import notify from "../../../lib/notify.js";
+import useIsDesktop from "../../../lib/use-is-desktop.js";
 import { normalizeApiError } from "../../../lib/api/errors.js";
 import {
   CALENDAR_TYPE_OPTIONS,
@@ -89,6 +91,7 @@ function groupByDay(events, timeZone) {
 /* -------------------------------- Halaman -------------------------------- */
 
 export default function CalendarPage() {
+  const isDesktop = useIsDesktop();
   const { data: user } = useMe();
   const timeZone = user?.timezone ?? "Asia/Jakarta";
   const today = todayKey(timeZone);
@@ -96,9 +99,15 @@ export default function CalendarPage() {
 
   const [month, setMonth] = useState(() => monthOf(today));
   const [filters, setFilters] = useState({ type: "", cancelled: "" });
-  // `key` tetap terisi saat modal menutup supaya isinya tidak kosong
-  // di tengah animasi keluar.
-  const [modal, setModal] = useState({ open: false, key: null });
+  // Hari yang dipilih. Layar besar: tampil sebagai modal. HP: tampil sebagai panel di bawah kalender.
+  // `key` tetap terisi saat modal menutup supaya isinya tidak kosong di tengah animasi keluar.
+  // `tick` naik tiap kali tanggal diklik, supaya mengetuk tanggal yang sama lagi di HP tetap men-scroll ke panel.
+  const [modal, setModal] = useState({ open: false, key: null, tick: 0 });
+  const panelRef = useRef(null);
+
+  const selectDay = (key) =>
+    setModal((m) => ({ open: true, key, tick: m.tick + 1 }));
+  const closeDay = () => setModal((m) => ({ ...m, open: false }));
 
   const setFilter = (name) => (value) =>
     setFilters((prev) => ({ ...prev, [name]: value }));
@@ -118,6 +127,18 @@ export default function CalendarPage() {
     const apiError = normalizeApiError(error);
     notify.error(apiError.message);
   }, [error]);
+
+  // HP: setelah tanggal dipilih, geser ke panel di bawah kalender dan pindahkan fokus ke sana.
+  useEffect(() => {
+    if (isDesktop || !modal.open) return;
+    const el = panelRef.current;
+    if (!el) return;
+    const reduce = window.matchMedia?.(
+      "(prefers-reduced-motion: reduce)",
+    )?.matches;
+    el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    el.focus({ preventScroll: true });
+  }, [isDesktop, modal.open, modal.tick]);
 
   const tasksByDay = useMemo(
     () =>
@@ -152,14 +173,24 @@ export default function CalendarPage() {
         actions={[
           {
             label: "Hari ini",
-            onClick: () => setMonth(currentMonth),
+            onClick: () => {
+              closeDay();
+              setMonth(currentMonth);
+            },
             disabled: isCurrentMonth,
           },
         ]}
         pager={{
           label: formatMonthYear(month.year, month.month),
-          onPrev: () => setMonth((m) => shiftMonth(m, -1)),
-          onNext: () => setMonth((m) => shiftMonth(m, 1)),
+          // pindah bulan = panel hari yang lama ikut ditutup
+          onPrev: () => {
+            closeDay();
+            setMonth((m) => shiftMonth(m, -1));
+          },
+          onNext: () => {
+            closeDay();
+            setMonth((m) => shiftMonth(m, 1));
+          },
         }}
       >
         {error && !data ? (
@@ -181,19 +212,31 @@ export default function CalendarPage() {
             days={days}
             today={today}
             tasksByDay={tasksByDay}
-            onSelect={(key) => setModal({ open: true, key })}
+            onSelect={selectDay}
             className={isFetching ? "opacity-60 transition-opacity" : undefined}
           />
         )}
       </TableSection>
 
-      <DayEventsModal
-        open={modal.open}
-        onClose={() => setModal((m) => ({ ...m, open: false }))}
-        dayKey={modal.key}
-        tasks={tasksByDay[modal.key] ?? []}
-        timeZone={timeZone}
-      />
+      {isDesktop ? (
+        <DayEventsModal
+          open={modal.open}
+          onClose={closeDay}
+          dayKey={modal.key}
+          tasks={tasksByDay[modal.key] ?? []}
+          timeZone={timeZone}
+        />
+      ) : (
+        modal.open && (
+          <DayEventsPanel
+            panelRef={panelRef}
+            dayKey={modal.key}
+            tasks={tasksByDay[modal.key] ?? []}
+            timeZone={timeZone}
+            onClose={closeDay}
+          />
+        )
+      )}
     </div>
   );
 }

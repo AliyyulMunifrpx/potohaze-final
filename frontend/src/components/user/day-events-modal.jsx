@@ -1,43 +1,12 @@
 "use client";
 
-import Link from "next/link.js";
+// Taruh sebagai components/user/day-events-modal.jsx (menggantikan yang lama; props sama)
+// Detail tugas satu hari sebagai modal: dipakai di layar besar. Di HP halaman kalender memakai DayEventsPanel.
+
 import ResponsiveModal from "../responsive-modal.jsx";
-import {
-  dateKey,
-  formatBookingStatus,
-  formatCalendarType,
-  formatDate,
-  formatDayLabel,
-  formatTime,
-  formatTimeRange,
-} from "../../lib/format.js";
+import { formatDayLabel } from "../../lib/format.js";
+import DayEventsContent from "./day-events-content.jsx";
 
-// "Deadline Editing" untuk tahap workflow, selain itu nama jenisnya
-function eventTitle(event) {
-  return event.type === "WORKFLOW_DEADLINE" && event.workflow?.name
-    ? `Deadline ${event.workflow.name}`
-    : formatCalendarType(event.type);
-}
-
-function eventTime(event, timeZone) {
-  // Deadline: satu jam saja
-  if (event.type !== "SESSION" || !event.end_at) {
-    return formatTime(event.start_at, timeZone);
-  }
-
-  // Sesi satu hari: "08.00–10.00"
-  if (dateKey(event.start_at, timeZone) === dateKey(event.end_at, timeZone)) {
-    return formatTimeRange(event.start_at, event.end_at, timeZone);
-  }
-
-  // Sesi beberapa hari: tampilkan tanggal di kedua ujung
-  return `${formatDate(event.start_at, timeZone)} ${formatTime(event.start_at, timeZone)} – ${formatDate(event.end_at, timeZone)} ${formatTime(event.end_at, timeZone)}`;
-}
-
-/*
-  tasks: [{ booking, events: [event, ...] }]
-  Satu task = satu booking di hari itu; sesi dan deadline-nya jadi baris tag.
-*/
 export default function DayEventsModal({
   open,
   onClose,
@@ -51,63 +20,7 @@ export default function DayEventsModal({
       onClose={onClose}
       title={dayKey ? formatDayLabel(dayKey) : ""}
     >
-      <p className="pb-3 text-sm text-secondary/60">{tasks.length} info</p>
-
-      <ul className="flex flex-col gap-2">
-        {tasks.map(({ booking, events }) => (
-          <li key={booking.id}>
-            <Link
-              href={`/booking/${booking.id}`}
-              className="flex flex-col gap-2 rounded-xl border border-secondary/15 p-3 transition-colors hover:bg-secondary/5"
-            >
-              <div className="flex flex-col gap-0.5">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-sm font-semibold">
-                    {booking.name} · {booking.session_type}
-                  </span>
-                  {booking.status === "CANCELLED" && (
-                    <span className="shrink-0 rounded-full border border-secondary/30 px-3 py-1 text-xs">
-                      {formatBookingStatus(booking.status)}
-                    </span>
-                  )}
-                </div>
-                <span className="text-xs text-secondary/60">
-                  {booking.location}
-                </span>
-              </div>
-
-              <ul className="flex flex-col gap-1.5">
-                {events.map((event) => (
-                  <li
-                    key={event.id}
-                    className="flex items-center justify-between gap-2"
-                  >
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span
-                        className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${
-                          event.type === "SESSION"
-                            ? "bg-secondary/10 text-secondary"
-                            : "bg-accent text-primary"
-                        }`}
-                      >
-                        {eventTitle(event)}
-                      </span>
-                      <span className="text-sm text-secondary/70">
-                        {eventTime(event, timeZone)}
-                      </span>
-                    </div>
-                    {event.done && (
-                      <span className="shrink-0 text-xs text-secondary/60">
-                        ✓ Selesai
-                      </span>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </Link>
-          </li>
-        ))}
-      </ul>
+      <DayEventsContent tasks={tasks} timeZone={timeZone} />
     </ResponsiveModal>
   );
 }

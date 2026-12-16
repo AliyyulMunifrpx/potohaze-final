@@ -202,14 +202,15 @@ model additionalCostBooking {
   id                 String   @id @default(uuid())
   price              Int
   note               String?  @db.Text
-  additional_cost_id String
+  name               String? // <-- BARU: nama biaya custom (null kalau dari master)
+  additional_cost_id String? // <-- jadi opsional (null = biaya custom)
   booking_id         String
   created_at         DateTime @default(now())
 
-  additionalCost additionalCost @relation(fields: [additional_cost_id], references: [id])
-  booking        booking        @relation(fields: [booking_id], references: [id], onDelete: Cascade)
+  additionalCost additionalCost? @relation(fields: [additional_cost_id], references: [id], onDelete: Restrict)
+  booking        booking         @relation(fields: [booking_id], references: [id], onDelete: Cascade)
 
-  @@unique([additional_cost_id, booking_id])
+  @@unique([additional_cost_id, booking_id]) // tetap: NULL dianggap beda oleh Postgres, jadi custom boleh banyak
   @@index([additional_cost_id])
   @@index([booking_id])
 }

@@ -1,0 +1,12 @@
+// Biaya tambahan custom: baris booking boleh TANPA jenis dari master, tapi harus punya nama sendiri.
+// Ubah model `additionalCostBooking` yang sudah ada seperti ini (hanya baris bertanda <-- yang berubah / baru):
+
+// Setelah `prisma migrate dev`, tambahkan juga pengaman di level database (migrasi SQL manual; aman karena semua
+// baris lama punya additional_cost_id terisi dan name null):
+//
+//   ALTER TABLE "additionalCostBooking"
+//     ADD CONSTRAINT "additionalCostBooking_exactly_one_kind"
+//     CHECK (("additional_cost_id" IS NULL) <> ("name" IS NULL));
+//
+// Artinya: tiap baris harus tepat salah satu, dari master ATAU custom. (Prisma belum mendukung CHECK di schema,
+// jadi tulis SQL-nya di file migrasi. Sesuaikan nama tabel kalau kamu memakai @@map.)

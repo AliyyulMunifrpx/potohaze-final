@@ -22,7 +22,7 @@ import PublicBookingFormPage from "../../components/public/booking-form/public-b
 
 const API_BASE =
   process.env.API_BASE_URL ?? process.env.NEXT_PUBLIC_API_URL ?? "";
-const REVALIDATE_SECONDS = 60;
+const REVALIDATE_SECONDS = 3600;
 
 async function getProfile(slug) {
   const res = await fetch(
@@ -35,6 +35,7 @@ async function getProfile(slug) {
   if (!res.ok) throw new Error(`Gagal memuat company profile (${res.status})`);
 
   const body = await res.json();
+  console.log(body);
   return body?.data ?? null;
 }
 

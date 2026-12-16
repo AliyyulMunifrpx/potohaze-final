@@ -2,6 +2,7 @@
 
 import { useId } from "react";
 import { INPUT_CLASS } from "./editable-field.jsx";
+import Button from "./button.jsx";
 
 /*
   Input tanggal + jam. value / onChange memakai format "YYYY-MM-DDTHH:mm"
@@ -28,16 +29,6 @@ export default function DateTimeField({
         <label htmlFor={id} className="text-xs text-secondary/60">
           {label}
         </label>
-
-        {optional && value && !disabled && (
-          <button
-            type="button"
-            onClick={() => onChange("")}
-            className="cursor-pointer text-xs text-secondary/60 transition-colors hover:text-accent"
-          >
-            Kosongkan
-          </button>
-        )}
       </div>
 
       <input

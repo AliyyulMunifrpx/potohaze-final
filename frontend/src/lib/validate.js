@@ -78,3 +78,16 @@ export function validateModalItems(rows) {
 
   return "";
 }
+export const validateCostPrice = (value) => {
+  const n = parseRupiahInput(value);
+  if (n === null) return "Harga wajib diisi";
+  if (n < 0) return "Harga tidak boleh negatif";
+  if (n > 500_000_000) return "Harga maksimal Rp 500.000.000";
+};
+// Nominal modal booking: rupiah bulat 0 - 500.000.000 (wajib diisi)
+export const validateModalAmount = (value) => {
+  const n = parseRupiahInput(value);
+  if (n === null) return "Nominal wajib diisi";
+  if (n < 0) return "Nominal tidak boleh negatif";
+  if (n > 500_000_000) return "Nominal maksimal Rp 500.000.000";
+};

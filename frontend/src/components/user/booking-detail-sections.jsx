@@ -18,6 +18,15 @@ import {
   useBookingWorkflows,
 } from "../../features/user/booking/hooks.js";
 import ReceiptModal from "./receipt-modal.jsx";
+import BookingAddItemModal from "./booking-add-item-modal.jsx";
+import ConfirmModal from "../confirm-modal.jsx";
+import BookingEditItemModal from "./booking-edit-item-modal.jsx";
+import { useDeleteBookingModalItem } from "../../features/user/booking/modal/hooks.js";
+import { normalizeApiError } from "../../lib/api/errors.js";
+import {
+  useDeleteBookingChecklistItem,
+  useUpdateBookingChecklistItem,
+} from "../../features/user/booking/checklist/hooks.js";
 
 const PAYMENT_TYPE = { DP: "DP", INSTALLMENT: "Cicilan" };
 
@@ -185,137 +194,352 @@ const modalColumns = [
 export function ModalItemsSection({ bookingId }) {
   const { data, isLoading, isFetching, refetch } =
     useBookingModalItems(bookingId);
+  const deleteMutation = useDeleteBookingModalItem();
+
+  const [adding, setAdding] = useState(false);
+  const [editingItem, setEditingItem] = useState(null);
+  const [deletingItem, setDeletingItem] = useState(null);
+
+  const handleDelete = async () => {
+    if (!deletingItem) return;
+
+    try {
+      await deleteMutation.mutateAsync({
+        bookingId,
+        itemId: deletingItem.id,
+      });
+
+      setDeletingItem(null);
+      notify.success("Item modal berhasil dihapus.");
+    } catch (error) {
+      const apiError = normalizeApiError(error);
+      notify.error(apiError.message);
+    }
+  };
+
+  const columns = [
+    ...modalColumns,
+    {
+      header: "Aksi",
+      render: (row) => (
+        <span className="flex items-center justify-end gap-3">
+          <Button
+            label={"Ubah"}
+            type="button"
+            onClick={() => setEditingItem(row)}
+            className="px-2 py-1"
+          >
+            Ubah
+          </Button>
+          <Button
+            type="button"
+            label={"Hapus"}
+            onClick={() => setDeletingItem(row)}
+            className="bg-red-500 py-1 px-2"
+          >
+            Hapus
+          </Button>
+        </span>
+      ),
+    },
+  ];
 
   return (
-    <section className="flex flex-col gap-2">
-      <SectionHeader
-        title="Modal"
-        meta={data ? `${data.items.length} item` : undefined}
+    <>
+      <section className="flex flex-col gap-2">
+        <div className="flex items-center justify-between gap-3">
+          <h3 className="font-medium">Modal</h3>
+
+          <div className="flex items-center gap-3">
+            {data && (
+              <span className="text-xs text-secondary/60">
+                {data.items.length} item
+              </span>
+            )}
+            <Button
+              type="button"
+              className="py-2"
+              label="+ Tambah"
+              onClick={() => setAdding(true)}
+            />
+          </div>
+        </div>
+
+        <QueryState
+          isLoading={isLoading}
+          data={data}
+          onRetry={refetch}
+          retrying={isFetching}
+          message="Data modal tidak bisa dimuat."
+          skeleton={<SectionSkeleton />}
+        >
+          {(data) =>
+            data.items.length === 0 ? (
+              <Empty>Belum ada modal tercatat.</Empty>
+            ) : (
+              <>
+                <DataTable
+                  accentHeader
+                  columns={columns}
+                  data={data.items}
+                  rowKey={(row) => row.id}
+                />
+                <p className="text-right text-xs text-secondary/60">
+                  Total modal {formatRupiah(data.summary.total_modal)}
+                </p>
+              </>
+            )
+          }
+        </QueryState>
+      </section>
+
+      <BookingAddItemModal
+        kind="modal"
+        open={adding}
+        onClose={() => setAdding(false)}
+        bookingId={bookingId}
+        existing={(data?.items ?? []).map((item) => item.name)}
+        onSuccess={() => {
+          setAdding(false);
+          refetch();
+        }}
       />
 
-      <QueryState
-        isLoading={isLoading}
-        data={data}
-        onRetry={refetch}
-        retrying={isFetching}
-        message="Data modal tidak bisa dimuat."
-        skeleton={<SectionSkeleton />}
-      >
-        {(data) =>
-          data.items.length === 0 ? (
-            <Empty>Belum ada modal tercatat.</Empty>
-          ) : (
-            <>
-              <DataTable
-                accentHeader
-                columns={modalColumns}
-                data={data.items}
-                rowKey={(row) => row.id}
-              />
-              <p className="text-right text-xs text-secondary/60">
-                Total modal {formatRupiah(data.summary.total_modal)}
-              </p>
-            </>
-          )
-        }
-      </QueryState>
-    </section>
+      <BookingEditItemModal
+        kind="modal"
+        open={Boolean(editingItem)}
+        onClose={() => setEditingItem(null)}
+        bookingId={bookingId}
+        item={editingItem}
+      />
+
+      <ConfirmModal
+        open={Boolean(deletingItem)}
+        onClose={() => setDeletingItem(null)}
+        title="Hapus item modal?"
+        message={`Yakin ingin menghapus ${deletingItem?.name ?? ""} (${formatRupiah(deletingItem?.amount ?? 0)}) dari modal booking ini? Total modal dan keuntungan akan dihitung ulang.`}
+        confirmLabel="Hapus"
+        busyLabel="Menghapus..."
+        onConfirm={handleDelete}
+      />
+    </>
   );
 }
-
 /* -------------------------------- Ceklis -------------------------------- */
 
 export function ChecklistSection({ bookingId, timezone }) {
   const { data, isLoading, isFetching, refetch } =
     useBookingChecklist(bookingId);
+  const updateMutation = useUpdateBookingChecklistItem();
+  const deleteMutation = useDeleteBookingChecklistItem();
+
+  const [adding, setAdding] = useState(false);
+  const [editingItem, setEditingItem] = useState(null);
+  const [deletingItem, setDeletingItem] = useState(null);
+  const [pendingIds, setPendingIds] = useState(() => new Set()); // centang yang sedang dikirim
+
+  const setPending = (id, on) =>
+    setPendingIds((prev) => {
+      const next = new Set(prev);
+      if (on) next.add(id);
+      else next.delete(id);
+      return next;
+    });
+
+  const handleToggle = async (item) => {
+    if (pendingIds.has(item.id)) return;
+
+    setPending(item.id, true);
+    try {
+      await updateMutation.mutateAsync({
+        bookingId,
+        itemId: item.id,
+        body: { is_done: !item.is_done },
+      });
+    } catch (error) {
+      // Tampilan sudah dikembalikan oleh hook
+      const apiError = normalizeApiError(error);
+      notify.error(apiError.message);
+    } finally {
+      setPending(item.id, false);
+    }
+  };
+
+  const handleDelete = async () => {
+    if (!deletingItem) return;
+
+    try {
+      await deleteMutation.mutateAsync({
+        bookingId,
+        itemId: deletingItem.id,
+      });
+
+      setDeletingItem(null);
+      notify.success("Item ceklis berhasil dihapus.");
+    } catch (error) {
+      const apiError = normalizeApiError(error);
+      notify.error(apiError.message);
+    }
+  };
 
   return (
-    <section className="flex flex-col gap-2">
-      <SectionHeader
-        title="Ceklis"
-        meta={data ? `${data.summary.done}/${data.summary.total}` : undefined}
+    <>
+      <section className="flex flex-col gap-2">
+        <div className="flex items-center justify-between gap-3">
+          <h3 className="font-medium">Ceklis</h3>
+
+          <div className="flex items-center gap-3">
+            {data && (
+              <span className="text-xs text-secondary/60">
+                {data.summary.done}/{data.summary.total}
+              </span>
+            )}
+            <Button
+              type="button"
+              className="py-2"
+              label="+ Tambah"
+              onClick={() => setAdding(true)}
+            />
+          </div>
+        </div>
+
+        <QueryState
+          isLoading={isLoading}
+          data={data}
+          onRetry={refetch}
+          retrying={isFetching}
+          message="Data ceklis tidak bisa dimuat."
+          skeleton={<SectionSkeleton />}
+        >
+          {(data) => {
+            if (data.items.length === 0) {
+              return <Empty>Booking ini belum punya ceklis.</Empty>;
+            }
+
+            const { total, done } = data.summary;
+            const percent = total ? Math.round((done / total) * 100) : 0;
+
+            return (
+              <div className="flex flex-col gap-3 rounded-xl border border-secondary/15 bg-surface p-3">
+                <div className="flex flex-col gap-1.5">
+                  <div className="flex items-center justify-between text-xs text-secondary/60">
+                    <span>
+                      {done} dari {total} selesai
+                    </span>
+                    <span>{percent}%</span>
+                  </div>
+                  <div
+                    role="progressbar"
+                    aria-valuenow={percent}
+                    aria-valuemin={0}
+                    aria-valuemax={100}
+                    className="h-1.5 overflow-hidden rounded-full bg-secondary/10"
+                  >
+                    <div
+                      className="h-full rounded-full bg-accent transition-[width] duration-500"
+                      style={{ width: `${percent}%` }}
+                    />
+                  </div>
+                </div>
+
+                <ul className="flex flex-col gap-2">
+                  {data.items.map((item) => (
+                    <li key={item.id} className="flex items-start gap-2">
+                      <button
+                        type="button"
+                        role="checkbox"
+                        aria-checked={item.is_done}
+                        aria-label={item.title}
+                        disabled={pendingIds.has(item.id)}
+                        onClick={() => handleToggle(item)}
+                        className="mt-0.5 shrink-0 cursor-pointer disabled:cursor-wait disabled:opacity-60"
+                      >
+                        {item.is_done ? (
+                          <IoCheckmarkCircle
+                            aria-hidden="true"
+                            className="text-xl text-accent"
+                          />
+                        ) : (
+                          <IoEllipseOutline
+                            aria-hidden="true"
+                            className="text-xl text-secondary/40"
+                          />
+                        )}
+                      </button>
+
+                      <div className="min-w-0 flex-1">
+                        <p
+                          className={
+                            item.is_done ? "text-secondary/60 line-through" : ""
+                          }
+                        >
+                          {item.title}
+                        </p>
+
+                        {item.is_done && item.done_at && (
+                          <p className="text-xs text-secondary/50">
+                            Selesai {formatDate(item.done_at, timezone)}
+                          </p>
+                        )}
+                      </div>
+
+                      <span className="flex shrink-0 items-center gap-3">
+                        <Button
+                          type="button"
+                          onClick={() => setEditingItem(item)}
+                          label={"Ubah"}
+                          className="px-2 py-1"
+                        >
+                          Ubah
+                        </Button>
+                        <Button
+                          type="button"
+                          onClick={() => setDeletingItem(item)}
+                          label={"Hapus"}
+                          className="bg-red-500 py-1 px-2"
+                        >
+                          Hapus
+                        </Button>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            );
+          }}
+        </QueryState>
+      </section>
+
+      <BookingAddItemModal
+        kind="checklist"
+        open={adding}
+        onClose={() => setAdding(false)}
+        bookingId={bookingId}
+        existing={(data?.items ?? []).map((item) => item.title)}
+        onSuccess={() => {
+          setAdding(false);
+          refetch();
+        }}
       />
 
-      <QueryState
-        isLoading={isLoading}
-        data={data}
-        onRetry={refetch}
-        retrying={isFetching}
-        message="Data ceklis tidak bisa dimuat."
-        skeleton={<SectionSkeleton />}
-      >
-        {(data) => {
-          if (data.items.length === 0) {
-            return <Empty>Booking ini belum punya ceklis.</Empty>;
-          }
+      <BookingEditItemModal
+        kind="checklist"
+        open={Boolean(editingItem)}
+        onClose={() => setEditingItem(null)}
+        bookingId={bookingId}
+        item={editingItem}
+      />
 
-          const { total, done } = data.summary;
-          const percent = total ? Math.round((done / total) * 100) : 0;
-
-          return (
-            <div className="flex flex-col gap-3 rounded-xl border border-secondary/15 bg-surface p-3">
-              <div className="flex flex-col gap-1.5">
-                <div className="flex items-center justify-between text-xs text-secondary/60">
-                  <span>
-                    {done} dari {total} selesai
-                  </span>
-                  <span>{percent}%</span>
-                </div>
-                <div
-                  role="progressbar"
-                  aria-valuenow={percent}
-                  aria-valuemin={0}
-                  aria-valuemax={100}
-                  className="h-1.5 overflow-hidden rounded-full bg-secondary/10"
-                >
-                  <div
-                    className="h-full rounded-full bg-accent transition-[width] duration-500"
-                    style={{ width: `${percent}%` }}
-                  />
-                </div>
-              </div>
-
-              <ul className="flex flex-col gap-2">
-                {data.items.map((item) => (
-                  <li key={item.id} className="flex items-start gap-2">
-                    {item.is_done ? (
-                      <IoCheckmarkCircle
-                        aria-hidden="true"
-                        className="mt-0.5 shrink-0 text-xl text-accent"
-                      />
-                    ) : (
-                      <IoEllipseOutline
-                        aria-hidden="true"
-                        className="mt-0.5 shrink-0 text-xl text-secondary/40"
-                      />
-                    )}
-
-                    <div className="min-w-0 flex-1">
-                      <p
-                        className={
-                          item.is_done ? "text-secondary/60 line-through" : ""
-                        }
-                      >
-                        <span className="sr-only">
-                          {item.is_done ? "Selesai: " : "Belum selesai: "}
-                        </span>
-                        {item.title}
-                      </p>
-
-                      {item.is_done && item.done_at && (
-                        <p className="text-xs text-secondary/50">
-                          Selesai {formatDate(item.done_at, timezone)}
-                        </p>
-                      )}
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          );
-        }}
-      </QueryState>
-    </section>
+      <ConfirmModal
+        open={Boolean(deletingItem)}
+        onClose={() => setDeletingItem(null)}
+        title="Hapus item ceklis?"
+        message={`Yakin ingin menghapus ${deletingItem?.title ?? ""} dari ceklis booking ini? Template tidak terpengaruh.`}
+        confirmLabel="Hapus"
+        busyLabel="Menghapus..."
+        onConfirm={handleDelete}
+      />
+    </>
   );
 }
 

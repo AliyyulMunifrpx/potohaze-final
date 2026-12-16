@@ -14,6 +14,7 @@ import WorkflowModal from "./workflow-modal.jsx";
 import { getPage } from "./page-config.js";
 import ChatTemplateFormModal from "./chat-template-form-modal.jsx";
 import PackageModal from "./packages/package-modal.jsx"; // BARU
+import HelpButton from "./help/help-button.jsx";
 
 export default function TopbarActions({ user, compact = false }) {
   const pathname = usePathname();

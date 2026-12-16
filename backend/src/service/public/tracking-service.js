@@ -1,6 +1,7 @@
 import { prisma } from "../../lib/database.js";
 import { ResponseError } from "../../error/response-error.js";
 import { getAccess } from "../../lib/plan-access.js";
+import { isComproLive } from "../../lib/compro-access.js";
 import { canonicalTimeZone } from "../../lib/zoned-time.js";
 import { toPublicGallery } from "../../lib/gallery-state.js";
 import { DEFAULT_TIMEZONE } from "../../config/dashboard.js";
@@ -48,12 +49,21 @@ async function getByToken(rawToken) {
       user: {
         select: {
           is_active: true,
+          role: true,
+          public_slug: true,
           business_name: true,
           timezone: true,
           plan: true,
           trial_ends_at: true,
           pro_ends_at: true,
-          company_profile: { select: { slug: true, is_published: true } },
+          // untuk compro_slug: cukup yang dibutuhkan isComproLive (isi compro-nya sendiri tidak ikut diambil)
+          company_profile: {
+            select: {
+              is_published: true,
+              published_template_key: true,
+              template: { select: { key: true, pro_required: true } },
+            },
+          },
           business: { select: { whatsapp: true, logo_url: true } },
         },
       },
@@ -70,7 +80,9 @@ async function getByToken(rawToken) {
   // Tahap pertama yang belum selesai = sedang dikerjakan; sisanya menunggu.
   // Booking dibatalkan: nggak ada tahap "sedang dikerjakan".
   const cancelled = b.status === "CANCELLED";
-  const rows = [...b.workflow_booking].sort((x, y) => x.workflow.order - y.workflow.order);
+  const rows = [...b.workflow_booking].sort(
+    (x, y) => x.workflow.order - y.workflow.order,
+  );
   let currentTaken = cancelled;
   const steps = rows.map((r) => {
     let status = "PENDING";
@@ -89,7 +101,17 @@ async function getByToken(rawToken) {
 
   const done = steps.filter((s) => s.status === "DONE").length;
   const total = steps.length;
+  // Tautan ke compro hanya kalau compro itu benar-benar tayang (aturan yang sama dengan halaman publiknya, termasuk
+  // template PRO yang terkunci). `published_content: true`: baris yang is_published pasti punya isi tayang (publish
+  // mengisi keduanya sekaligus), jadi isinya nggak perlu ikut dibaca di sini.
   const profile = b.user.company_profile;
+  const comproLive =
+    !!b.user.public_slug &&
+    (await isComproLive(
+      prisma,
+      profile && { ...profile, published_content: true },
+      b.user,
+    ));
 
   // Sengaja TIDAK ikut: whatsapp klien, harga, pembayaran, catatan internal, nama editor, checklist.
   // whatsapp / logo di bawah adalah milik STUDIO (diisi fotografer di /business), supaya klien bisa menghubungi.
@@ -99,7 +121,7 @@ async function getByToken(rawToken) {
       logo_url: b.user.business?.logo_url ?? null,
       whatsapp: b.user.business?.whatsapp ?? null,
       timezone: canonicalTimeZone(b.user.timezone) ?? DEFAULT_TIMEZONE, // untuk menampilkan jam & batas waktu pilih foto
-      compro_slug: profile?.is_published ? profile.slug : null,
+      compro_slug: comproLive ? b.user.public_slug : null,
     },
     booking: {
       client_name: b.name,

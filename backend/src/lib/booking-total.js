@@ -1,6 +1,7 @@
 import { ResponseError } from "../error/response-error.js";
 
 export const MAX_INT = 2_147_483_647; // batas kolom Int Postgres
+export const MAX_COSTS_PER_BOOKING = 50; // biaya tambahan per booking (sama dengan batas saat membuat booking)
 
 // Hitung ulang total_price = package_price (snapshot) + jumlah biaya tambahan.
 // `db` = prisma atau tx (di dalam $transaction), supaya ikut atomik.

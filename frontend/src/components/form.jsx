@@ -234,13 +234,6 @@ export default function Form({
         })}
       </div>
       {children}
-
-      {formError && (
-        <p role="alert" className="text-sm text-destructive">
-          {formError}
-        </p>
-      )}
-
       <div className={twMerge("flex gap-2", actionsClassName)}>
         <Button
           type="submit"

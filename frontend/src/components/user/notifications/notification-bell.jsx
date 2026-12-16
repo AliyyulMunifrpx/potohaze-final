@@ -140,22 +140,22 @@ export default function NotificationBell({
         )}
       </button>
 
+      {/* HP: melebar dari tepi kiri ke tepi kanan layar (fixed, sisa 0.5rem), vertikalnya tetap tepat di bawah tombol
+          (top dibiarkan auto = posisi normalnya). md ke atas: dropdown biasa yang menempel di kanan tombol. */}
       {open && (
         <div
           role="dialog"
           aria-label="Notifikasi"
-          className="absolute right-0 top-full z-30 mt-2 flex max-h-[70vh] w-[min(24rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border border-secondary/15 bg-surface shadow-lg"
+          className="fixed inset-x-2 z-30 mt-2 flex max-h-[70vh] flex-col overflow-hidden rounded-2xl border border-secondary/15 bg-surface shadow-lg md:absolute md:inset-x-auto md:right-0 md:top-full md:w-96"
         >
           <div className="flex items-center justify-between gap-2 border-b border-secondary/10 px-4 py-3">
             <p className="font-semibold text-secondary">Notifikasi</p>
-            <button
+            <Button
               type="button"
+              label={markingAll ? "Menandai..." : "Tandai semua dibaca"}
               disabled={!hasUnread || markingAll}
               onClick={handleMarkAll}
-              className="text-sm text-secondary underline disabled:cursor-not-allowed disabled:no-underline disabled:opacity-40"
-            >
-              {markingAll ? "Menandai..." : "Tandai semua dibaca"}
-            </button>
+            ></Button>
           </div>
 
           <div className="flex gap-2 border-b border-secondary/10 px-4 py-2 text-sm">

@@ -1,46 +1,21 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 import MetricCard from "../../../components/metric-card.jsx";
 import Button from "../../../components/button.jsx";
 import Panel from "../../../components/panel.jsx";
 import IncomeChart from "../../../components/user/dashboard/income-chart.jsx";
 import TasksToday from "../../../components/user/dashboard/tasks-today.jsx";
 import FollowUps from "../../../components/user/dashboard/follow-ups.jsx";
+import PaymentReminderButton from "../../../components/user/dashboard/payment-reminder-button.jsx";
 import DataTable from "../../../components/data-table.jsx";
 import notify from "../../../lib/notify.js";
 import { normalizeApiError } from "../../../lib/api/errors.js";
 import { toMetricList } from "../../../lib/metricts/dashboard.js";
-import { formatRupiah, whatsappUrl } from "../../../lib/format";
+import { formatRupiah } from "../../../lib/format";
 import { useDashboard } from "../../../features/user/dashboard/hooks.js";
+import { useChatTemplates } from "../../../features/user/chat-template/hooks.js";
 
-const unpaidColumns = [
-  { header: "No", render: (_, i) => i + 1, className: "w-12" },
-  { header: "Nama", key: "name", align: "left" },
-  { header: "Piutang", render: (row) => formatRupiah(row.receivable) },
-  {
-    header: "Aksi",
-    render: (row) => {
-      const wa = whatsappUrl(
-        row.whatsapp,
-        `Halo ${row.name}, mengingatkan sisa pembayaran sebesar ${formatRupiah(row.receivable)}.`,
-      );
-
-      return wa ? (
-        <a
-          href={wa}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="rounded-full bg-accent px-3 py-1 text-primary transition-colors duration-150 hover:bg-accent/90"
-        >
-          Chat
-        </a>
-      ) : (
-        <span className="text-secondary/40">-</span>
-      );
-    },
-  },
-];
 const METRICS_GRID =
   "grid grid-cols-1 grid-rows-6 gap-2 md:grid-cols-2 md:grid-rows-3 lg:flex";
 
@@ -67,6 +42,27 @@ function DashboardSkeleton() {
 
 export default function DashboardPage() {
   const { data, isLoading, error, refetch, isRefetching } = useDashboard();
+  const { data: templates } = useChatTemplates();
+
+  const paymentTemplateId = templates?.find(
+    (t) => t.kind === "PAYMENT_REMINDER" && t.is_active,
+  )?.id;
+
+  // Semua hook harus di atas early return
+  const unpaidColumns = useMemo(
+    () => [
+      { header: "No", render: (_, i) => i + 1, className: "w-12" },
+      { header: "Nama", key: "name", align: "left" },
+      { header: "Piutang", render: (row) => formatRupiah(row.receivable) },
+      {
+        header: "Aksi",
+        render: (row) => (
+          <PaymentReminderButton row={row} templateId={paymentTemplateId} />
+        ),
+      },
+    ],
+    [paymentTemplateId],
+  );
 
   useEffect(() => {
     if (!error) return;

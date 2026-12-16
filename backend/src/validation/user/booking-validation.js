@@ -2,29 +2,25 @@ import Joi from "joi";
 import { dateTime } from "../date-time.js";
 import { canonicalTimeZone } from "../../lib/zoned-time.js";
 import { MAX_MODAL_ITEMS, MAX_MODAL_AMOUNT } from "../../config/modal.js";
+import { MAX_CHECKLIST_ITEMS } from "../../config/checklist.js";
 
-const STATUSES = [
-  "INQUIRY",
-  "PENDING_DP",
-  "CONFIRMED",
-  "COMPLETED",
-  "CANCELLED",
-];
+const STATUSES = ["INQUIRY", "PENDING_DP", "CONFIRMED", "COMPLETED", "CANCELLED"];
 
 const bookingId = Joi.string().pattern(/^[0-9A-Za-z]{26}$/); // ULID
 const money = Joi.number().integer().min(0).max(500_000_000);
 const text = (max) => Joi.string().trim().max(max);
 // DP yang diminta ke klien (rupiah), null = belum ditentukan. Tidak boleh melebihi total booking (dicek di service).
 const dpAmount = Joi.number().integer().min(1).max(500_000_000).allow(null);
-const whatsapp = Joi.string()
-  .trim()
-  .pattern(/^\+?[0-9\s-]{8,20}$/);
+const whatsapp = Joi.string().trim().pattern(/^\+?[0-9\s-]{8,20}$/);
 
+// Biaya tambahan: pilih jenis dari master (`additional_cost_id`) ATAU biaya custom khusus booking ini (`name`).
+// Tepat salah satu. Biaya custom hanya untuk trial / PRO (403 PRO_REQUIRED, dicek di service).
 const costInput = Joi.object({
-  additional_cost_id: Joi.string().uuid().required(),
+  additional_cost_id: Joi.string().uuid(),
+  name: text(100).min(1),
   price: money.required(),
   note: text(1000).allow("", null),
-});
+}).xor("additional_cost_id", "name");
 
 // Data klien: pilih klien yang sudah ada (customer_id) ATAU isi data klien lewat whatsapp + client_source
 // (+ name hanya untuk klien BARU). Dua-duanya sekaligus ditolak.
@@ -48,14 +44,10 @@ const modalItemInput = Joi.object({
 
 export const createBookingValidation = Joi.object({
   customer_id: Joi.string().uuid(),
-  name: text(100)
-    .allow("", null)
-    .when("customer_id", { is: Joi.exist(), then: Joi.forbidden() }),
+  name: text(100).allow("", null).when("customer_id", { is: Joi.exist(), then: Joi.forbidden() }),
   whatsapp: whenNoCustomer(whatsapp),
   client_source: whenNoCustomer(text(100)),
-  status: Joi.string()
-    .valid(...STATUSES)
-    .default("INQUIRY"),
+  status: Joi.string().valid(...STATUSES).default("INQUIRY"),
   package_id: Joi.string().uuid().required(),
   number_of_people: Joi.number().integer().min(1).max(100000).required(),
   session_type: text(100).required(),
@@ -70,6 +62,8 @@ export const createBookingValidation = Joi.object({
   deadline: dateTime().required(),
   additional_costs: Joi.array().items(costInput).max(50).default([]),
   modal_items: Joi.array().items(modalItemInput).max(MAX_MODAL_ITEMS), // tanpa default: undefined = pakai template
+  // item checklist TAMBAHAN (judul). Template selalu ikut penuh; ini ditambahkan setelahnya (lib/checklist-items.js).
+  checklist_items: Joi.array().items(Joi.string().trim().min(1).max(150)).max(MAX_CHECKLIST_ITEMS),
 });
 
 // Semua field opsional, minimal satu field selain id.
@@ -113,7 +107,5 @@ export const listBookingsValidation = Joi.object({
   tz: Joi.string()
     .trim()
     .max(64)
-    .custom(
-      (v, helpers) => canonicalTimeZone(v) ?? helpers.error("any.invalid"),
-    ),
+    .custom((v, helpers) => canonicalTimeZone(v) ?? helpers.error("any.invalid")),
 });
