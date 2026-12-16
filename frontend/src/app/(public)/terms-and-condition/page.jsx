@@ -23,10 +23,9 @@ export default function TermsAndConditions() {
       diperbarui={DIPERBARUI}
       pengantar={
         <>
-          Syarat dan Ketentuan ini mengatur penggunaan potomanager.com
-          (“potomanager”, “layanan”) yang dioperasikan oleh <Pendiri />{" "}
-          (“kami”). Dengan mendaftar atau menggunakan layanan, kamu menyatakan
-          sudah membaca dan menyetujui syarat ini.
+          Syarat dan Ketentuan ini mengatur penggunaan potomanager.com yang
+          dioperasikan oleh kami. Dengan mendaftar atau menggunakan layanan,
+          kamu menyatakan sudah membaca dan menyetujui syarat ini.
         </>
       }
     >

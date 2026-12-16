@@ -3,6 +3,7 @@ import SpinningFan from "../components/home/spinning-fan.jsx";
 import RantaiSegel from "../components/home/rantai-segel.jsx";
 import ParallaxPointer from "../components/home/parallax-pointer.jsx";
 import Button from "../components/button.jsx";
+import CustomCursor from "../components/home/custom-cursor.jsx";
 
 export const metadata = { title: "Halaman tidak ditemukan" };
 
@@ -11,6 +12,7 @@ export default function NotFound() {
     <div className="overflow-hidden">
       <GridBackground fade="half-top">
         <ParallaxPointer />
+        <CustomCursor></CustomCursor>
         <div className="relative flex h-dvh w-full items-center justify-center overflow-hidden">
           <div
             data-speed="0.5"

@@ -11,13 +11,17 @@ export default function Home() {
   return (
     <div className="relative isolate w-full min-h-dvh flex flex-col bg-landing">
       {" "}
-      <section>
+      <section id="top">
         <HeroSection />
       </section>
       <PreviewSection />
       <div className="mt-48 -translate-y-24 md:-translate-y-40 flex flex-col gap-48">
-        <ManagementSection></ManagementSection>
-        <CollageSection />
+        <div id="features" className="flex flex-col gap-48">
+          {" "}
+          <ManagementSection></ManagementSection>
+          <CollageSection />
+        </div>
+
         <PackageSection />
         <FaqSection></FaqSection>
       </div>

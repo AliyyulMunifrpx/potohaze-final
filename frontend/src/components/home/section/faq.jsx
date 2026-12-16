@@ -68,7 +68,7 @@ const FAQ = [
   },
   {
     tanya: "Bisa dipakai di HP?",
-    jawab: "Bisa dibuka dari browser di HP dan laptop.",
+    jawab: "Bisa dipakai di device apapun",
   },
 ];
 

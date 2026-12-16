@@ -52,7 +52,7 @@ export default function Footer() {
       <div className="w-full max-w-6xl mx-auto px-8 py-16 grid gap-10 md:grid-cols-3 lg:grid-cols-4">
         {" "}
         <Link
-          href="/"
+          href="#top"
           className="flex items-center gap-1 self-start md:row-span-2 lg:row-span-1"
         >
           {" "}

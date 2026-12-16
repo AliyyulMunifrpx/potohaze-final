@@ -22,7 +22,7 @@ const KACA = "bg-landing/50 backdrop-blur-xl";
 
 function Logo({ onClick }) {
   return (
-    <Link href="/" onClick={onClick} className="flex items-center">
+    <Link href="#top" onClick={onClick} className="flex items-center">
       <Image
         alt="potomanager logo"
         src={appData.logo_url}
@@ -161,7 +161,7 @@ export default function Navbar() {
             <AnimationToggle />
             <ThemeToggle />
           </div>
-          <Button label="Daftar Sekarang" />
+          <Button href={"/auth/register"} label="Daftar Sekarang" />
         </div>
       </div>
     </nav>

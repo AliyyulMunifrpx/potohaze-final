@@ -21,7 +21,7 @@ export default function PackageSection() {
       </h2>
 
       <div className="w-full flex flex-col items-center px-4">
-        <PackageItem />
+        <PackageItem href />
       </div>
 
       {/* paling depan */}

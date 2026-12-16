@@ -49,7 +49,7 @@ const PLANS = [
   },
 ];
 
-function PlanCard({ plan }) {
+function PlanCard({ plan, href }) {
   return (
     <div
       data-speed={plan.highlight ? "0.06" : "-0.08"}
@@ -79,16 +79,20 @@ function PlanCard({ plan }) {
           ))}
         </ul>
 
-        <Button label={plan.cta} className="w-full mt-auto" />
+        <Button
+          label={plan.cta}
+          className="w-full mt-auto"
+          href={href && "/auth/login"}
+        />
       </div>
     </div>
   );
 }
-export default function PackageItem() {
+export default function PackageItem({ href }) {
   return (
     <div className="w-full max-w-6xl mx-auto flex flex-col gap-8 md:grid md:grid-cols-2 lg:flex lg:flex-row lg:items-stretch">
       {PLANS.map((plan) => (
-        <PlanCard key={plan.id} plan={plan} />
+        <PlanCard key={plan.id} plan={plan} href={href} />
       ))}
     </div>
   );

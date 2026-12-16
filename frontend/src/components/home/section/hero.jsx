@@ -50,6 +50,7 @@ export default function HeroSection() {
             kamu.
           </p>
           <Button
+            href={"/auth/register"}
             label="Coba gratis 7 hari"
             className="h-fit text-sm mx-auto mt-16"
           />
