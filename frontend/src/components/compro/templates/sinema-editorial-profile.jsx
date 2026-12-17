@@ -617,4 +617,4 @@ export default function SinemaEditorialProfile({
 }
 
 // Penanda untuk editor: template ini sudah memakai komponen E* (bisa diedit visual).
-SinemaProfile.inlineEditable = true;
+SinemaEditorialProfile.inlineEditable = true;
