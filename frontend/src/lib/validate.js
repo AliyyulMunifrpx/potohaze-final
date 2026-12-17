@@ -91,3 +91,11 @@ export const validateModalAmount = (value) => {
   if (n < 0) return "Nominal tidak boleh negatif";
   if (n > 500_000_000) return "Nominal maksimal Rp 500.000.000";
 };
+export const IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"];
+
+// File gambar: JPG / PNG / WebP, ukuran maksimal maxMb (sama dengan upload di server)
+export const validateImageFile = (file, maxMb = 5) => {
+  if (!file) return "Pilih file gambar";
+  if (!IMAGE_TYPES.includes(file.type)) return "Format harus JPG, PNG, atau WebP";
+  if (file.size > maxMb * 1024 * 1024) return `Ukuran maksimal ${maxMb} MB`;
+};

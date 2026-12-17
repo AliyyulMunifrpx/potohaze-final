@@ -13,8 +13,21 @@ export function uploadImage(req, res, next) {
   single(req, res, (err) => {
     if (!err) return next();
     if (err.code === "LIMIT_FILE_SIZE") {
-      return next(new ResponseError(413, "ASSET_TOO_LARGE", { max_bytes: MAX_ASSET_BYTES }));
+      return next(
+        new ResponseError(413, "ASSET_TOO_LARGE", {
+          max_bytes: MAX_ASSET_BYTES,
+        }),
+      );
     }
-    next(new ResponseError(400, "UPLOAD_FAILED"));
+    // Alasan asli dari multer/busboy, supaya "UPLOAD_FAILED" bisa didiagnosis:
+    //   LIMIT_UNEXPECTED_FILE        -> nama field file bukan "file"
+    //   Multipart: Boundary not found -> FE mengisi header Content-Type multipart sendiri (tanpa boundary)
+    //   Unexpected end of form       -> body terpotong (proxy / rewrite / koneksi putus)
+    //   LIMIT_FIELD_COUNT / LIMIT_FILE_COUNT -> terlalu banyak field / file
+    const reason = err.code ?? err.message;
+    console.error(
+      `[upload] ${req.method} ${req.originalUrl} gagal: ${reason} | content-type=${req.headers["content-type"]} | content-length=${req.headers["content-length"]}`,
+    );
+    next(new ResponseError(400, "UPLOAD_FAILED", { reason }));
   });
 }

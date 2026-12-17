@@ -4,18 +4,18 @@
 // Form buat template compro: info dasar + builder schema.
 
 import { useMemo, useState } from "react";
-import Button from "../button.jsx";
-import Input from "../input-field.jsx";
-import notify from "../../lib/notify.js";
-import { normalizeApiError } from "../../lib/api/errors.js";
-import ComproSchemaEditor from "./compro-schema-editor.jsx";
+import Button from "../../button.jsx";
+import Input from "../../input-field.jsx";
+import notify from "../../../lib/notify.js";
+import { normalizeApiError } from "../../../lib/api/errors.js";
+import ComproSchemaEditor from "../compro-schema-editor.jsx";
 import {
   compileSchema,
   getSchemaProblems,
   initialSchemaModel,
   schemaByteSize,
   stableStringify,
-} from "./compro-schema-model.js";
+} from "../compro-schema-model.js";
 
 const KEY_PATTERN = /^[a-z][a-z0-9-]{1,39}$/;
 

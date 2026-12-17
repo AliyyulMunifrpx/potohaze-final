@@ -8,6 +8,7 @@ import {
   createComproTemplate,
   updateComproTemplate,
   deleteComproTemplate,
+  uploadComproTemplatePreview,
 } from "./api.js";
 
 const TEMPLATES_KEY = ["admin-compro-templates"];
@@ -47,6 +48,21 @@ export function useUpdateComproTemplate(id) {
 
   return useMutation({
     mutationFn: (payload) => updateComproTemplate(id, payload),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: TEMPLATES_KEY });
+      queryClient.invalidateQueries({
+        queryKey: [...TEMPLATES_KEY, id],
+      });
+    },
+  });
+}
+
+// PUT: Upload preview template
+export function useUploadComproTemplatePreview(id) {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (file) => uploadComproTemplatePreview(id, file),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: TEMPLATES_KEY });
       queryClient.invalidateQueries({

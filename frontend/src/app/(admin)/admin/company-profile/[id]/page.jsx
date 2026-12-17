@@ -11,7 +11,8 @@ import notify from "../../../../../lib/notify.js";
 import { normalizeApiError } from "../../../../../lib/api/errors.js";
 import ComproTemplateForm, {
   toServerError,
-} from "../../../../../components/admin/compro-template-form.jsx";
+} from "../../../../../components/admin/compro/template-form.jsx";
+import ComproPreviewUpload from "../../../../../components/admin/compro/preview-upload.jsx";
 import {
   fromSchema,
   getSchemaImportWarnings,
@@ -100,16 +101,30 @@ export default function AdminComproEditPage() {
   }
 
   return (
-    <ComproTemplateForm
-      key={template.id}
-      mode="edit"
-      initial={prepared.initial}
-      original={template}
-      warnings={prepared.warnings}
-      isPending={isPending}
-      serverError={serverError}
-      onSubmit={handleSubmit}
-      onCancel={() => router.back()}
-    />
+    <div className="flex flex-col gap-4">
+      <ComproPreviewUpload
+        templateId={template.id}
+        previewUrl={template.preview_url}
+        onUploaded={refetch}
+      />
+
+      {/*
+        key memuat preview_url: setelah unggah, form dibuat ulang dengan nilai terbaru.
+        Tanpa ini kolom preview_url di form masih berisi nilai lama, dan menyimpan form
+        akan mengirim nilai lama itu sebagai "perubahan" sehingga file yang baru diunggah
+        ikut terhapus di server.
+      */}
+      <ComproTemplateForm
+        key={`${template.id}:${template.preview_url ?? ""}`}
+        mode="edit"
+        initial={prepared.initial}
+        original={template}
+        warnings={prepared.warnings}
+        isPending={isPending}
+        serverError={serverError}
+        onSubmit={handleSubmit}
+        onCancel={() => router.back()}
+      />
+    </div>
   );
 }

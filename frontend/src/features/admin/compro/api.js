@@ -18,7 +18,7 @@ export async function createComproTemplate(payload) {
   return res.data;
 }
 
-// PATCH: Update template (hanya field yang berubah)
+// PATCH: Update template
 export async function updateComproTemplate(id, payload) {
   const res = await api.patch(`/admin/compro-templates/${id}`, payload);
   return res.data;
@@ -27,5 +27,15 @@ export async function updateComproTemplate(id, payload) {
 // DELETE: Hapus template
 export async function deleteComproTemplate(id) {
   const res = await api.delete(`/admin/compro-templates/${id}`);
+  return res.data;
+}
+
+// PUT: Upload preview template
+export async function uploadComproTemplatePreview(id, file) {
+  const body = new FormData();
+  body.append("file", file);
+
+  const res = await api.put(`/admin/compro-templates/${id}/preview`, body);
+
   return res.data;
 }

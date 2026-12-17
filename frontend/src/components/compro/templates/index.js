@@ -5,9 +5,11 @@
 import BentoProfile from "./bento-profile.jsx";
 import BrutalProfile from "./brutal-profile.jsx";
 import GlassProfile from "./glassmorph.jsx";
+import KinetikProfile from "./kinetik-profile.jsx";
 import MajalahProfile from "./majalah-profile.jsx";
 import MinimalisProfile from "./minimalis-profile.jsx";
 import SinemaProfile from "./sinema-profile.jsx";
+import WireframeProfile from "./wireframe-profile.jsx";
 
 export const COMPRO_TEMPLATES = {
   minimalist: MinimalisProfile,
@@ -16,4 +18,6 @@ export const COMPRO_TEMPLATES = {
   glass: GlassProfile,
   bento: BentoProfile,
   brutal: BrutalProfile,
+  wireframe: WireframeProfile,
+  kinetik: KinetikProfile,
 };

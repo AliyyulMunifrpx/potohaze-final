@@ -8,7 +8,7 @@ import { useRouter } from "next/navigation";
 import notify from "../../../../../lib/notify.js";
 import ComproTemplateForm, {
   toServerError,
-} from "../../../../../components/admin/compro-template-form.jsx";
+} from "../../../../../components/admin/compro/template-form.jsx";
 import { useCreateComproTemplate } from "../../../../../features/admin/compro/hooks.js";
 
 export default function AdminComproCreatePage() {
