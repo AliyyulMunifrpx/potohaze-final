@@ -19,6 +19,7 @@ import {
 import { useMe } from "../../../features/auth/hooks.js";
 import CustomerDetailModal from "../../../components/user/customer-detail-modal.jsx";
 import QueryState from "../../../components/query-state.jsx";
+import { useChatTemplates } from "../../../features/user/chat-template/hooks.js";
 const LIMIT = 20;
 
 // Satu dropdown urutan -> dipecah jadi query `sort` dan `order`.
@@ -46,7 +47,10 @@ export default function ClientPage() {
   const { data: user } = useMe();
   const timeZone = user?.timezone ?? "Asia/Jakarta";
   const [selectedCustomerId, setSelectedCustomerId] = useState(null);
-
+  const { data: chat } = useChatTemplates();
+  const chatId = chat?.find((item) => {
+    return item.kind === "PAYMENT_REMINDER" && item.is_active;
+  })?.id;
   const closeCustomerDetail = () => setSelectedCustomerId(null);
   const [filters, setFilters] = useState({
     source: "",
@@ -235,6 +239,7 @@ export default function ClientPage() {
         </QueryState>
       </TableSection>
       <CustomerDetailModal
+        chatId={chatId}
         open={Boolean(selectedCustomerId)}
         onClose={closeCustomerDetail}
         customerId={selectedCustomerId}

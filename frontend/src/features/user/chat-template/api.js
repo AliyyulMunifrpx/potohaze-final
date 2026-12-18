@@ -42,3 +42,14 @@ export async function renderChatTemplate({ bookingId, templateId, params }) {
   );
   return res.data.data;
 }
+export async function renderCustomerChatTemplate({
+  customerId,
+  templateId,
+  params,
+}) {
+  const res = await api.get(
+    `/customers/${customerId}/chat-templates/${templateId}/render`,
+    { params },
+  );
+  return res.data.data;
+}

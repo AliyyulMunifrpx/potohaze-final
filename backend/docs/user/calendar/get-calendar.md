@@ -81,7 +81,7 @@ Kalau kalender menampilkan hari dari bulan sebelum/sesudahnya (grid 6 minggu), k
 ```
 
 - `id` unik per kejadian, aman dipakai sebagai `key` React. Formatnya `session:<bookingId>`, `booking-deadline:<bookingId>`, `workflow:<workflowBookingId>`.
-- `workflow` hanya terisi untuk `WORKFLOW_DEADLINE`. `workflow_booking_id` dipakai untuk menandai selesai lewat `PATCH /api/bookings/:id/workflows/:workflowBookingId` (isi `finish_at`).
+- `workflow` hanya terisi untuk `WORKFLOW_DEADLINE`. `workflow.name` = nama tahap **di booking itu** (nama khusus kalau diganti, atau nama tahap custom). Untuk tahap custom `workflow.id` = `null` (tidak ada template); pakai `workflow_booking_id` untuk mengenali tahapnya. Urutan antar tahap mengikuti urutan di booking. `workflow_booking_id` dipakai untuk menandai selesai lewat `PATCH /api/bookings/:id/workflows/:workflowBookingId` (isi `finish_at`).
 - Klik kejadian → buka detail booking dengan `booking.id`.
 
 ## Pengelompokan per tanggal di FE

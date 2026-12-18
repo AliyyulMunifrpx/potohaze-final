@@ -87,9 +87,18 @@ Booking detail (semua endpoint booking selain list mengembalikan ini):
     {
       "id": "0c9d2f1a-3b4e-4c5d-8e6f-7a8b9c0d1e2f",
       "additional_cost_id": "5e4d3c2b-1a0f-4e9d-8c7b-6a5f4e3d2c1b",
+      "is_custom": false,
       "name": "Cetak foto",
       "price": 50000,
       "note": null
+    },
+    {
+      "id": "7b1e0d9c-2a3f-4d5e-9f60-1a2b3c4d5e6f",
+      "additional_cost_id": null,
+      "is_custom": true,
+      "name": "Sewa kostum",
+      "price": 120000,
+      "note": "toga"
     }
   ],
   "paid": 100000,
@@ -106,6 +115,7 @@ Booking detail (semua endpoint booking selain list mengembalikan ini):
 - `paid` = jumlah semua pembayaran, `remaining` = `total_price - paid` (negatif berarti kelebihan bayar). `remaining_dp` dan `remaining_installment` memecah sisa itu menjadi sisa DP dan sisa selain DP (lihat [payment](payment-overview.md#sisa-tagihan)).
 - `total_modal` = jumlah semua item modal booking, `profit` = `total_price - total_modal` (negatif = rugi). Daftar item modal ada di `GET /api/bookings/:id/modal` ([modal](../modal/overview.md)).
 - `additional_costs[].id` dipakai untuk edit / hapus biaya di booking itu (bukan `additional_cost_id`).
+- Biaya tambahan ada dua macam: **dari master** (`additional_cost_id` terisi, `is_custom: false`) dan **custom** (`additional_cost_id: null`, `is_custom: true`). Nama **selalu disimpan di baris booking itu** (disalin dari master saat dicatat), jadi mengganti nama atau menghapus jenis di master **tidak mengubah booking lama**. Kalau jenis master dihapus, baris di booking tetap ada dan berubah jadi custom. Custom hanya bisa **ditambah** oleh trial / PRO; yang sudah ada tetap tampil dan bisa diubah / dihapus walau akun turun ke free. Maksimal 50 biaya per booking.
 
 Paket:
 
@@ -136,9 +146,11 @@ Biaya tambahan (master): `{ "id": "5e4d3c2b-1a0f-4e9d-8c7b-6a5f4e3d2c1b", "name"
 | 400 | `PACKAGE_INACTIVE` | Paket nonaktif, nggak bisa dipilih | Pilih paket lain |
 | 404 | `ADDITIONAL_COST_NOT_FOUND` | Jenis biaya tambahan nggak ada | Refresh daftar biaya |
 | 404 | `BOOKING_ADDITIONAL_COST_NOT_FOUND` | Biaya itu nggak ada di booking ini | Refresh booking |
-| 409 | `ADDITIONAL_COST_ALREADY_ADDED` | Jenis biaya itu sudah ada di booking | Edit yang sudah ada |
+| 409 | `ADDITIONAL_COST_ALREADY_ADDED` | Jenis biaya (master) itu sudah ada di booking | Edit yang sudah ada |
+| 403 | `PRO_REQUIRED` | Menambah biaya custom (`name`) dari akun free | Tawarkan upgrade, atau pakai jenis dari master |
+| 400 | `TOO_MANY_ADDITIONAL_COSTS` | Booking sudah punya 50 biaya (`details.max`) | Hapus yang nggak perlu |
+| 400 | `NAME_NOT_EDITABLE` | Mengirim `name` untuk biaya yang masih tertaut ke master (`is_custom: false`) | Nama hanya bisa diubah untuk biaya custom |
 | 400 | `DUPLICATE_ADDITIONAL_COST` | Jenis biaya dobel di request create | Gabungkan |
-| 409 | `ADDITIONAL_COST_IN_USE` | Biaya masih dipakai booking (`details.used_in_bookings`) | Tampilkan jumlah booking |
 | 400 | `INVALID_TIME_RANGE` | Jam selesai <= jam mulai | Perbaiki form |
 | 400 | `TOTAL_PRICE_TOO_LARGE` | Total melebihi batas angka | Kurangi nominal |
 | 409 | `BOOKING_HAS_PAYMENTS` | Sudah ada pembayaran, nggak bisa dihapus | Ubah status jadi `CANCELLED` |

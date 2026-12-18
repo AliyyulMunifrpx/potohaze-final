@@ -1,5 +1,8 @@
-import axios from "axios";
-import { getErrorMessage, getValidationMessage } from "./error-messages";
+import {
+  DEFAULT_ERROR_MESSAGE,
+  getErrorMessage,
+  getValidationMessage,
+} from "./error-messages";
 
 export function normalizeApiError(error) {
   const response = error?.response;
@@ -16,25 +19,28 @@ export function normalizeApiError(error) {
       ? errors
       : errors?.message || errors?.detail || body?.message || null;
 
+  // details ada di body.details (kasus limit) atau di dalam errors (format lama)
+  const details =
+    body?.details ??
+    (typeof errors === "object" && errors !== null
+      ? (errors.details ?? errors.detail ?? null)
+      : null);
+
+  const known = getErrorMessage(code, null, details);
+
   const message =
-    getErrorMessage(code, null) !== "Terjadi kesalahan. Silakan coba lagi."
-      ? getErrorMessage(code)
+    known !== DEFAULT_ERROR_MESSAGE
+      ? known
       : getValidationMessage(backendMessage) ||
         backendMessage ||
-        (axios.isAxiosError(error) ? error.message : error?.message) ||
-        "Terjadi kesalahan. Silakan coba lagi.";
+        error?.message ||
+        DEFAULT_ERROR_MESSAGE;
 
   return {
     code,
     message,
     status: response?.status ?? null,
-    detail:
-      typeof errors === "object" && errors !== null
-        ? (errors.detail ?? null)
-        : null,
+    details,
+    detail: details, // alias biar kode lama yang baca `.detail` tetap jalan
   };
-}
-
-export function isUnauthorizedError(error) {
-  return error?.response?.status === 401;
 }

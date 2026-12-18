@@ -29,8 +29,10 @@ async function findBookingCost(user, bookingId, costId) {
 }
 
 // Dua bentuk biaya:
-//   - dari master  : `additional_cost_id` (satu jenis hanya sekali per booking)
+//   - dari master  : `additional_cost_id` (satu jenis hanya sekali per booking); namanya DISALIN ke baris ini
 //   - custom       : `name`, khusus booking ini, boleh banyak per booking; hanya untuk trial / PRO
+// Kolom `name` selalu terisi. Kalau template-nya dihapus, `additional_cost_id` jadi null dan baris itu
+// berstatus custom (nama dan harganya tetap).
 async function add(user, params) {
   const req = validate(addBookingCostValidation, params);
   await assertBooking(user, req.id);
@@ -39,13 +41,15 @@ async function add(user, params) {
   if (isCustom && !hasProAccess(user)) throw new ResponseError(403, "PRO_REQUIRED");
 
   let costId = null;
+  let costName = req.name;
   if (!isCustom) {
     const cost = await prisma.additionalCost.findFirst({
       where: { id: req.additional_cost_id, user_id: user.id },
-      select: { id: true },
+      select: { id: true, name: true },
     });
     if (!cost) throw new ResponseError(404, "ADDITIONAL_COST_NOT_FOUND");
     costId = cost.id;
+    costName = cost.name; // snapshot
   }
 
   const count = await prisma.additionalCostBooking.count({ where: { booking_id: req.id } });
@@ -59,7 +63,7 @@ async function add(user, params) {
         data: {
           booking_id: req.id,
           additional_cost_id: costId,
-          name: isCustom ? req.name : null,
+          name: costName,
           price: req.price,
           note: req.note || null,
         },

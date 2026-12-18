@@ -4,7 +4,7 @@
 
 Auth: login (cookie). Tanpa cek plan: akun free juga boleh.
 
-Ganti nama jenis biaya tambahan. Nama di booking lama ikut berubah karena nama diambil dari master (harga per booking tidak berubah).
+Ganti nama jenis biaya tambahan. **Hanya berlaku untuk booking yang dibuat / ditambah biaya setelah ini.** Booking yang sudah memakai jenis ini tetap bernama lama (nama disalin ke booking saat biaya dicatat), termasuk di invoice.
 
 ## Request
 
@@ -34,3 +34,7 @@ Body (JSON):
 | --- | --- | --- |
 | 400 | pesan validasi | `id` bukan uuid / `name` nggak valid |
 | 404 | `ADDITIONAL_COST_NOT_FOUND` | Jenis biaya nggak ada / bukan milik user |
+
+## Catatan
+
+- Di laporan keuangan (`breakdown.additional_costs`) satu jenis tetap satu baris dengan **nama terbaru**, jadi riwayat sebelum ganti nama ikut tergabung.

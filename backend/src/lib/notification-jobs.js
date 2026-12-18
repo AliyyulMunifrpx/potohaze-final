@@ -77,6 +77,7 @@ async function deadlineReminders(db, now) {
   const bookingWhere = { status: { in: OPEN_STATUSES }, user: { is_active: true } };
   const select = {
     id: true,
+    name: true,
     deadline: true,
     workflow: { select: { name: true } },
     booking: { select: { id: true, name: true, user_id: true, user: userSel } },
@@ -103,7 +104,7 @@ async function deadlineReminders(db, now) {
       type: T.DEADLINE_SOON,
       dedupe_key: `deadline:${w.id}:${w.deadline.getTime()}:soon`,
       title: `Deadline ${dayWord(diff)}`,
-      body: `${w.workflow.name} · ${w.booking.name} · ${fmtDateTime(w.deadline, tz)}`,
+      body: `${w.name ?? w.workflow?.name} · ${w.booking.name} · ${fmtDateTime(w.deadline, tz)}`,
       data: { booking_id: w.booking.id, workflow_booking_id: w.id, deadline: w.deadline.toISOString(), days_before: diff },
     });
   }
@@ -114,7 +115,7 @@ async function deadlineReminders(db, now) {
       type: T.DEADLINE_OVERDUE,
       dedupe_key: `deadline:${w.id}:${w.deadline.getTime()}:overdue`,
       title: "Deadline terlewat",
-      body: `${w.workflow.name} · ${w.booking.name} · seharusnya selesai ${fmtDateTime(w.deadline, tz)}`,
+      body: `${w.name ?? w.workflow?.name} · ${w.booking.name} · seharusnya selesai ${fmtDateTime(w.deadline, tz)}`,
       data: { booking_id: w.booking.id, workflow_booking_id: w.id, deadline: w.deadline.toISOString() },
     });
   }

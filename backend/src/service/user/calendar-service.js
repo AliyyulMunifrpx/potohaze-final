@@ -53,12 +53,7 @@ async function get(user, params) {
           { deadline: { gte: req.from, lte: req.to } },
         ],
       },
-      select: {
-        ...bookingSelect,
-        start_at: true,
-        end_at: true,
-        deadline: true,
-      },
+      select: { ...bookingSelect, start_at: true, end_at: true, deadline: true },
     }),
     prisma.workflowBooking.findMany({
       where: {
@@ -67,9 +62,12 @@ async function get(user, params) {
       },
       select: {
         id: true,
+        name: true,
+        order: true,
+        workflow_id: true,
         deadline: true,
         finish_at: true,
-        workflow: { select: { id: true, name: true, order: true } },
+        workflow: { select: { name: true } }, // null untuk tahap custom
         booking: { select: bookingSelect },
       },
     }),
@@ -114,12 +112,12 @@ async function get(user, params) {
       done: s.finish_at !== null, // sudah ditandai selesai
       booking: bookingInfo(s.booking),
       workflow: {
-        id: s.workflow.id,
-        name: s.workflow.name,
+        id: s.workflow_id, // null = tahap custom (khusus satu booking)
+        name: s.name ?? s.workflow?.name,
         workflow_booking_id: s.id,
         finish_at: s.finish_at,
       },
-      _order: s.workflow.order,
+      _order: s.order,
     });
   }
 

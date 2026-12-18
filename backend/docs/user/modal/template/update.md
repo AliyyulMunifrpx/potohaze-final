@@ -1,6 +1,6 @@
 # PATCH /api/modal-template/:id
 
-**Auth**: cookie. Semua akun boleh (nggak kena kuota, termasuk akun free yang template-nya melebihi 5).
+**Auth**: cookie. Semua akun boleh (nggak kena kuota, termasuk akun free yang template-nya melebihi 7).
 
 Ubah nama dan / atau nominal bawaan. Nggak mengubah modal booking yang sudah ada.
 

@@ -42,6 +42,10 @@ export default function WorkflowPage() {
     usedInBookings: 0,
   });
 
+  // Urutan yang menunggu konfirmasi (null = modal tertutup)
+  const [pendingIds, setPendingIds] = useState(null);
+  // Sudah pernah menyetujui pemberitahuan di halaman ini
+  const [orderNoticeSeen, setOrderNoticeSeen] = useState(false);
   useEffect(() => {
     if (!error) return;
 
@@ -52,7 +56,20 @@ export default function WorkflowPage() {
   const items = [...(data ?? [])].sort((a, b) => a.order - b.order);
 
   // Tukar posisi tahap
-  const move = async (index, delta) => {
+  const saveOrder = async (ids) => {
+    try {
+      await reorder(ids);
+    } catch (err) {
+      const apiError = normalizeApiError(err);
+      notify.error(apiError.message);
+
+      // Daftar tahap di layar sudah tidak sama dengan di server
+      if (apiError.code === "WORKFLOW_ORDER_MISMATCH") refetch();
+    }
+  };
+
+  // Tukar posisi tahap
+  const move = (index, delta) => {
     const target = index + delta;
 
     if (isReordering || target < 0 || target >= items.length) {
@@ -60,17 +77,20 @@ export default function WorkflowPage() {
     }
 
     const ids = items.map((item) => item.id);
-
     [ids[index], ids[target]] = [ids[target], ids[index]];
 
-    try {
-      await reorder(ids);
-    } catch (err) {
-      const apiError = normalizeApiError(err);
-      notify.error(apiError.message);
+    if (orderNoticeSeen) {
+      saveOrder(ids);
+    } else {
+      setPendingIds(ids);
     }
   };
 
+  const handleConfirmOrder = async () => {
+    setOrderNoticeSeen(true);
+    await saveOrder(pendingIds);
+    setPendingIds(null);
+  };
   // Request hapus
   const handleDelete = async () => {
     try {
@@ -210,7 +230,7 @@ export default function WorkflowPage() {
           </div>
         ) : items.length === 0 ? (
           <p className="py-10 text-center text-secondary/70">
-            Belum ada tahap workflow.
+            Belum ada tahap alur kerja.
           </p>
         ) : (
           <DataTable
@@ -244,12 +264,21 @@ export default function WorkflowPage() {
         title={remove.force ? "Hapus Tahap Workflow?" : "Hapus Tahap Workflow"}
         message={
           remove.force
-            ? `Tahap "${remove.item?.name ?? ""}" sudah digunakan pada ${remove.usedInBookings} booking. Jika dilanjutkan, progres tahap ini akan dihapus dari semua booking tersebut. Tindakan ini tidak dapat dibatalkan.`
-            : `Hapus tahap "${remove.item?.name ?? ""}"? Jika tahap sudah digunakan untuk menyelesaikan booking, sistem akan meminta konfirmasi tambahan.`
+            ? `Tahap "${remove.item?.name ?? ""}" ini memiliki status selesai pada ${remove.usedInBookings} booking. Jika dilanjutkan, progres tahap ini akan dihapus dari semua booking tersebut. Tindakan ini tidak dapat dibatalkan.`
+            : `Hapus tahap "${remove.item?.name ?? ""}"? Tahap ini juga akan dihapus dari semua booking yang menggunakannya. Jika terdapat tahap yang sudah selesai, sistem akan meminta konfirmasi tambahan.`
         }
         confirmLabel={remove.force ? "Ya, Hapus Semua" : "Hapus"}
         busyLabel="Menghapus..."
         onConfirm={handleDelete}
+      />
+      <ConfirmModal
+        open={pendingIds !== null}
+        onClose={() => setPendingIds(null)}
+        title="Ubah Urutan Tahap?"
+        message="Urutan baru berlaku untuk booking berikutnya. Booking yang sudah ada tetap memakai urutan lamanya (bisa diurutkan per booking)."
+        confirmLabel="Ubah Urutan"
+        busyLabel="Menyimpan..."
+        onConfirm={handleConfirmOrder}
       />
     </div>
   );

@@ -1,15 +1,19 @@
 "use client";
 
-import { useRenderChatTemplate } from "../../../features/user/chat-template/hooks.js";
+import {
+  useRenderChatTemplate,
+  useRenderCustomerChatTemplate,
+} from "../../../features/user/chat-template/hooks.js";
 import { formatRupiah, whatsappUrl } from "../../../lib/format.js";
 
 export default function PaymentReminderButton({ row, templateId }) {
-  const { data, isLoading } = useRenderChatTemplate(
-    row.booking_id, // ASUMSI: item unpaid_clients punya booking_id
+  const { data, isLoading } = useRenderCustomerChatTemplate(
+    row?.customer_id, // ASUMSI: item unpaid_clients punya booking_id
     templateId,
     null,
   );
-
+  console.log(row);
+  console.log(data);
   // Fallback ke teks lama kalau template belum ada / belum ke-render
   const message =
     data?.text ??

@@ -31,6 +31,10 @@ export const PAGES = {
     title: () => "Workflow",
     action: { key: "workflow", label: "Tahap" },
   },
+  "/booking-requests": {
+    title: () => "Permintaan Booking",
+    action: { key: "requests", label: "Atur Form" },
+  },
   "/pipeline": {
     title: () => "Pipeline",
   },

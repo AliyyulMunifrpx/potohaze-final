@@ -6,6 +6,7 @@ import { userTimeZone } from "../../lib/user-timezone.js";
 import { PIPELINE_STATUSES, FINISHED_WINDOW_DAYS, FINISHED_LIMIT } from "../../config/pipeline.js";
 import { lockBooking, syncBookingsCompletion } from "../../lib/booking-completion.js";
 import { getPipelineValidation, moveBookingValidation } from "../../validation/user/pipeline-validation.js";
+import { byStepOrder, stepName } from "../../lib/workflow-steps.js";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -22,9 +23,10 @@ function due(deadline, tz, todayNum) {
   return { deadline, days_left, is_overdue: days_left < 0 };
 }
 
-const byOrder = (a, b) => a.workflow.order - b.workflow.order;
+// Urutan tahap di booking itu sendiri (template + tahap custom), bukan urutan template.
+const byOrder = byStepOrder;
 
-// Tahap booking saat ini = tahap pertama (urut workflow) yang belum selesai.
+// Tahap booking saat ini = tahap pertama (urut di booking itu) yang belum selesai.
 // Semua selesai -> null. Aturan yang sama dipakai halaman tracking publik (status IN_PROGRESS).
 const currentOf = (rows) => rows.find((r) => !r.finish_at) ?? null;
 
@@ -48,9 +50,12 @@ async function get(user, params, now = new Date()) {
       select: {
         id: true,
         booking_id: true,
+        name: true,
+        order: true,
+        workflow_id: true,
         deadline: true,
         finish_at: true,
-        workflow: { select: { id: true, order: true } },
+        workflow: { select: { name: true } },
         booking: { select: { name: true } },
       },
     }),
@@ -70,15 +75,19 @@ async function get(user, params, now = new Date()) {
   }
 
   const cards = new Map(workflows.map((w) => [w.id, []]));
+  const customCards = []; // booking yang tahap berjalannya adalah tahap custom (nggak punya kolom sendiri)
   for (const [bookingId, list] of perBooking) {
     const current = currentOf([...list].sort(byOrder));
     if (!current) continue; // semua tahap selesai: bukan kartu di kolom tahap (jadi COMPLETED, tampil di "Selesai")
-    cards.get(current.workflow.id)?.push({
+    const card = {
       booking_id: bookingId,
       workflow_booking_id: current.id,
       name: current.booking.name,
+      step_name: stepName(current), // nama tahap di booking ini (bisa beda dari nama kolom kalau diganti nama / custom)
       ...due(current.deadline, tz, todayNum),
-    });
+    };
+    if (current.workflow_id === null) customCards.push(card);
+    else cards.get(current.workflow_id)?.push(card);
   }
 
   // deadline paling dekat di atas; yang belum punya deadline di bawah
@@ -105,6 +114,8 @@ async function get(user, params, now = new Date()) {
       const bookings = cards.get(w.id).sort(cmp);
       return { workflow: w, count: bookings.length, bookings };
     }),
+    // kolom "Tahap khusus": booking yang sedang di tahap custom. Bukan tujuan drag & drop; `step_name` = nama tahapnya.
+    custom: { count: customCards.length, bookings: customCards.sort(cmp) },
     finished: { count: finishedTotal, bookings: finishedCards },
   };
 }
@@ -148,7 +159,15 @@ async function move(user, params, now = new Date()) {
     const rows = (
       await tx.workflowBooking.findMany({
         where: { booking_id: booking.id },
-        select: { id: true, deadline: true, finish_at: true, workflow: { select: { id: true, name: true, order: true } } },
+        select: {
+          id: true,
+          name: true,
+          order: true,
+          workflow_id: true,
+          deadline: true,
+          finish_at: true,
+          workflow: { select: { id: true, name: true, order: true } },
+        },
       })
     ).sort(byOrder);
 
@@ -159,15 +178,19 @@ async function move(user, params, now = new Date()) {
     if (target === null) {
       for (const r of rows) if (!r.finish_at) finishIds.push(r.id);
     } else {
-      const t = rows.find((r) => r.workflow.id === target.id);
-      if (!t) throw new ResponseError(404, "WORKFLOW_BOOKING_NOT_FOUND");
+      // booking ini bisa nggak punya tahap itu (dihapus dari booking ini saja): bukan error server, FE tampilkan
+      // "booking ini tidak memiliki tahap ini"
+      const ti = rows.findIndex((r) => r.workflow_id === target.id);
+      if (ti === -1) throw new ResponseError(409, "STEP_NOT_IN_BOOKING");
+      const t = rows[ti];
+      const bi = before ? rows.indexOf(before) : -1;
 
       if (before && before.id === t.id) {
         // sudah di tahap itu
-      } else if (!before || t.workflow.order < before.workflow.order) {
-        for (const r of rows) if (r.workflow.order >= t.workflow.order && r.finish_at) reopenIds.push(r.id);
+      } else if (!before || ti < bi) {
+        for (const r of rows.slice(ti)) if (r.finish_at) reopenIds.push(r.id);
       } else {
-        for (const r of rows) if (r.workflow.order < t.workflow.order && !r.finish_at) finishIds.push(r.id);
+        for (const r of rows.slice(0, ti)) if (!r.finish_at) finishIds.push(r.id);
         if (t.finish_at) reopenIds.push(t.id);
       }
     }
@@ -195,11 +218,13 @@ async function move(user, params, now = new Date()) {
       booking_status: bookingStatus,
       // waktu selesai (kartu di kolom "Selesai"); null kalau booking masih punya tahap yang berjalan
       finished_at: current ? null : after.reduce((m, r) => (r.finish_at && (!m || r.finish_at > m) ? r.finish_at : m), null),
-      workflow: current ? current.workflow : null,
+      workflow: current ? current.workflow : null, // null kalau selesai semua atau tahap berjalannya custom
+      step: current ? { id: current.id, name: stepName(current), is_custom: current.workflow_id === null } : null,
       card: {
         booking_id: booking.id,
         workflow_booking_id: current ? current.id : null,
         name: booking.name,
+        step_name: current ? stepName(current) : null,
         ...due(current ? current.deadline : null, tz, todayNum),
       },
     };

@@ -60,7 +60,12 @@ bookingRouter.patch(
   "/:id/workflows/:workflowBookingId",
   bookingWorkflowController.update,
 );
-
+bookingRouter.post("/:id/workflows", bookingWorkflowController.add);
+bookingRouter.put("/:id/workflows/order", bookingWorkflowController.reorder);
+bookingRouter.delete(
+  "/:id/workflows/:workflowBookingId",
+  bookingWorkflowController.remove,
+);
 bookingRouter.get("/:id/checklist", bookingChecklistController.list);
 bookingRouter.post("/:id/checklist", bookingChecklistController.add);
 bookingRouter.post(

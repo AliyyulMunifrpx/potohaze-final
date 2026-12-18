@@ -18,8 +18,8 @@ const ERROR_MESSAGES = {
     "Langganan Pro sudah berakhir. Perpanjang untuk bisa mengubah data.",
 
   // Booking
-  BOOKING_NOT_FOUND: "Booking tidak ditemukan. Mungkin sudah dihapus.",
-  CUSTOMER_NOT_FOUND: "Klien tidak ditemukan. Mungkin sudah dihapus.",
+  BOOKING_NOT_FOUND: "Booking tidak ditemukan.",
+  CUSTOMER_NOT_FOUND: "Klien tidak ditemukan.",
   CUSTOMER_INCOMPLETE:
     "Data klien belum lengkap. Lengkapi nomor WhatsApp dan asal klien dulu.",
   PACKAGE_NOT_FOUND: "Paket tidak ditemukan.",
@@ -43,8 +43,7 @@ const ERROR_MESSAGES = {
   WORKFLOW_BOOKING_NOT_FOUND: "Tahap workflow tidak ditemukan di booking ini.",
 
   // Template chat
-  CHAT_TEMPLATE_NOT_FOUND:
-    "Template chat tidak ditemukan. Mungkin sudah dihapus.",
+  CHAT_TEMPLATE_NOT_FOUND: "Template chat tidak ditemukan.",
   CHAT_TEMPLATE_READONLY:
     "Template bawaan tidak bisa diubah atau dihapus. Salin jadi template baru.",
 
@@ -53,6 +52,18 @@ const ERROR_MESSAGES = {
     "Pembayaran tidak ditemukan. Datanya mungkin sudah berubah, muat ulang dulu.",
   DP_AMOUNT_NOT_SET:
     'Booking ini belum punya DP yang diminta. Isi "DP yang Diminta" di detail booking dulu, atau pilih tipe Cicilan / Pelunasan.',
+  PUBLIC_SLUG_REQUIRED:
+    "Silahkan mengatur alamat publik terlebih dahulu di pengaturan bisnis",
+  PRO_REQUIRED: "Fitur ini hanya tersedia untuk pengguna PRO ",
+  STEP_NOT_IN_BOOKING: "Tahap ini tidak tersedia untuk booking tersebut",
+  WORKFLOW_NOT_FOUND: "Tahap ini tidak ditemukan",
+  BOOKING_CANCELLED: "Booking dibatalkan",
+  CALENDAR_RANGE_TOO_LARGE: "",
+  NO_RECEIVABLE:
+    "Booking ini tidak memiliki sisa pembayaran yang perlu ditagihkan kepada klien.",
+  CUSTOMER_WHATSAPP_EXISTS: "",
+  CUSTOMER_LIMIT_REACHED: "",
+  NAME_REQUIRED: "",
 };
 
 /*
@@ -88,7 +99,12 @@ const DYNAMIC_MESSAGES = {
       "Total booking:",
       d?.total_price,
     ),
-
+  WORKFLOW_LIMIT_REACHED: (d) =>
+    `Batas ${d?.limit ? `${d.limit} ` : ""}tahap workflow${
+      d?.plan === "FREE" ? " akun gratis" : ""
+    } sudah tercapai. Hapus tahap yang tidak dipakai${
+      d?.plan === "FREE" ? ", atau upgrade ke Pro" : ""
+    }.`,
   DP_BELOW_PAID: (d) =>
     withAmount(
       "DP yang diminta tidak boleh di bawah DP yang sudah dibayar.",
@@ -129,6 +145,24 @@ const DYNAMIC_MESSAGES = {
     d?.customer_name
       ? `Nomor WhatsApp ini sudah terdaftar atas nama ${d.customer_name}. Nama tidak perlu diisi.`
       : "Nomor WhatsApp ini sudah terdaftar sebagai klien. Nama tidak perlu diisi.",
+  CHECKLIST_LIMIT_REACHED: (d) =>
+    `Batas ${d?.limit ? `${d.limit} ` : ""}template checklist${
+      d?.plan === "FREE" ? " akun gratis" : ""
+    } sudah tercapai. Hapus template yang tidak dipakai${
+      d?.plan === "FREE" ? ", atau upgrade ke Pro" : ""
+    }.`,
+  ADDITIONAL_COST_LIMIT_REACHED: (d) =>
+    `Batas ${d?.limit ? `${d.limit} ` : ""}jenis biaya tambahan${
+      d?.plan === "FREE" ? " akun gratis" : ""
+    } sudah tercapai. Hapus jenis biaya yang tidak dipakai${
+      d?.plan === "FREE" ? ", atau upgrade ke Pro" : ""
+    }.`,
+  MODAL_LIMIT_REACHED: (d) =>
+    `Batas ${d?.limit ? `${d.limit} ` : ""}template modal${
+      d?.plan === "FREE" ? " akun gratis" : ""
+    } sudah tercapai. Hapus template modal yang tidak dipakai${
+      d?.plan === "FREE" ? ", atau upgrade ke Pro" : ""
+    }.`,
 };
 
 // details hanya dipakai oleh pesan dinamis di atas.

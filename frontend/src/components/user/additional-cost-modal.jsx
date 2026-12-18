@@ -63,7 +63,7 @@ export default function AdditionalCostModal({ open, onClose, item }) {
             required: true,
             validate: maxLen(100),
             hint: isEdit
-              ? "Nama di booking lama ikut berubah. Harga per booking tetap."
+              ? "Nama baru digunakan untuk booking baru, booking lama tetap menggunakan nama sebelumnya"
               : "Harganya diisi per booking, bukan di sini",
           },
         ]}

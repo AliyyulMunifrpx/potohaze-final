@@ -11,13 +11,15 @@ import EditableField, { INPUT_CLASS } from "../editable-field.jsx";
 import Button from "../button.jsx";
 import notify from "../../lib/notify.js";
 import { normalizeApiError } from "../../lib/api/errors.js";
-import { formatDate, formatRupiah } from "../../lib/format.js";
+import { formatDate, formatRupiah, whatsappUrl } from "../../lib/format.js";
 import {
   useCustomer,
   useUpdateCustomer,
   useDeleteCustomer,
 } from "../../features/user/customer/hooks.js";
 import { useMe } from "../../features/auth/hooks.js";
+import { FaWhatsapp } from "react-icons/fa";
+import { useRenderCustomerChatTemplate } from "../../features/user/chat-template/hooks.js";
 
 // optional: true -> kalau kosong, tampil sebagai tautan "+ Tambah ..."
 // multiline: true -> textarea dan selebar penuh
@@ -57,19 +59,14 @@ function SectionTitle({ children }) {
   return <h3 className="font-medium">{children}</h3>;
 }
 
-function getErrorCode(error) {
-  return (
-    error?.response?.data?.error?.code ??
-    error?.response?.data?.code ??
-    error?.response?.data?.error_code ??
-    error?.code
-  );
-}
-
-export default function CustomerDetailModal({ open, onClose, customerId }) {
+export default function CustomerDetailModal({
+  open,
+  onClose,
+  customerId,
+  chatId,
+}) {
   const { data: user } = useMe();
   const timezone = user?.timezone ?? "Asia/Jakarta";
-
   const {
     data: customer,
     isLoading,
@@ -77,7 +74,6 @@ export default function CustomerDetailModal({ open, onClose, customerId }) {
     error,
     refetch,
   } = useCustomer(open ? customerId : null);
-
   const updateMutation = useUpdateCustomer();
   const deleteMutation = useDeleteCustomer();
 
@@ -103,6 +99,12 @@ export default function CustomerDetailModal({ open, onClose, customerId }) {
   }, [error, open]);
 
   const stats = customer?.stats;
+
+  // Tombol tagih hanya aktif kalau total tagihan > 0.
+  // Number() dipakai karena API bisa mengirim nominal sebagai string.
+  // Kalau mau cek sisa tagihan saja, ganti jadi:
+  // Number(stats?.total_billed ?? 0) - Number(stats?.total_paid ?? 0) > 0
+  const canCollect = Number(stats?.total_billed ?? 0) > 0;
 
   const dirtyKeys = customer
     ? EDITABLE_FIELDS.map((f) => f.key).filter(
@@ -201,27 +203,59 @@ export default function CustomerDetailModal({ open, onClose, customerId }) {
     if (!customer) return;
 
     try {
-      await deleteMutation.mutateAsync({
-        id: customer.id,
-        force,
-      });
+      await deleteMutation.mutateAsync({ id: customer.id, force });
 
       setConfirmDelete(false);
       setConfirmForceDelete(false);
       notify.success("Klien berhasil dihapus.");
       onClose?.();
     } catch (error) {
-      if (!force && getErrorCode(error) === "CUSTOMER_HAS_BOOKINGS") {
+      const apiError = normalizeApiError(error);
+
+      if (!force && apiError.code === "CUSTOMER_HAS_BOOKINGS") {
         setConfirmDelete(false);
         setConfirmForceDelete(true);
         return;
       }
 
-      const apiError = normalizeApiError(error);
       notify.error(apiError.message);
     }
   };
+  // Request render hanya jalan kalau ada tagihan (canCollect).
+  // Kalau tidak, id dikirim null supaya query tidak aktif.
+  const renderChat = useRenderCustomerChatTemplate(
+    canCollect ? customerId : null,
+    canCollect ? chatId : null,
+  );
+  // isFetching (bukan isPending): query yang nonaktif tetap berstatus pending
+  const preparing = canCollect && renderChat.isFetching;
 
+  const handleCollect = () => {
+    if (!customer || !canCollect || preparing) return;
+
+    const phone = whatsappUrl(customer.whatsapp);
+    if (!phone) {
+      notify.error("Nomor WhatsApp klien belum diisi.");
+      return;
+    }
+    if (!chatId) {
+      notify.error("Template chat penagihan belum dipilih.");
+      return;
+    }
+
+    // GET: teksnya sudah dirender oleh hook di atas
+    const text = renderChat.data?.text;
+    if (!text) {
+      notify.error("Isi template chat kosong.");
+      return;
+    }
+
+    window.open(
+      `https://wa.me/${phone}?text=${encodeURIComponent(text)}`,
+      "_blank",
+      "noopener,noreferrer",
+    );
+  };
   const columns = [
     {
       header: "Tanggal",
@@ -356,8 +390,17 @@ export default function CustomerDetailModal({ open, onClose, customerId }) {
 
               {/* Statistik */}
               <div className="flex flex-col gap-2">
-                <SectionTitle>Ringkasan Booking</SectionTitle>
-
+                <div className="flex items-center justify-between gap-2">
+                  <SectionTitle>Ringkasan Booking</SectionTitle>
+                  <Button
+                    type="button"
+                    label={preparing ? "Menyiapkan..." : "Tagih hutang"}
+                    disabled={
+                      preparing || !customer.whatsapp || !chatId || !canCollect
+                    }
+                    onClick={handleCollect}
+                  />
+                </div>
                 <div className="grid grid-cols-1 gap-2 lg:grid-cols-2">
                   <MetricCard
                     primary

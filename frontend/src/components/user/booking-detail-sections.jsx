@@ -2,7 +2,12 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { IoCheckmarkCircle, IoEllipseOutline } from "react-icons/io5";
+import {
+  IoCheckmarkCircle,
+  IoChevronDown,
+  IoChevronUp,
+  IoEllipseOutline,
+} from "react-icons/io5";
 import DataTable from "../data-table.jsx";
 import QueryState from "../query-state.jsx";
 import UniversalTag from "../tag.jsx";
@@ -27,6 +32,10 @@ import {
   useDeleteBookingChecklistItem,
   useUpdateBookingChecklistItem,
 } from "../../features/user/booking/checklist/hooks.js";
+import {
+  useDeleteWorkflowStep,
+  useReorderWorkflowSteps,
+} from "../../features/user/booking/workflow/hooks.js";
 
 const PAYMENT_TYPE = { DP: "DP", INSTALLMENT: "Cicilan" };
 
@@ -544,6 +553,8 @@ export function ChecklistSection({ bookingId, timezone }) {
 }
 
 /* ----------------------------- Progres workflow ----------------------------- */
+const ICON_BUTTON =
+  "rounded-full bg-surface p-2 enabled:cursor-pointer disabled:cursor-not-allowed disabled:opacity-40";
 
 // Selesai = finish_at terisi. Selain itu dilihat dari deadline (per tanggal
 // di zona waktu user, bukan per jam).
@@ -561,10 +572,50 @@ function stageStatus(row, todayKey, timezone) {
 export function WorkflowSection({ bookingId, timezone }) {
   const { data, isLoading, isFetching, refetch } =
     useBookingWorkflows(bookingId);
+  const reorderMutation = useReorderWorkflowSteps();
+  const deleteMutation = useDeleteWorkflowStep();
+
   const [selectedId, setSelectedId] = useState(null);
+  const [adding, setAdding] = useState(false);
+  const [renamingStep, setRenamingStep] = useState(null);
+  const [deletingStep, setDeletingStep] = useState(null);
 
   const todayKey = dateKey(new Date().toISOString(), timezone);
   const finished = data ? data.filter((row) => row.finish_at).length : 0;
+
+  const handleMove = async (index, direction) => {
+    const steps = data ?? [];
+    const target = index + direction;
+    if (target < 0 || target >= steps.length) return;
+
+    // Server minta SEMUA id dalam urutan baru
+    const ids = steps.map((row) => row.id);
+    [ids[index], ids[target]] = [ids[target], ids[index]];
+
+    try {
+      await reorderMutation.mutateAsync({ bookingId, ids });
+    } catch (error) {
+      const apiError = normalizeApiError(error);
+      notify.error(apiError.message);
+    }
+  };
+
+  const handleDelete = async () => {
+    if (!deletingStep) return;
+
+    try {
+      await deleteMutation.mutateAsync({
+        bookingId,
+        stepId: deletingStep.id,
+      });
+
+      setDeletingStep(null);
+      notify.success("Tahap berhasil dihapus.");
+    } catch (error) {
+      const apiError = normalizeApiError(error);
+      notify.error(apiError.message);
+    }
+  };
 
   const columns = [
     {
@@ -577,7 +628,13 @@ export function WorkflowSection({ bookingId, timezone }) {
       header: "Tahap",
       align: "left",
       primary: true, // judul card di mobile
-      render: (row) => row.workflow.name,
+      // row.workflow null untuk tahap custom, jadi pakai row.name
+      render: (row) => (
+        <span className="flex flex-wrap items-center gap-2">
+          {row.name}
+          {row.is_custom && <UniversalTag info>Custom</UniversalTag>}
+        </span>
+      ),
     },
     {
       header: "Deadline",
@@ -599,48 +656,134 @@ export function WorkflowSection({ bookingId, timezone }) {
     {
       header: "Aksi",
       actions: true,
-      render: (row) => (
-        <Button secondary label="Atur" onClick={() => setSelectedId(row.id)} />
+      render: (row, i) => (
+        <span className="flex flex-wrap items-center justify-end gap-2">
+          <button
+            type="button"
+            aria-label="Naikkan tahap"
+            disabled={reorderMutation.isPending || i === 0}
+            onClick={() => handleMove(i, -1)}
+            className={ICON_BUTTON}
+          >
+            <IoChevronUp className="text-lg" />
+          </button>
+          <button
+            type="button"
+            aria-label="Turunkan tahap"
+            disabled={
+              reorderMutation.isPending || i === (data?.length ?? 0) - 1
+            }
+            onClick={() => handleMove(i, 1)}
+            className={ICON_BUTTON}
+          >
+            <IoChevronDown className="text-lg" />
+          </button>
+          <Button
+            secondary
+            label="Atur"
+            onClick={() => setSelectedId(row.id)}
+          />
+          <button
+            type="button"
+            onClick={() => setRenamingStep(row)}
+            className="cursor-pointer text-sm text-accent hover:underline"
+          >
+            Nama
+          </button>
+          <button
+            type="button"
+            onClick={() => setDeletingStep(row)}
+            className="cursor-pointer text-sm text-destructive hover:underline"
+          >
+            Hapus
+          </button>
+        </span>
       ),
     },
   ];
 
   return (
-    <section className="flex flex-col gap-2">
-      <SectionHeader
-        title="Progres Workflow"
-        meta={data ? `${finished}/${data.length} selesai` : undefined}
-      />
+    <>
+      <section className="flex flex-col gap-2">
+        <div className="flex items-center justify-between gap-3">
+          <h3 className="font-medium">Progres Workflow</h3>
 
-      <QueryState
-        isLoading={isLoading}
-        data={data}
-        onRetry={refetch}
-        retrying={isFetching}
-        message="Data workflow tidak bisa dimuat."
-        skeleton={<SectionSkeleton />}
-      >
-        {(data) =>
-          data.length === 0 ? (
-            <Empty>Booking ini belum punya tahap workflow.</Empty>
-          ) : (
-            <DataTable
-              accentHeader
-              columns={columns}
-              data={data}
-              rowKey={(row) => row.id}
+          <div className="flex items-center gap-3">
+            {data && (
+              <span className="text-xs text-secondary/60">
+                {finished}/{data.length} selesai
+              </span>
+            )}
+            <Button
+              type="button"
+              className="py-2"
+              label="+ Tambah"
+              onClick={() => setAdding(true)}
             />
-          )
-        }
-      </QueryState>
+          </div>
+        </div>
 
-      <BookingWorkflowModal
-        open={selectedId !== null}
-        onClose={() => setSelectedId(null)}
+        <QueryState
+          isLoading={isLoading}
+          data={data}
+          onRetry={refetch}
+          retrying={isFetching}
+          message="Data workflow tidak bisa dimuat."
+          skeleton={<SectionSkeleton />}
+        >
+          {(data) =>
+            data.length === 0 ? (
+              <Empty>Booking ini belum punya tahap workflow.</Empty>
+            ) : (
+              <DataTable
+                accentHeader
+                columns={columns}
+                data={data}
+                rowKey={(row) => row.id}
+              />
+            )
+          }
+        </QueryState>
+
+        <BookingWorkflowModal
+          open={selectedId !== null}
+          onClose={() => setSelectedId(null)}
+          bookingId={bookingId}
+          stage={data?.find((row) => row.id === selectedId) ?? null}
+          stages={data}
+          timezone={timezone}
+        />
+      </section>
+
+      <BookingAddItemModal
+        kind="workflow"
+        open={adding}
+        onClose={() => setAdding(false)}
         bookingId={bookingId}
-        stage={data?.find((row) => row.id === selectedId) ?? null}
         timezone={timezone}
       />
-    </section>
+
+      <BookingEditItemModal
+        kind="workflow"
+        open={Boolean(renamingStep)}
+        onClose={() => setRenamingStep(null)}
+        bookingId={bookingId}
+        item={renamingStep}
+      />
+
+      <ConfirmModal
+        open={Boolean(deletingStep)}
+        onClose={() => setDeletingStep(null)}
+        title="Hapus tahap?"
+        message={`Tahap ${deletingStep?.name ?? ""} dihapus dari booking ini saja${
+          deletingStep?.is_custom
+            ? "."
+            : " dan tidak bisa dikembalikan (bisa ditambahkan lagi sebagai tahap custom)."
+        } Status booking bisa ikut berubah kalau semua tahap yang tersisa sudah selesai.`}
+        confirmLabel="Hapus"
+        busyLabel="Menghapus..."
+        onConfirm={handleDelete}
+      />
+    </>
   );
 }

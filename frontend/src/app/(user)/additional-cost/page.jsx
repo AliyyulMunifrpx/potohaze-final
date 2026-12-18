@@ -119,7 +119,7 @@ export default function AdditionalCostPage() {
         open={remove.open}
         onClose={() => setRemove((r) => ({ ...r, open: false }))}
         title="Hapus Biaya Tambahan"
-        message={`Hapus "${remove.item?.name ?? ""}"? Biaya yang masih dipakai booking tidak bisa dihapus.`}
+        message={`Yakin ingin menghapus "${remove.item?.name ?? ""}"? `}
         confirmLabel="Hapus"
         busyLabel="Menghapus..."
         onConfirm={handleDelete}

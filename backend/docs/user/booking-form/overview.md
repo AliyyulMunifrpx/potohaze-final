@@ -23,7 +23,7 @@ Form publik hidup hanya kalau semuanya benar: form ada, `is_enabled`, akun `is_a
 
 - Dinamis, dicek tiap request (seperti compro): PRO habis = form mati, PRO lagi = hidup lagi. Semua paket disembunyikan/dinonaktifkan/dihapus = form mati, ada paket publik lagi = hidup lagi.
 - Mengaktifkan form butuh trial/PRO (403 `PRO_REQUIRED`), slug akun (400 `PUBLIC_SLUG_REQUIRED`), dan minimal 1 paket publik (400 `NO_PUBLIC_PACKAGE`). Akun free boleh menyiapkan form (nonaktif).
-- Kotak masuk (list, detail, tolak) tetap bisa dipakai setelah downgrade. Terima tetap memakai kuota booking plan biasa (free: 3 booking).
+- Kotak masuk (list, detail, tolak) tetap bisa dipakai setelah downgrade. Terima tetap memakai kuota booking plan biasa (free: 5 booking).
 
 ## Paket, form, dan compro digabung
 
@@ -37,15 +37,15 @@ Tidak ada halaman publik yang hanya berisi paket. Paket selalu tampil bersama fo
 
 ## Anti-spam (berlapis)
 
-| Lapis | Aturan | Hasil |
-|---|---|---|
-| Cloudflare Turnstile | token wajib di body POST | 400 `CAPTCHA_FAILED` |
-| Batas per IP | POST 5/jam, GET 120/menit | 429 `TOO_MANY_REQUESTS` + header `Retry-After` |
-| Kolom jebakan `website` | harus kosong | terisi = sukses palsu, tidak disimpan |
-| Antrean penuh | maks 100 menunggu per akun | 429 `FORM_FULL` |
-| Batas per jam per akun | maks 30 permintaan masuk/jam | 429 `TOO_MANY_REQUESTS` |
-| Per nomor WA | maks 3 menunggu per akun | 429 `REQUEST_LIMIT_REACHED` |
-| Kirim ganda | WA + paket + jadwal sama, masih menunggu | sukses tanpa baris baru |
+| Lapis                   | Aturan                                   | Hasil                                          |
+| ----------------------- | ---------------------------------------- | ---------------------------------------------- |
+| Cloudflare Turnstile    | token wajib di body POST                 | 400 `CAPTCHA_FAILED`                           |
+| Batas per IP            | POST 5/jam, GET 120/menit                | 429 `TOO_MANY_REQUESTS` + header `Retry-After` |
+| Kolom jebakan `website` | harus kosong                             | terisi = sukses palsu, tidak disimpan          |
+| Antrean penuh           | maks 100 menunggu per akun               | 429 `FORM_FULL`                                |
+| Batas per jam per akun  | maks 30 permintaan masuk/jam             | 429 `TOO_MANY_REQUESTS`                        |
+| Per nomor WA            | maks 5 menunggu per akun                 | 429 `REQUEST_LIMIT_REACHED`                    |
+| Kirim ganda             | WA + paket + jadwal sama, masih menunggu | sukses tanpa baris baru                        |
 
 Batas per IP disimpan di memori proses (per instance) dan butuh `app.set("trust proxy", 1)`. Batas per akun ada di DB.
 

@@ -62,15 +62,8 @@ async function remove(user, params) {
   });
   if (!existing) throw new ResponseError(404, "ADDITIONAL_COST_NOT_FOUND");
 
-  const used = await prisma.additionalCostBooking.count({
-    where: { additional_cost_id: req.id },
-  });
-  if (used > 0) {
-    throw new ResponseError(409, "ADDITIONAL_COST_IN_USE", {
-      used_in_bookings: used,
-    });
-  }
-
+  // Boleh dihapus walau dipakai booking: baris di booking tetap utuh (nama + harga sudah disalin), cuma
+  // `additional_cost_id`-nya jadi null (FK onDelete: SetNull) dan baris itu berstatus custom.
   await prisma.additionalCost.delete({ where: { id: req.id } });
 }
 

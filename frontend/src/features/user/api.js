@@ -5,7 +5,7 @@ import api from "../../lib/api/client.js"; // sesuaikan: samakan dengan import d
 // cukup ubah di sini.
 
 // Nama field multipart untuk foto. Tebakan: nama resource.
-const AVATAR_FIELD = "avatar";
+const AVATAR_FIELD = "file";
 
 // PATCH /users/me. payload: { name?, timezone? }. Email dan password ditolak 400.
 export async function updateMe(payload) {

@@ -13,18 +13,25 @@ import {
   nowLocal,
   zoneLabel,
 } from "../../lib/datetime.js";
-import { useUpdateBookingWorkflow } from "../../features/user/booking/hooks.js";
+import { useUpdateWorkflowStep } from "../../features/user/booking/workflow/hooks.js";
 import ConfirmModal from "../confirm-modal.jsx";
 
 const toLocal = (iso, timeZone) => (iso ? isoToZonedLocal(iso, timeZone) : "");
 
 /*
-  stage = satu item dari GET /bookings/:id/workflows:
-  { id, deadline, finish_at, workflow: { id, name, order } }
+  stage  = satu item dari GET /bookings/:id/workflows:
+           { id, name, order, is_custom, deadline, finish_at, workflow: { id, name, order } | null }
+           (workflow null untuk tahap custom, jadi nama selalu dari `name`, urutan dari `order`)
+  stages = semua tahap booking itu (untuk memberi tahu tahap sebelumnya yang ikut selesai)
 
   Hanya field yang berubah yang dikirim (PATCH minimal satu field):
     - deadline:  ISO UTC, atau null untuk mengosongkan
     - finish_at: ISO UTC = selesai, null = batal selesai
+
+  Menandai satu tahap selesai padahal tahap sebelumnya belum selesai: server yang
+  menyelesaikan tahap sebelumnya itu (satu transaksi, waktu selesai = waktu server) dan
+  mengembalikannya di `skipped`. Jadi cukup satu PATCH untuk tahap yang dipilih.
+  Ganti nama tahap ada di modal tersendiri (BookingEditItemModal kind="workflow").
 */
 export default function BookingWorkflowModal({
   open,
@@ -34,7 +41,7 @@ export default function BookingWorkflowModal({
   stages,
   timezone,
 }) {
-  const updateMutation = useUpdateBookingWorkflow();
+  const updateMutation = useUpdateWorkflowStep();
 
   const [deadline, setDeadline] = useState("");
   const [done, setDone] = useState(false);
@@ -46,11 +53,12 @@ export default function BookingWorkflowModal({
   const originalDone = Boolean(stage?.finish_at);
   const [pendingPayload, setPendingPayload] = useState(null);
 
+  // Tahap sebelumnya yang belum selesai menurut urutan DI BOOKING INI (termasuk tahap custom),
+  // bukan urutan template. Hanya untuk konfirmasi, server yang menyelesaikannya.
   const skippedStages = (stages ?? [])
-    .filter(
-      (s) => stage && s.workflow.order < stage.workflow.order && !s.finish_at,
-    )
-    .sort((a, b) => a.workflow.order - b.workflow.order);
+    .filter((s) => stage && s.order < stage.order && !s.finish_at)
+    .sort((a, b) => a.order - b.order);
+
   useEffect(() => {
     if (!open || !stage) return;
 
@@ -88,29 +96,23 @@ export default function BookingWorkflowModal({
   };
   const hasChanges =
     Object.keys(buildPayload()).length > 0 || (done && !finishAt);
-  const save = async (payload, skipped = []) => {
+
+  const save = async (payload) => {
     setSaving(true);
 
     try {
-      // Berurutan (bukan Promise.all) dan tahap terpilih paling akhir,
-      // supaya status booking dihitung backend dengan benar.
-      for (const s of skipped) {
-        await updateMutation.mutateAsync({
-          bookingId,
-          workflowBookingId: s.id,
-          payload: { finish_at: payload.finish_at },
-        });
-      }
-
-      await updateMutation.mutateAsync({
+      const result = await updateMutation.mutateAsync({
         bookingId,
-        workflowBookingId: stage.id,
-        payload,
+        stepId: stage.id,
+        body: payload,
       });
+
+      // Tahap sebelumnya yang ikut diselesaikan server (lompat tahap)
+      const skipped = result?.skipped ?? [];
 
       notify.success(
         skipped.length > 0
-          ? "Tahap ditandai selesai, termasuk tahap sebelumnya."
+          ? `Tahap ditandai selesai, termasuk ${skipped.length} tahap sebelumnya.`
           : "Tahap berhasil diperbarui.",
       );
       setPendingPayload(null);
@@ -135,8 +137,9 @@ export default function BookingWorkflowModal({
     const payload = buildPayload(forceDone);
     if (Object.keys(payload).length === 0) return;
 
-    // Menandai selesai + ada tahap sebelumnya yang dilompati -> konfirmasi dulu
-    if (payload.finish_at && skippedStages.length > 0) {
+    // Lompat tahap hanya terjadi saat tahap BARU ditandai selesai. Mengubah waktu tahap
+    // yang sudah selesai tidak menyentuh tahap lain, jadi tidak perlu konfirmasi.
+    if (!originalDone && payload.finish_at && skippedStages.length > 0) {
       setPendingPayload(payload);
       return;
     }
@@ -149,7 +152,7 @@ export default function BookingWorkflowModal({
       <ResponsiveModal
         open={open}
         onClose={onClose}
-        title={stage ? `Atur Tahap: ${stage.workflow.name}` : "Atur Tahap"}
+        title={stage ? `Atur Tahap: ${stage.name}` : "Atur Tahap"}
       >
         <div className="flex flex-col gap-4">
           <label className="flex w-fit cursor-pointer items-center gap-2 text-sm">
@@ -218,12 +221,12 @@ export default function BookingWorkflowModal({
         open={pendingPayload !== null}
         onClose={() => setPendingPayload(null)}
         title="Ada tahap yang dilewati"
-        message={`Tahap sebelumnya yang Anda lewati akan ditandai selesai: ${skippedStages
-          .map((s) => s.workflow.name)
+        message={`Tahap sebelumnya yang Anda lewati akan ikut ditandai selesai sekarang: ${skippedStages
+          .map((s) => s.name)
           .join(", ")}.`}
         confirmLabel="Lanjutkan"
         busyLabel="Menyimpan..."
-        onConfirm={() => save(pendingPayload, skippedStages)}
+        onConfirm={() => save(pendingPayload)}
       />
     </>
   );

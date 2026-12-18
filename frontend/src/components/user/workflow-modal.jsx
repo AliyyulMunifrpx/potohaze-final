@@ -33,11 +33,11 @@ export default function WorkflowModal({ open, onClose, item }) {
           name,
         });
 
-        notify.success("Tahap workflow diperbarui");
+        notify.success("Tahap alur kerja diperbarui");
       } else {
         await createWorkflow(name);
 
-        notify.success("Tahap workflow ditambahkan");
+        notify.success("Tahap alur kerja ditambahkan");
       }
 
       onClose();
@@ -51,7 +51,7 @@ export default function WorkflowModal({ open, onClose, item }) {
     <ResponsiveModal
       open={open}
       onClose={onClose}
-      title={isEdit ? "Ubah Tahap Workflow" : "Tahap Workflow Baru"}
+      title={isEdit ? "Ubah Tahap alur kerja" : "Tahap alur kerja Baru"}
       size="sm"
     >
       <Form
@@ -72,7 +72,7 @@ export default function WorkflowModal({ open, onClose, item }) {
             validate: maxLen(100),
             hint: isEdit
               ? "Mengubah nama tidak mengubah progres booking"
-              : "Tahap baru otomatis ditambahkan ke semua booking yang sudah ada",
+              : "Tahap baru otomatis ditambahkan ke semua booking yang sudah ada kecuali yang sudah selesai atau dibatalkna",
           },
         ]}
       />

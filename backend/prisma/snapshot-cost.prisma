@@ -1,0 +1,20 @@
+// Snapshot nama biaya tambahan: template (additionalCost) boleh dihapus walau dipakai booking.
+// Prasyarat: fitur biaya custom (custom-cost-feature) sudah terpasang. Ubah model `additionalCostBooking` jadi begini
+// (hanya baris bertanda <-- yang berubah):
+
+// MIGRASI: jalankan `npx prisma migrate dev --create-only --name cost_name_snapshot`, lalu EDIT file SQL yang dibuat:
+// letakkan tiga perintah di bawah SEBELUM `ALTER COLUMN "name" SET NOT NULL` (urutannya penting: tanpa backfill,
+// SET NOT NULL gagal karena baris dari template masih bernama NULL). Setelah itu `npx prisma migrate dev`.
+//
+//   -- 1. isi nama baris lama dari template-nya
+//   UPDATE "additionalCostBooking" b SET "name" = c."name"
+//     FROM "additionalCost" c
+//     WHERE b."additional_cost_id" = c."id" AND b."name" IS NULL;
+//
+//   -- 2. CHECK lama ("tepat salah satu: template ATAU nama") tidak berlaku lagi: sekarang baris template juga punya nama
+//   ALTER TABLE "additionalCostBooking" DROP CONSTRAINT IF EXISTS "additionalCostBooking_exactly_one_kind";
+//
+//   -- 3. (otomatis dari Prisma) ... ALTER COLUMN "name" SET NOT NULL, dan FK diganti jadi ON DELETE SET NULL
+//
+// Cek sesudahnya (harus 0 baris):  SELECT count(*) FROM "additionalCostBooking" WHERE "name" IS NULL OR btrim("name") = '';
+// Sesuaikan nama tabel kalau memakai @@map.

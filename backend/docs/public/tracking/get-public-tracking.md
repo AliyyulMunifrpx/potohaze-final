@@ -62,7 +62,7 @@
 }
 ```
 
-- `steps` urut sesuai urutan workflow. `status`: `DONE` | `IN_PROGRESS` | `PENDING`.
+- `steps`: tahap **booking itu sendiri**, urut sesuai urutan di booking itu. Bisa berisi tahap custom, tidak berisi tahap template yang dihapus dari booking itu, dan `name` memakai nama khusus booking kalau tahap diganti namanya. `status`: `DONE` | `IN_PROGRESS` | `PENDING`. `progress` dihitung dari daftar yang sama (tahap custom ikut dihitung).
 - `business.logo_url` dan `business.whatsapp`: logo dan nomor WhatsApp **studio** (diisi fotografer di [`/business`](../../business/overview.md)), `null` kalau belum diisi. Pakai untuk tombol "Hubungi studio". Ini nomor fotografer, bukan nomor klien.
 - `compro_slug` = slug akun fotografer (sama dengan slug compro dan form booking), terisi hanya kalau compro-nya benar-benar tayang di `/api/public/company-profiles/:slug` (sudah publish dan nggak terkunci template PRO), supaya tautannya nggak berujung 404. Selain itu `null`.
 - `business.timezone`: zona waktu fotografer (IANA). Pakai untuk menampilkan jam sesi dan batas waktu memilih foto.

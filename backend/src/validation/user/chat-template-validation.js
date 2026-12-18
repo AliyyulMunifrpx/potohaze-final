@@ -42,3 +42,13 @@ export const renderChatValidation = Joi.object({
     .max(64)
     .custom((v, helpers) => canonicalTimeZone(v) ?? helpers.error("any.invalid")),
 });
+
+// Render klien: id klien (uuid) + template. ?tz= sama seperti render booking.
+export const renderCustomerChatValidation = Joi.object({
+  id,
+  template_id: id,
+  tz: Joi.string()
+    .trim()
+    .max(64)
+    .custom((v, helpers) => canonicalTimeZone(v) ?? helpers.error("any.invalid")),
+});

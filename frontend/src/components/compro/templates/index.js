@@ -2,6 +2,7 @@
 // Daftar komponen tampilan per template, dipilih lewat `template.key` dari API publik.
 // Template baru: bikin komponennya (menerima { content, assets }), lalu daftarkan key-nya di sini.
 
+import FotograferProfile from "./bandw-profile.jsx";
 import BentoProfile from "./bento-profile.jsx";
 import BrutalProfile from "./brutal-profile.jsx";
 import GlassProfile from "./glassmorph.jsx";
@@ -22,4 +23,5 @@ export const COMPRO_TEMPLATES = {
   sinema_editorial: SinemaEditorialProfile,
   wireframe: WireframeProfile,
   kinetik: KinetikProfile,
+  bandw: FotograferProfile,
 };

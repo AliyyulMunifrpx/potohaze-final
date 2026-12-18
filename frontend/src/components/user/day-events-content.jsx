@@ -8,6 +8,8 @@
 // Satu task = satu booking di hari itu; sesi dan deadline-nya jadi baris tag.
 
 import Link from "next/link.js";
+import UniversalTag from "./../tag";
+
 import {
   dateKey,
   formatBookingStatus,
@@ -93,10 +95,14 @@ export default function DayEventsContent({ tasks = [], timeZone }) {
                         {eventTime(event, timeZone)}
                       </span>
                     </div>
+
                     {event.done && (
-                      <span className="shrink-0 text-xs text-secondary/60">
-                        ✓ Selesai
-                      </span>
+                      <UniversalTag
+                        success
+                        className="shrink-0 text-xs text-secondary/60"
+                      >
+                        Selesai
+                      </UniversalTag>
                     )}
                   </li>
                 ))}

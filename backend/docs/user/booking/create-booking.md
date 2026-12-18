@@ -4,32 +4,33 @@
 
 Auth: cookie. Semua akun boleh, tapi jumlah booking aktif dibatasi menurut plan (lihat [kuota plan](../plan/quota.md)).
 
-Bikin booking baru. Harga paket di-snapshot, `total_price` dihitung server, workflow dan checklist template user otomatis dibuatkan, dan data klien disimpan / dipakai ulang di daftar klien (dalam satu transaksi).
+Bikin booking baru. Harga paket di-snapshot, `total_price` dihitung server, workflow dan checklist template user otomatis dibuatkan (checklist bisa ditambah item custom, lihat [Checklist saat membuat booking](#checklist-saat-membuat-booking)), dan data klien disimpan / dipakai ulang di daftar klien (dalam satu transaksi).
 
 ## Request
 
 Body (JSON):
 
-| Field                  | Tipe     | Wajib         | Aturan                                                                                                                                                                                             |
-| ---------------------- | -------- | ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `customer_id`          | uuid     | lihat catatan | klien yang sudah ada (milik user)                                                                                                                                                                  |
-| `name`                 | string   | lihat catatan | max 100. Hanya untuk klien baru; `""` / `null` dianggap tidak dikirim                                                                                                                              |
-| `whatsapp`             | string   | lihat catatan | 8–20 karakter: angka, spasi, `-`, boleh diawali `+`                                                                                                                                                |
-| `client_source`        | string   | lihat catatan | max 100                                                                                                                                                                                            |
-| `status`               | string   | tidak         | default `INQUIRY`                                                                                                                                                                                  |
-| `package_id`           | uuid     | ya            | paket milik user, harus aktif                                                                                                                                                                      |
-| `number_of_people`     | number   | ya            | bilangan bulat ≥ 1                                                                                                                                                                                 |
-| `session_type`         | string   | ya            | max 100                                                                                                                                                                                            |
-| `university_or_agency` | string   | ya            | max 150                                                                                                                                                                                            |
-| `start_at`             | ISO date | ya            | -                                                                                                                                                                                                  |
-| `end_at`               | ISO date | ya            | harus setelah `start_at`                                                                                                                                                                           |
-| `location`             | string   | ya            | max 255                                                                                                                                                                                            |
-| `photographer_name`    | string   | ya            | max 100                                                                                                                                                                                            |
-| `editor_name`          | string   | ya            | max 100                                                                                                                                                                                            |
-| `note`                 | string   | tidak         | max 5000, boleh kosong / null                                                                                                                                                                      |
-| `deadline`             | ISO date | ya            | harus **setelah** `end_at` (sama persis dengan `end_at` ditolak)                                                                                                                                   |
-| `additional_costs`     | array    | tidak         | maks 50, jenis biaya nggak boleh dobel                                                                                                                                                             |
-| `modal_items`          | array    | tidak         | maks 100. **Nggak dikirim** = template modal disalin dengan nominal bawaan. **Dikirim** (termasuk `[]`) = daftar ini yang dipakai. Lihat [Modal saat membuat booking](#modal-saat-membuat-booking) |
+| Field | Tipe | Wajib | Aturan |
+| --- | --- | --- | --- |
+| `customer_id` | uuid | lihat catatan | klien yang sudah ada (milik user) |
+| `name` | string | lihat catatan | max 100. Hanya untuk klien baru; `""` / `null` dianggap tidak dikirim |
+| `whatsapp` | string | lihat catatan | 8–20 karakter: angka, spasi, `-`, boleh diawali `+` |
+| `client_source` | string | lihat catatan | max 100 |
+| `status` | string | tidak | default `INQUIRY` |
+| `package_id` | uuid | ya | paket milik user, harus aktif |
+| `number_of_people` | number | ya | bilangan bulat ≥ 1 |
+| `session_type` | string | ya | max 100 |
+| `university_or_agency` | string | ya | max 150 |
+| `start_at` | ISO date | ya | - |
+| `end_at` | ISO date | ya | harus setelah `start_at` |
+| `location` | string | ya | max 255 |
+| `photographer_name` | string | ya | max 100 |
+| `editor_name` | string | ya | max 100 |
+| `note` | string | tidak | max 5000, boleh kosong / null |
+| `deadline` | ISO date | ya | harus **setelah** `end_at` (sama persis dengan `end_at` ditolak) |
+| `additional_costs` | array | tidak | maks 50. Tiap item: jenis dari master **atau** biaya custom (lihat di bawah). Jenis master nggak boleh dobel, biaya custom boleh banyak |
+| `modal_items` | array | tidak | maks 100. **Nggak dikirim** = template modal disalin dengan nominal bawaan. **Dikirim** (termasuk `[]`) = daftar ini yang dipakai. Lihat [Modal saat membuat booking](#modal-saat-membuat-booking) |
+| `checklist_items` | array string | tidak | maks 100, tiap judul 1–150 karakter. Item **tambahan** di atas template checklist; template **selalu ikut penuh**. Nggak dikirim atau `[]` = hanya template. Lihat [Checklist saat membuat booking](#checklist-saat-membuat-booking) |
 
 **Data klien: pilih salah satu.**
 
@@ -40,7 +41,12 @@ Body (JSON):
 
 Booking menyimpan **salinan** nama, WA, dan asal klien, jadi mengubah data klien nggak mengubah booking lama. Lihat [customer](../customer/overview.md).
 
-Item `additional_costs`: `{ "additional_cost_id": uuid, "price": number, "note": string? }`
+Item `additional_costs`, **tepat salah satu** dari dua bentuk:
+
+- Dari master: `{ "additional_cost_id": uuid, "price": number, "note": string? }`. Nama jenis **disalin ke booking** saat dibuat (mengganti nama / menghapus jenis nanti nggak mengubah booking ini)
+- Custom (khusus booking ini, nggak masuk master): `{ "name": string, "price": number, "note": string? }`. `name` 1–100 karakter. Boleh lebih dari satu, nama yang sama juga boleh. **Hanya untuk trial / PRO** (`403 PRO_REQUIRED` untuk akun free).
+
+Mengirim `additional_cost_id` dan `name` sekaligus, atau keduanya kosong, ditolak 400.
 
 ```json
 {
@@ -58,10 +64,7 @@ Item `additional_costs`: `{ "additional_cost_id": uuid, "price": number, "note":
   "editor_name": "Rina",
   "deadline": "2026-12-20T00:00:00Z",
   "additional_costs": [
-    {
-      "additional_cost_id": "5e4d3c2b-1a0f-4e9d-8c7b-6a5f4e3d2c1b",
-      "price": 50000
-    }
+    { "additional_cost_id": "5e4d3c2b-1a0f-4e9d-8c7b-6a5f4e3d2c1b", "price": 50000 }
   ]
 }
 ```
@@ -70,11 +73,11 @@ Item `additional_costs`: `{ "additional_cost_id": uuid, "price": number, "note":
 
 `modal_items` opsional. Item: `{ "name": string (1–150), "amount": integer (0 – 500.000.000) }`, keduanya wajib.
 
-| Yang dikirim        | Hasil                                                                                                                            |
-| ------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| Field **nggak ada** | Template modal ([modal](../modal/overview.md)) disalin apa adanya, nominal bawaan                                                |
-| `[]`                | Booking tanpa modal (template **tidak** disalin)                                                                                 |
-| Daftar item         | Daftar itu **menggantikan** salinan template. Item yang nggak dikirim = nggak masuk booking. Urutan disimpan sesuai urutan kirim |
+| Yang dikirim | Hasil |
+| --- | --- |
+| Field **nggak ada** | Template modal ([modal](../modal/overview.md)) disalin apa adanya, nominal bawaan |
+| `[]` | Booking tanpa modal (template **tidak** disalin) |
+| Daftar item | Daftar itu **menggantikan** salinan template. Item yang nggak dikirim = nggak masuk booking. Urutan disimpan sesuai urutan kirim |
 
 Aturan:
 
@@ -84,29 +87,51 @@ Aturan:
 - Nominal tanpa batas terhadap harga booking; modal lebih besar dari harga membuat `profit` negatif (rugi) dan tetap diterima.
 - **Atomik.** Booking, klien baru (kalau dibuat lewat nomor WA), dan semua item modal dibuat dalam satu transaksi. Kalau ada yang ditolak (termasuk kuota modal), **tidak ada** yang terbentuk: tidak ada booking, klien, maupun modal. Aman di-retry.
 
+## Checklist saat membuat booking
+
+Checklist booking = **semua item template** ([checklist](../checklist/overview.md)) + `checklist_items` (tambahan, opsional). Beda dengan `modal_items`, `checklist_items` **tidak menggantikan** template: item template nggak bisa dibuang saat membuat booking (mau menghapus, pakai `DELETE /api/bookings/:id/checklist/:itemId` setelah booking jadi).
+
+`checklist_items` = array judul: `["Bola pantai", "Payung"]`.
+
+| Yang dikirim | Hasil |
+| --- | --- |
+| Field **nggak ada** atau `[]` | Hanya template, urutan template |
+| Daftar judul | Template, lalu judul-judul itu **setelahnya**, urutan = urutan kirim. Judul di-trim |
+
+Aturan:
+
+- **Kuota plan**: item tambahan sama dengan menambah item custom ke booking. Akun free **tidak boleh** (`403 CHECKLIST_LIMIT_REACHED`, `details: { resource: "booking_checklist_item", limit: 0, plan: "FREE" }`), trial dan PRO tanpa batas. Akun free tetap mendapat seluruh template. Judul tambahan yang kebetulan sama dengan judul template tetap dihitung tambahan (jadi ditolak untuk akun free, dan untuk akun lain jadi item kembar): template sudah ikut otomatis, jangan dikirim lagi.
+- Judul kembar diterima apa adanya (sama seperti `POST /api/bookings/:id/checklist`).
+- Total item (template + tambahan) maks **100**: lebih dari itu `400 CHECKLIST_LIMIT_REACHED` dengan `details: { max: 100 }`.
+- **Atomik.** Booking, klien baru (kalau dibuat lewat nomor WA), checklist, dan modal dibuat dalam satu transaksi. Kalau ada yang ditolak (termasuk kuota checklist atau modal), **tidak ada** yang terbentuk. Aman di-retry.
+
 ## Response sukses
 
 `201 Created` — `{ "data": <Booking detail> }` (lihat [overview](overview.md#objek)).
 
 ## Error
 
-| Status | Code                        | Kapan                                                                                                                                                                       |
-| ------ | --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 400    | pesan validasi              | Field salah / kurang, atau field terlarang (`total_price`, `package_price`, `user_id`) dikirim                                                                              |
-| 404    | `CUSTOMER_NOT_FOUND`        | `customer_id` nggak ada / bukan milik user                                                                                                                                  |
-| 400    | `CUSTOMER_INCOMPLETE`       | Data klien belum lengkap (`details.missing`: `whatsapp` / `source`)                                                                                                         |
-| 404    | `PACKAGE_NOT_FOUND`         | Paket nggak ada / bukan milik user                                                                                                                                          |
-| 400    | `PACKAGE_INACTIVE`          | Paket nonaktif                                                                                                                                                              |
-| 404    | `ADDITIONAL_COST_NOT_FOUND` | Ada `additional_cost_id` yang bukan milik user                                                                                                                              |
-| 400    | `DUPLICATE_ADDITIONAL_COST` | Jenis biaya dobel                                                                                                                                                           |
-| 400    | `TOTAL_PRICE_TOO_LARGE`     | Total melebihi batas                                                                                                                                                        |
-| 400    | `INVALID_DEADLINE`          | `deadline` sama dengan atau sebelum `end_at`. `details: { end_at, deadline }`                                                                                               |
-| 400    | `BOOKING_NAME_FORBIDDEN`    | Nomor WA sudah dimiliki klien tapi `name` dikirim. `details: { customer_id, customer_name }`                                                                                |
-| 400    | `NAME_REQUIRED`             | Nomor WA belum ada di daftar klien dan `name` kosong                                                                                                                        |
-| 403    | `BOOKING_LIMIT_REACHED`     | Akun free sudah punya 3 booking aktif (semua status kecuali `CANCELLED`). `details: { resource: "booking", limit: 3, plan: "FREE" }`                                        |
-| 400    | pesan validasi              | `modal_items` salah: bukan array, > 100 item, `name` kosong / hilang, `amount` hilang / negatif / desimal / > 500.000.000, atau ada field lain                              |
-| 403    | `MODAL_LIMIT_REACHED`       | Akun free mengirim item modal yang namanya **nggak ada di template**. `details: { resource: "booking_modal_item", limit: 0, plan: "FREE" }`. Booking dan klien tidak dibuat |
-| 403    | `CUSTOMER_LIMIT_REACHED`    | Klien baru akan dibuat tapi akun free sudah punya 3 klien. Booking dan klien tidak dibuat                                                                                   |
+| Status | Code | Kapan |
+| --- | --- | --- |
+| 400 | pesan validasi | Field salah / kurang, atau field terlarang (`total_price`, `package_price`, `user_id`) dikirim |
+| 404 | `CUSTOMER_NOT_FOUND` | `customer_id` nggak ada / bukan milik user |
+| 400 | `CUSTOMER_INCOMPLETE` | Data klien belum lengkap (`details.missing`: `whatsapp` / `source`) |
+| 404 | `PACKAGE_NOT_FOUND` | Paket nggak ada / bukan milik user |
+| 400 | `PACKAGE_INACTIVE` | Paket nonaktif |
+| 404 | `ADDITIONAL_COST_NOT_FOUND` | Ada `additional_cost_id` yang bukan milik user / sudah dihapus |
+| 400 | `DUPLICATE_ADDITIONAL_COST` | Jenis biaya dari master dobel |
+| 403 | `PRO_REQUIRED` | Ada biaya custom (`name`) tapi akun bukan trial / PRO aktif. Booking nggak dibuat |
+| 400 | `TOTAL_PRICE_TOO_LARGE` | Total melebihi batas |
+| 400 | `INVALID_DEADLINE` | `deadline` sama dengan atau sebelum `end_at`. `details: { end_at, deadline }` |
+| 400 | `BOOKING_NAME_FORBIDDEN` | Nomor WA sudah dimiliki klien tapi `name` dikirim. `details: { customer_id, customer_name }` |
+| 400 | `NAME_REQUIRED` | Nomor WA belum ada di daftar klien dan `name` kosong |
+| 403 | `BOOKING_LIMIT_REACHED` | Akun free sudah punya 3 booking aktif (semua status kecuali `CANCELLED`). `details: { resource: "booking", limit: 3, plan: "FREE" }` |
+| 400 | pesan validasi | `modal_items` salah: bukan array, > 100 item, `name` kosong / hilang, `amount` hilang / negatif / desimal / > 500.000.000, atau ada field lain |
+| 400 | pesan validasi | `checklist_items` salah: bukan array, > 100 item, judul kosong / hanya spasi / bukan string / lebih dari 150 karakter |
+| 403 | `CHECKLIST_LIMIT_REACHED` | Akun free mengirim `checklist_items` (apa pun isinya, minimal 1 judul). `details: { resource: "booking_checklist_item", limit: 0, plan: "FREE" }`. Booking dan klien tidak dibuat |
+| 400 | `CHECKLIST_LIMIT_REACHED` | Template + `checklist_items` melebihi 100 item. `details: { max: 100 }`. Booking dan klien tidak dibuat |
+| 403 | `MODAL_LIMIT_REACHED` | Akun free mengirim item modal yang namanya **nggak ada di template**. `details: { resource: "booking_modal_item", limit: 0, plan: "FREE" }`. Booking dan klien tidak dibuat |
+| 403 | `CUSTOMER_LIMIT_REACHED` | Klien baru akan dibuat tapi akun free sudah punya 3 klien. Booking dan klien tidak dibuat |
 
 ## Catatan frontend
 
@@ -116,4 +141,5 @@ Aturan:
 - Harga paket jangan dikirim, cukup `package_id`. Total yang ditampilkan di form hanya perkiraan, nilai pastinya ada di respons.
 - Waktu (`start_at`, `end_at`, `deadline`) wajib pakai offset zona waktu (`Z` atau `+07:00`), tampilkan sesuai zona waktu akun.
 - Modal: panggil `GET /api/modal-template`, tampilkan sebagai form yang sudah terisi (nama + nominal bawaan), lalu kirim **satu** request `POST /api/bookings` dengan `modal_items` berisi apa yang tampil di form. Jangan bikin booking dulu lalu mengubah modal lewat request kedua. Kalau user nggak menyentuh bagian modal, boleh nggak kirim `modal_items` sama sekali (template disalin).
+- Checklist: tampilkan template (`GET /api/checklist-template`) sebagai daftar **terkunci** (ikut otomatis, nggak perlu dikirim), lalu beri input "tambah item" di bawahnya yang hasilnya dikirim sebagai `checklist_items` di **satu** request `POST /api/bookings`. Jangan bikin booking dulu lalu menambah item lewat request kedua. Akun free: sembunyikan input tambahan (server menolak dengan 403).
 - Akun free: kunci nama item (hanya nominal yang bisa diubah, item boleh dihapus) dan sembunyikan tombol "tambah item"; item di luar template ditolak server.

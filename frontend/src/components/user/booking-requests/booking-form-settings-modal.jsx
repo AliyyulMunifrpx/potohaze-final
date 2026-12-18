@@ -66,15 +66,6 @@ function Body({ initial, onClose }) {
   const handleSave = async () => {
     if (isPending) return;
 
-    if (enabled && noSlug) {
-      notify.error(NO_SLUG_MESSAGE);
-      return;
-    }
-    if (intro.length > INTRO_MAX) {
-      notify.error(`Sapaan maksimal ${INTRO_MAX} karakter.`);
-      return;
-    }
-
     // Pertama kali: kirim semuanya. Setelahnya: hanya yang berubah. Jangan pernah kirim `slug` (ditolak 400).
     const payload = isNew
       ? { is_enabled: enabled, intro_text: intro }
@@ -110,13 +101,6 @@ function Body({ initial, onClose }) {
         </div>
       )}
 
-      {initial?.locked && (
-        <div className="rounded-xl bg-accent/10 p-3 text-sm text-secondary">
-          Akunmu belum PRO. Form yang sedang aktif hanya bisa dinonaktifkan
-          sampai kamu upgrade.
-        </div>
-      )}
-
       {noSlug && (
         <div className="flex flex-col gap-2 rounded-xl bg-accent/10 p-3 text-sm text-secondary">
           <p>
@@ -128,7 +112,10 @@ function Body({ initial, onClose }) {
               type="button"
               secondary
               label="Atur di halaman Bisnis"
-              onClick={() => router.push(BUSINESS_HREF)}
+              onClick={() => {
+                onClose();
+                router.push(BUSINESS_HREF);
+              }}
             />
           </div>
         </div>
@@ -174,13 +161,15 @@ function Body({ initial, onClose }) {
             klien melihat website (paket dan form ada di sana). Kalau tidak,
             klien melihat halaman form saja. Ubah alamatnya di halaman Bisnis.
           </p>
-          <div className="max-w-[160px]">
+          <div className=" flex gap-2">
             <Button
               type="button"
               secondary
               label="Salin link"
+              className="bg-primary"
               onClick={copyLink}
             />
+            <Button type="button" label="Buka form" href={link} />
           </div>
         </div>
       )}

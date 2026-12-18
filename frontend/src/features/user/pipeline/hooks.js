@@ -148,10 +148,11 @@ export function useMovePipelineStage() {
 
     // Status booking bisa berubah otomatis (COMPLETED / CONFIRMED), jadi
     // halaman lain yang menampilkannya ikut di-refresh
-    onSettled: () => {
+    onSettled: (_data, _error, { bookingId }) => {
       queryClient.invalidateQueries({ queryKey: PIPELINE_KEY });
       queryClient.invalidateQueries({ queryKey: ["dashboard"] });
       queryClient.invalidateQueries({ queryKey: ["bookings"] });
+      queryClient.invalidateQueries({ queryKey: ["booking", bookingId] });
       queryClient.invalidateQueries({ queryKey: ["calendar"] });
     },
   });

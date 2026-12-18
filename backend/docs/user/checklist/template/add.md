@@ -1,6 +1,6 @@
 # POST /api/checklist-template
 
-**Auth**: cookie. Semua akun boleh; akun free maksimal **5 item template** (trial / PRO tanpa batas).
+**Auth**: cookie. Semua akun boleh; akun free maksimal **7 item template** (trial / PRO tanpa batas).
 
 Tambah item di urutan terakhir. Hanya mempengaruhi booking yang dibuat **setelah** ini (booking lama: pakai [apply-template](../booking/apply-template.md)).
 
@@ -10,6 +10,6 @@ Tambah item di urutan terakhir. Hanya mempengaruhi booking yang dibuat **setelah
 
 Response 201: `{ "data": { "id": "uuid", "title": "Tripod", "order": 3 } }`
 
-Error: `403 CHECKLIST_LIMIT_REACHED` (kuota plan, `details: { resource: "checklist_template", limit: 5, plan: "FREE" }`), `400 CHECKLIST_LIMIT_REACHED` (batas pengaman 100, `details.max`), pesan validasi.
+Error: `403 CHECKLIST_LIMIT_REACHED` (kuota plan, `details: { resource: "checklist_template", limit: 7, plan: "FREE" }`), `400 CHECKLIST_LIMIT_REACHED` (batas pengaman 100, `details.max`), pesan validasi.
 
-Kalau plan turun dan template melebihi 5, yang ada tetap bisa dilihat, diubah, diurutkan, dan dihapus; menambah baru ditolak sampai jumlahnya di bawah 5. Lihat [kuota plan](../../plan/quota.md).
+Kalau plan turun dan template melebihi 7, yang ada tetap bisa dilihat, diubah, diurutkan, dan dihapus; menambah baru ditolak sampai jumlahnya di bawah 7. Lihat [kuota plan](../../plan/quota.md).

@@ -6,6 +6,7 @@ import {
   updateChatTemplate,
   deleteChatTemplate,
   renderChatTemplate,
+  renderCustomerChatTemplate,
 } from "./api.js"; // sesuaikan nama file api-nya
 
 // options.enabled: tahan fetch sampai dibutuhkan (mis. modal baru dibuka)
@@ -41,6 +42,23 @@ export function useRenderChatTemplate(bookingId, templateId, paymentId = null) {
         params: paymentId ? { payment_id: paymentId } : undefined,
       }),
     enabled: Boolean(bookingId && templateId),
+    staleTime: 0,
+  });
+}
+export function useRenderCustomerChatTemplate(
+  customerId,
+  templateId,
+  paymentId = null,
+) {
+  return useQuery({
+    queryKey: ["customer", customerId, "chat-render", templateId, paymentId],
+    queryFn: () =>
+      renderCustomerChatTemplate({
+        customerId,
+        templateId,
+        params: paymentId ? { payment_id: paymentId } : undefined,
+      }),
+    enabled: Boolean(customerId && templateId),
     staleTime: 0,
   });
 }

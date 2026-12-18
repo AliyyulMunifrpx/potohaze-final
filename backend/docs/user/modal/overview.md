@@ -40,7 +40,7 @@ Template **disalin** ke booking saat booking dibuat (nama + nominal bawaan). Set
 
 - Nama item 1–150 karakter. `amount` = rupiah bulat **0 – 500.000.000** per item (nggak boleh negatif / desimal). Template: `amount` default `0` kalau nggak dikirim; item booking: `amount` wajib.
 - Maks **100** item per template dan per booking (batas pengaman, `400 MODAL_LIMIT_REACHED`).
-- **Kuota plan.** Akun free (belum pilih plan, atau trial / PRO sudah habis): maks **5 item template**, dan **tidak boleh menambah item custom ke booking** (`POST /bookings/:id/modal` ditolak). Trial dan PRO tanpa batas. Item yang sudah ada tetap bisa dikelola walau melebihi kuota (misal setelah plan turun): lihat, ubah nama / nominal, urutkan, hapus. Yang ditolak hanya **menambah**. Salinan template saat booking dibuat dan **"Tambahkan dari template"** tetap boleh untuk akun free. Detail: [kuota plan](../plan/quota.md).
+- **Kuota plan.** Akun free (belum pilih plan, atau trial / PRO sudah habis): maks **7 item template**, dan **tidak boleh menambah item custom ke booking** (`POST /bookings/:id/modal` ditolak). Trial dan PRO tanpa batas. Item yang sudah ada tetap bisa dikelola walau melebihi kuota (misal setelah plan turun): lihat, ubah nama / nominal, urutkan, hapus. Yang ditolak hanya **menambah**. Salinan template saat booking dibuat dan **"Tambahkan dari template"** tetap boleh untuk akun free. Detail: [kuota plan](../plan/quota.md).
 - Booking `CANCELLED` tetap bisa dicatat modalnya (mis. DP vendor yang hangus).
 - Menghapus booking ikut menghapus modalnya.
 - Semua response modal booking membawa `summary: { total_price, total_modal, profit }`.

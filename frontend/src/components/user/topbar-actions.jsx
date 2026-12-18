@@ -15,6 +15,9 @@ import { getPage } from "./page-config.js";
 import ChatTemplateFormModal from "./chat-template-form-modal.jsx";
 import PackageModal from "./packages/package-modal.jsx"; // BARU
 import HelpButton from "./help/help-button.jsx";
+import BookingFormSettingsModal from "./booking-requests/booking-form-settings-modal.jsx";
+import { MdOutlineSettings } from "react-icons/md";
+import { CiSettings } from "react-icons/ci";
 
 export default function TopbarActions({ user, compact = false }) {
   const pathname = usePathname();
@@ -22,8 +25,9 @@ export default function TopbarActions({ user, compact = false }) {
   const [openAction, setOpenAction] = useState(null);
   const closeAction = () => setOpenAction(null);
   const router = useRouter();
-  const proLabel = user.plan === "NONE" ? "Beli Pro" : "Akun Pro";
-
+  const proLabel = user.plan === "PRO" ? "Akun Pro" : "Beli Pro";
+  const url = pathname;
+  const isRequests = page?.action?.key === "requests";
   return (
     <>
       <Button
@@ -36,18 +40,21 @@ export default function TopbarActions({ user, compact = false }) {
           compact ? "size-10 p-0 [&>svg]:mr-0" : "rounded-md border-none py-2"
         }
       />
-
       {page?.action && (
         <Button
           type="button"
           secondary
-          label={compact ? undefined : `+ ${page.action.label}`}
-          aria-label={`Tambah ${page.action.label}`}
-          Icon={compact ? IoAdd : undefined}
+          label={compact ? undefined : page.action.label}
+          aria-label={
+            isRequests
+              ? "Pengaturan formulir booking"
+              : `Tambah ${page.action.label}`
+          }
+          Icon={isRequests ? CiSettings : IoAdd}
           className={
             compact
               ? "size-10 bg-primary p-0 [&>svg]:mr-0"
-              : "rounded-md border-none bg-primary"
+              : "rounded-md py-2 border-none bg-primary"
           }
           onClick={() =>
             page.action.href
@@ -77,6 +84,10 @@ export default function TopbarActions({ user, compact = false }) {
         onClose={closeAction}
       />
       <PackageModal open={openAction === "package"} onClose={closeAction} />
+      <BookingFormSettingsModal
+        open={openAction === "requests"}
+        onClose={closeAction}
+      />
     </>
   );
 }

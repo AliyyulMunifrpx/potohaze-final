@@ -26,7 +26,7 @@ const bookingSelect = {
   location: true,
   additional_cost_booking: {
     orderBy: { created_at: "asc" },
-    select: { name: true, price: true, note: true, additionalCost: { select: { name: true } } },
+    select: { name: true, price: true, note: true }, // name = snapshot di baris booking
   },
   customer: { select: { email: true, instagram: true, address: true } },
   user: {
@@ -81,7 +81,7 @@ function parties(booking) {
       { kind: "PACKAGE", name: booking.package_name, price: booking.package_price, note: null },
       ...booking.additional_cost_booking.map((x) => ({
         kind: "ADDITIONAL_COST",
-        name: x.additionalCost?.name ?? x.name,
+        name: x.name,
         price: x.price,
         note: x.note,
       })),

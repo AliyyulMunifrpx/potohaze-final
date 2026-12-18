@@ -1,7 +1,7 @@
 "use client";
 
 // components/user/booking-add-item-modal.jsx
-// Satu modal "Tambah" untuk tiga jenis, bentuknya sama: tab sumber + tab Custom.
+// Satu modal "Tambah" untuk empat jenis. Tiga jenis pertama bentuknya sama: tab sumber + tab Custom.
 //
 //   <BookingAddItemModal kind="cost" open onClose bookingId existing={idMasterTerpasang} />
 //     tab "Dari daftar"   : pilih jenis biaya dari master (satu jenis sekali per booking)
@@ -15,8 +15,13 @@
 //     tab "Dari template" : tarik item template yang belum ada (pencocokan lewat judul)
 //     tab "Custom"        : judul
 //
+//   <BookingAddItemModal kind="workflow" open onClose bookingId timezone={timezone} />
+//     tidak ada tab sumber (tahap dari template sudah ikut saat booking dibuat), langsung form
+//     tahap custom: nama + deadline (opsional). Selalu masuk di urutan paling akhir.
+//
 // existing: kind "cost" -> array id master (additional_cost_id) yang sudah terpasang,
 //           kind "modal" -> array nama item modal, kind "checklist" -> array judul item ceklis.
+// timezone: dipakai kind "workflow" untuk mengubah deadline (datetime-local) ke UTC.
 
 import { useEffect, useState } from "react";
 import Form from "../form.jsx";
@@ -28,6 +33,8 @@ import {
   formatRupiah,
   formatRupiahInput,
   parseRupiahInput,
+  zonedInputToUtcIso,
+  zoneLabel,
 } from "../../lib/format.js";
 import {
   trim,
@@ -44,6 +51,7 @@ import {
   useAddBookingChecklistItem,
   useApplyChecklistTemplate,
 } from "../../features/user/booking/checklist/hooks.js";
+import { useAddWorkflowStep } from "../../features/user/booking/workflow/hooks.js";
 import { useAdditionalCosts } from "../../features/user/additional-cost/hooks.js";
 import { useModalTemplate } from "../../features/user/modal-template/hooks.js"; // sesuaikan nama hook
 import { useChecklistTemplate } from "../../features/user/checklist/hooks.js"; // sesuaikan path & nama hook
@@ -62,6 +70,7 @@ const KINDS = {
     amountValidate: validateCostPrice,
     amountHint: "Harga hanya berlaku untuk booking ini.",
     withNote: true,
+    withDeadline: false,
     customHint:
       "Biaya khusus booking ini, tidak masuk ke halaman Biaya Tambahan. Khusus akun trial / PRO.",
     customSubmit: "Tambah biaya",
@@ -78,6 +87,7 @@ const KINDS = {
     amountValidate: validateModalAmount,
     amountHint: "Nominal hanya berlaku untuk booking ini.",
     withNote: false,
+    withDeadline: false,
     customHint:
       "Item modal khusus booking ini, tidak mengubah template. Khusus akun trial / PRO.",
     customSubmit: "Tambah modal",
@@ -100,6 +110,7 @@ const KINDS = {
     nameMax: 150,
     withAmount: false,
     withNote: false,
+    withDeadline: false,
     customHint:
       "Item ceklis khusus booking ini, tidak mengubah template. Khusus akun trial / PRO.",
     customSubmit: "Tambah ceklis",
@@ -114,6 +125,20 @@ const KINDS = {
         "Belum ada template ceklis. Buat dulu di halaman Ceklis, atau pakai tab Custom.",
     },
   },
+  workflow: {
+    title: "Tambah Tahap",
+    // tanpa sourceTab: langsung form custom
+    nameLabel: "Nama Tahap",
+    namePlaceholder: "Contoh: Cetak album",
+    nameMax: 100,
+    withAmount: false,
+    withNote: false,
+    withDeadline: true,
+    customHint:
+      "Tahap khusus booking ini, selalu di urutan paling akhir. Khusus akun trial / PRO.",
+    customSubmit: "Tambah tahap",
+    customSuccess: "Tahap ditambahkan",
+  },
 };
 
 const TAB_BASE =
@@ -123,11 +148,12 @@ const TAB_IDLE = "bg-surface text-secondary enabled:hover:bg-secondary/10";
 
 /* ------------------------------ Tab Custom (semua jenis) ------------------------------ */
 
-function CustomForm({ kind, bookingId, onClose, onDone }) {
+function CustomForm({ kind, bookingId, timezone, onClose, onDone }) {
   const cfg = KINDS[kind];
   const { mutateAsync: addCost } = useAddBookingCost();
   const { mutateAsync: addModalItem } = useAddBookingModalItem();
   const { mutateAsync: addChecklistItem } = useAddBookingChecklistItem();
+  const { mutateAsync: addStep } = useAddWorkflowStep();
 
   const handleSubmit = async (v) => {
     const name = trim(v.name);
@@ -137,6 +163,16 @@ function CustomForm({ kind, bookingId, onClose, onDone }) {
       amount = parseRupiahInput(v.amount);
       if (amount === null) {
         notify.error(`${cfg.amountLabel} tidak valid`);
+        return;
+      }
+    }
+
+    // Deadline opsional: kosong -> tidak dikirim
+    let deadline = null;
+    if (cfg.withDeadline && v.deadline) {
+      deadline = zonedInputToUtcIso(v.deadline, timezone);
+      if (!deadline) {
+        notify.error("Tanggal dan jam tidak valid");
         return;
       }
     }
@@ -151,8 +187,13 @@ function CustomForm({ kind, bookingId, onClose, onDone }) {
         });
       } else if (kind === "modal") {
         await addModalItem({ bookingId, body: { name, amount } });
-      } else {
+      } else if (kind === "checklist") {
         await addChecklistItem({ bookingId, body: { title: name } });
+      } else {
+        await addStep({
+          bookingId,
+          body: { name, ...(deadline && { deadline }) },
+        });
       }
 
       notify.success(cfg.customSuccess);
@@ -184,6 +225,16 @@ function CustomForm({ kind, bookingId, onClose, onDone }) {
             format: formatRupiahInput,
             validate: cfg.amountValidate,
             hint: cfg.amountHint,
+          },
+        ]
+      : []),
+    ...(cfg.withDeadline
+      ? [
+          {
+            name: "deadline",
+            label: "Deadline",
+            type: "datetime-local",
+            hint: `Opsional. Zona waktu ${zoneLabel(timezone)}`,
           },
         ]
       : []),
@@ -410,9 +461,11 @@ export default function BookingAddItemModal({
   onClose,
   bookingId,
   existing = [],
+  timezone = "Asia/Jakarta",
   onSuccess,
 }) {
   const cfg = KINDS[kind];
+  const hasSource = Boolean(cfg.sourceTab);
   const [tab, setTab] = useState("source"); // "source" | "custom"
 
   useEffect(() => {
@@ -420,35 +473,37 @@ export default function BookingAddItemModal({
   }, [open]);
 
   const done = onSuccess ?? onClose;
-  const isCustom = tab === "custom";
+  const isCustom = !hasSource || tab === "custom";
 
   return (
     <ResponsiveModal open={open} onClose={onClose} title={cfg.title}>
       <div className="flex flex-col gap-4">
-        <div
-          role="tablist"
-          aria-label="Sumber"
-          className="flex gap-2 rounded-full border border-secondary/15 p-1"
-        >
-          <button
-            type="button"
-            role="tab"
-            aria-selected={!isCustom}
-            onClick={() => setTab("source")}
-            className={`${TAB_BASE} ${!isCustom ? TAB_ACTIVE : TAB_IDLE}`}
+        {hasSource && (
+          <div
+            role="tablist"
+            aria-label="Sumber"
+            className="flex gap-2 rounded-full border border-secondary/15 p-1"
           >
-            {cfg.sourceTab}
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={isCustom}
-            onClick={() => setTab("custom")}
-            className={`${TAB_BASE} ${isCustom ? TAB_ACTIVE : TAB_IDLE}`}
-          >
-            Custom
-          </button>
-        </div>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={!isCustom}
+              onClick={() => setTab("source")}
+              className={`${TAB_BASE} ${!isCustom ? TAB_ACTIVE : TAB_IDLE}`}
+            >
+              {cfg.sourceTab}
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={isCustom}
+              onClick={() => setTab("custom")}
+              className={`${TAB_BASE} ${isCustom ? TAB_ACTIVE : TAB_IDLE}`}
+            >
+              Custom
+            </button>
+          </div>
+        )}
 
         {/* key per jenis + tab: pindah tab mereset isian supaya tidak ada nilai nyasar */}
         {isCustom ? (
@@ -456,6 +511,7 @@ export default function BookingAddItemModal({
             key={`${bookingId}-${kind}-custom`}
             kind={kind}
             bookingId={bookingId}
+            timezone={timezone}
             onClose={onClose}
             onDone={done}
           />

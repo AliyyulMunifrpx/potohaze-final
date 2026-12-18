@@ -202,15 +202,15 @@ model additionalCostBooking {
   id                 String   @id @default(uuid())
   price              Int
   note               String?  @db.Text
-  name               String? // <-- BARU: nama biaya custom (null kalau dari master)
-  additional_cost_id String? // <-- jadi opsional (null = biaya custom)
+  name               String // <-- WAJIB sekarang: nama disalin dari template saat dicatat (tidak lagi null)
+  additional_cost_id String? // tetap opsional: null = custom, ATAU template-nya sudah dihapus
   booking_id         String
   created_at         DateTime @default(now())
 
-  additionalCost additionalCost? @relation(fields: [additional_cost_id], references: [id], onDelete: Restrict)
+  additionalCost additionalCost? @relation(fields: [additional_cost_id], references: [id], onDelete: SetNull) // <-- onDelete: SetNull
   booking        booking         @relation(fields: [booking_id], references: [id], onDelete: Cascade)
 
-  @@unique([additional_cost_id, booking_id]) // tetap: NULL dianggap beda oleh Postgres, jadi custom boleh banyak
+  @@unique([additional_cost_id, booking_id])
   @@index([additional_cost_id])
   @@index([booking_id])
 }
@@ -232,15 +232,17 @@ model workflowBooking {
   id          String    @id @default(uuid())
   deadline    DateTime?
   finish_at   DateTime?
-  workflow_id String
+  name        String? // <-- BARU: nama khusus booking ini. null = ikut nama template
+  order       Int       @default(0) // <-- BARU: urutan tahap DI booking ini (disalin dari workflow.order saat booking dibuat)
+  workflow_id String? // <-- jadi opsional (null = tahap custom)
   booking_id  String
 
-  workflow workflow @relation(fields: [workflow_id], references: [id])
-  booking  booking  @relation(fields: [booking_id], references: [id], onDelete: Cascade)
+  workflow workflow? @relation(fields: [workflow_id], references: [id], onDelete: Restrict) // <-- opsional + onDelete eksplisit
+  booking  booking   @relation(fields: [booking_id], references: [id], onDelete: Cascade)
 
-  @@unique([workflow_id, booking_id])
+  @@unique([workflow_id, booking_id]) // tetap: NULL dianggap beda oleh Postgres, jadi custom boleh banyak per booking
   @@index([workflow_id])
-  @@index([booking_id])
+  @@index([booking_id, order]) // <-- BARU (menggantikan @@index([booking_id]) yang lama)
 }
 
 // Template dikelola super admin. `schema` = daftar field yang boleh diisi user

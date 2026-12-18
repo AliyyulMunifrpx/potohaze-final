@@ -1,6 +1,6 @@
 # POST /api/workflows
 
-Tambah tahap di urutan terakhir. Booking yang masih berjalan (`INQUIRY`, `PENDING_DP`, `CONFIRMED`) otomatis dapat tahap ini (deadline kosong). Booking `CANCELLED` dan `COMPLETED` **tidak** ditambah: sudah dibatalkan / selesai, dan booking `COMPLETED` tidak dibuka lagi.
+Tambah tahap template di urutan terakhir. Booking yang masih berjalan (bukan `CANCELLED` / `COMPLETED`) otomatis dapat tahap ini (deadline kosong), diletakkan **paling akhir di booking itu**, setelah tahap custom yang ada. Booking `COMPLETED` tetap `COMPLETED` dan tidak ikut mendapat tahap baru.
 
 ## Body
 
@@ -18,8 +18,6 @@ Tambah tahap di urutan terakhir. Booking yang masih berjalan (`INQUIRY`, `PENDIN
 
 | Status | Code |
 |---|---|
-| 403 | `WORKFLOW_LIMIT_REACHED`: akun free sudah punya 5 tahap. `details: { resource: "workflow", limit: 5, plan: "FREE" }` |
-| 400 | `WORKFLOW_LIMIT_REACHED`: batas pengaman semua plan. `details: { max: 30 }` |
+| 400 | `WORKFLOW_LIMIT_REACHED` (`details.max` = 30) |
 | 400 | pesan validasi |
-
-Akun free tidak dicek plan-nya lagi (boleh menulis). Tahap yang sudah ada (misal setelah turun dari PRO) tetap bisa diubah, diurutkan, dan dihapus; hanya membuat tahap baru yang ditolak. Lihat [kuota plan](../plan/quota.md).
+| 403 | `PLAN_NOT_SELECTED` / `TRIAL_EXPIRED` / `PLAN_EXPIRED` |

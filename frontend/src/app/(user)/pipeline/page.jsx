@@ -19,9 +19,11 @@ import {
 import UniversalTag from "./../../../components/tag";
 
 const FINISHED_KEY = "finished"; // pengenal kolom "Selesai" saat drag
+const CUSTOM_FILTER = "__custom__"; // nilai filter tahap untuk kolom "Tahap khusus"
 
 /* -------------------------------- Komponen kecil -------------------------------- */
 
+// Tanpa onDragOver / onDrop kolom ini bukan tujuan drop (dipakai kolom "Tahap khusus")
 function BoardColumn({
   title,
   count,
@@ -37,7 +39,7 @@ function BoardColumn({
       onDragOver={onDragOver}
       onDragLeave={onDragLeave}
       onDrop={onDrop}
-      className={`flex w-72 shrink-0 flex-col gap-2 bg-surface p-2 ${
+      className={`flex h-full w-72 shrink-0 flex-col gap-2 rounded-xl bg-surface p-2 ${
         highlighted ? "ring-2 ring-accent" : ""
       }`}
     >
@@ -48,7 +50,9 @@ function BoardColumn({
         </span>
       </div>
       {hint && <p className="px-1 text-xs text-secondary/60">{hint}</p>}
-      <div className="flex min-h-24 flex-col gap-2">{children}</div>
+      <div className="flex min-h-24 flex-1 flex-col gap-2 overflow-y-auto">
+        {children}
+      </div>
     </div>
   );
 }
@@ -61,6 +65,7 @@ const FINISH_BUTTON =
 function PipelineCard({
   card,
   timeZone,
+  stepName,
   finishLabel,
   dragging,
   disabled,
@@ -80,9 +85,14 @@ function PipelineCard({
       draggable={!disabled}
       onDragStart={onDragStart}
       onDragEnd={onDragEnd}
-      className={`${CARD} cursor-grab ${dragging ? "opacity-40" : ""}`}
+      className={`${CARD} cursor-grab ${dragging ? "opacity-40 " : ""}`}
     >
       <p className="text-sm font-semibold">{card.name}</p>
+
+      {/* nama tahap sekarang di booking ini: kolom Tahap khusus, atau tahap yang diganti nama */}
+      {stepName && (
+        <p className="text-xs text-secondary/70">Tahap: {stepName}</p>
+      )}
 
       <div className="flex flex-wrap items-center gap-2 text-xs">
         {card.days_left === null ? (
@@ -100,14 +110,13 @@ function PipelineCard({
         </p>
       )}
 
-      <button
+      <Button
         type="button"
         onClick={onFinish}
+        label={finishLabel}
         disabled={disabled}
-        className={FINISH_BUTTON}
-      >
-        {finishLabel}
-      </button>
+        className="py-1 px-2"
+      ></Button>
     </div>
   );
 }
@@ -156,10 +165,10 @@ export default function PipelinePage() {
   // tidak kosong di tengah animasi keluar.
   const [confirm, setConfirm] = useState({
     open: false,
+    title: "",
+    message: "",
     bookingId: null,
     workflowId: null,
-    name: "",
-    targetName: "",
   });
 
   useEffect(() => {
@@ -170,6 +179,7 @@ export default function PipelinePage() {
 
   const timeZone = data?.timezone ?? "Asia/Jakarta";
   const columns = data?.columns ?? [];
+  const customCount = data?.custom?.count ?? 0;
   const lastOrder = Math.max(0, ...columns.map((c) => c.workflow.order));
 
   /* ---------------------------- Filter (di frontend) ---------------------------- */
@@ -202,23 +212,46 @@ export default function PipelinePage() {
       cards: c.bookings.filter((b) => matches(b.name, b.deadline)),
     }));
 
+  // Kolom "Tahap khusus" hanya tampil kalau ada isinya
+  const showCustom =
+    customCount > 0 &&
+    (!filters.workflow || filters.workflow === CUSTOM_FILTER);
+  const customCards = (data?.custom?.bookings ?? []).filter((b) =>
+    matches(b.name, b.deadline),
+  );
+
   const showFinished = !filters.workflow;
   const finishedCards = (data?.finished.bookings ?? []).filter((b) =>
     matches(b.name, b.finished_at),
   );
 
+  const workflowOptions = [
+    ...columns.map((c) => ({ value: c.workflow.id, label: c.workflow.name })),
+    ...(customCount > 0
+      ? [{ value: CUSTOM_FILTER, label: "Tahap khusus" }]
+      : []),
+  ];
+
   /* ------------------------------- Memindah kartu ------------------------------- */
 
-  // Posisi booking sekarang: kolom tahap (dengan order-nya) atau "Selesai"
+  // Posisi booking sekarang: kolom tahap (dengan order-nya), "Tahap khusus", atau "Selesai"
   const findSource = (bookingId) => {
     for (const col of columns) {
       const card = col.bookings.find((b) => b.booking_id === bookingId);
-      if (card) return { order: col.workflow.order, name: card.name };
+      if (card) {
+        return { kind: "template", order: col.workflow.order, name: card.name };
+      }
     }
+
+    const custom = data?.custom?.bookings.find(
+      (b) => b.booking_id === bookingId,
+    );
+    if (custom) return { kind: "custom", name: custom.name };
+
     const done = data?.finished.bookings.find(
       (b) => b.booking_id === bookingId,
     );
-    return done ? { finished: true, name: done.name } : null;
+    return done ? { kind: "finished", name: done.name } : null;
   };
 
   const runMove = async (bookingId, workflowId) => {
@@ -228,6 +261,9 @@ export default function PipelinePage() {
     } catch (err) {
       const apiError = normalizeApiError(err);
       notify.error(apiError.message);
+      // Kartu kembali ke kolom asal. Muat ulang juga untuk kasus tahap tujuan
+      // yang sudah dihapus dari booking itu (STEP_NOT_IN_BOOKING).
+      refetch();
       return false;
     }
   };
@@ -246,23 +282,35 @@ export default function PipelinePage() {
     if (workflowId !== null && !target) return;
 
     // Kolom yang sama: tidak ada yang berubah
-    if (workflowId === null && source.finished) return;
-    if (target && !source.finished && target.workflow.order === source.order) {
+    if (!target && source.kind === "finished") return;
+    if (
+      target &&
+      source.kind === "template" &&
+      target.workflow.order === source.order
+    ) {
       return;
     }
 
-    // Mundur menghapus tanggal selesai tahap yang dibuka kembali,
-    // jadi minta konfirmasi dulu
+    // Mundur menghapus tanggal selesai tahap yang dibuka kembali, jadi minta
+    // konfirmasi dulu. Booking yang sudah selesai semua selalu dianggap mundur.
     const backward =
-      source.finished || (target && target.workflow.order < source.order);
+      Boolean(target) &&
+      (source.kind === "finished" ||
+        (source.kind === "template" && target.workflow.order < source.order));
 
-    if (backward) {
+    // Dari "Tahap khusus" ke kolom tahap: urutan tahap custom di booking itu tidak
+    // ada di data pipeline, jadi arahnya (maju / mundur) tidak diketahui. Konfirmasi.
+    const unknownDirection = Boolean(target) && source.kind === "custom";
+
+    if (backward || unknownDirection) {
       setConfirm({
         open: true,
+        title: backward ? "Pindahkan ke Tahap Sebelumnya" : "Pindahkan Booking",
+        message: backward
+          ? `Pindahkan "${source.name}" ke "${target.workflow.name}"? Tanggal selesai tahap yang dibuka kembali akan dihapus.`
+          : `Pindahkan "${source.name}" ke "${target.workflow.name}"? Kalau tahap itu lebih awal dari tahap sekarang, tanggal selesai tahap yang dibuka kembali akan dihapus.`,
         bookingId,
         workflowId,
-        name: source.name,
-        targetName: target.workflow.name,
       });
       return;
     }
@@ -314,10 +362,7 @@ export default function PipelinePage() {
             value: filters.workflow,
             onChange: setFilter("workflow"),
             placeholder: "Semua Tahap",
-            options: columns.map((c) => ({
-              value: c.workflow.id,
-              label: c.workflow.name,
-            })),
+            options: workflowOptions,
           },
           {
             type: "date",
@@ -365,13 +410,13 @@ export default function PipelinePage() {
               />
             </div>
           </div>
-        ) : columns.length === 0 ? (
+        ) : columns.length === 0 && customCount === 0 ? (
           <p className="py-10 text-center text-secondary/70">
-            Belum ada tahap workflow. Tambahkan tahap workflow dulu supaya
+            Belum ada tahap alur kerja. Tambahkan tahap alur kerja dulu supaya
             booking bisa masuk ke papan ini.
           </p>
         ) : (
-          <div className="flex items-start gap-2 overflow-x-auto pb-2">
+          <div className="flex h-[calc(100dvh-18rem)] min-h-96 gap-2 overflow-x-auto pb-2">
             {visibleColumns.map((col) => (
               <BoardColumn
                 key={col.workflow.id}
@@ -389,6 +434,12 @@ export default function PipelinePage() {
                     key={card.booking_id}
                     card={card}
                     timeZone={timeZone}
+                    // hanya tampil kalau tahap diganti nama di booking itu
+                    stepName={
+                      card.step_name && card.step_name !== col.workflow.name
+                        ? card.step_name
+                        : undefined
+                    }
                     // kolom tahap terakhir: "Selesai", lainnya melewati sisa tahap
                     finishLabel={
                       col.workflow.order === lastOrder
@@ -404,6 +455,36 @@ export default function PipelinePage() {
                 ))}
               </BoardColumn>
             ))}
+
+            {/* Tahap sekarang-nya custom (khusus booking itu). Kartu boleh diseret keluar,
+                tapi kolom ini bukan tujuan drop karena tahap custom bukan tujuan pindah. */}
+            {showCustom && (
+              <BoardColumn
+                title="Tahap khusus"
+                count={filtersActive ? customCards.length : customCount}
+                hint="Tahap custom per booking. Bukan tujuan pindah."
+              >
+                {customCards.length === 0 && (
+                  <p className="px-1 py-4 text-center text-xs text-secondary/50">
+                    Kosong
+                  </p>
+                )}
+                {customCards.map((card) => (
+                  <PipelineCard
+                    key={card.booking_id}
+                    card={card}
+                    timeZone={timeZone}
+                    stepName={card.step_name}
+                    finishLabel="Langsung selesai"
+                    dragging={dragId === card.booking_id}
+                    disabled={isMoving}
+                    onDragStart={(e) => handleDragStart(e, card.booking_id)}
+                    onDragEnd={handleDragEnd}
+                    onFinish={() => requestMove(card.booking_id, null)}
+                  />
+                ))}
+              </BoardColumn>
+            )}
 
             {showFinished && (
               <BoardColumn
@@ -439,8 +520,8 @@ export default function PipelinePage() {
       <ConfirmModal
         open={confirm.open}
         onClose={() => setConfirm((c) => ({ ...c, open: false }))}
-        title="Pindahkan ke Tahap Sebelumnya"
-        message={`Pindahkan "${confirm.name}" ke "${confirm.targetName}"? Tanggal selesai tahap yang dibuka kembali akan dihapus.`}
+        title={confirm.title}
+        message={confirm.message}
         confirmLabel="Pindahkan"
         busyLabel="Memindahkan..."
         onConfirm={async () => {

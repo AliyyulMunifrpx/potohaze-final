@@ -1,7 +1,7 @@
 "use client";
 
 // components/user/booking-edit-item-modal.jsx
-// Satu modal "Ubah" untuk tiga jenis (pasangan dari booking-add-item-modal.jsx):
+// Satu modal "Ubah" untuk empat jenis (pasangan dari booking-add-item-modal.jsx):
 //
 //   <BookingEditItemModal kind="cost" open onClose bookingId item={baris additional_costs} />
 //     nama hanya bisa diubah untuk biaya custom (is_custom); biaya dari master namanya
@@ -12,6 +12,11 @@
 //
 //   <BookingEditItemModal kind="checklist" open onClose bookingId item={baris ceklis} />
 //     hanya judul (title). Centang / batal centang dilakukan langsung di daftar ceklis.
+//
+//   <BookingEditItemModal kind="workflow" open onClose bookingId item={baris tahap} />
+//     hanya nama tahap di booking ini. Tahap template: kosongkan (atau isi sama dengan nama
+//     template) untuk kembali ke nama template, dan ganti nama khusus trial / PRO.
+//     Tahap custom: nama wajib. Deadline dan "selesai" diatur di modal Atur.
 //
 // Hanya field yang berubah yang dikirim; kalau tidak ada yang berubah modal langsung tutup.
 
@@ -30,6 +35,7 @@ import {
 import { useUpdateBookingCost } from "../../features/user/booking/additional-costs/hooks.js";
 import { useUpdateBookingModalItem } from "../../features/user/booking/modal/hooks.js";
 import { useUpdateBookingChecklistItem } from "../../features/user/booking/checklist/hooks.js";
+import { useUpdateWorkflowStep } from "../../features/user/booking/workflow/hooks.js";
 
 const KINDS = {
   cost: {
@@ -67,6 +73,15 @@ const KINDS = {
     withNote: false,
     success: "Ceklis diperbarui",
   },
+  workflow: {
+    title: "Ubah Nama Tahap",
+    nameKey: "name",
+    nameLabel: "Nama Tahap",
+    nameMax: 100,
+    withAmount: false,
+    withNote: false,
+    success: "Nama tahap diperbarui",
+  },
 };
 
 export default function BookingEditItemModal({
@@ -81,11 +96,16 @@ export default function BookingEditItemModal({
   const { mutateAsync: updateCost } = useUpdateBookingCost();
   const { mutateAsync: updateModalItem } = useUpdateBookingModalItem();
   const { mutateAsync: updateChecklistItem } = useUpdateBookingChecklistItem();
+  const { mutateAsync: updateStep } = useUpdateWorkflowStep();
 
-  // Biaya dari master: nama terkunci. Item modal dan ceklis booking: selalu bisa diubah.
+  // Biaya dari master: nama terkunci. Item modal, ceklis, dan tahap: selalu bisa diubah.
   const nameEditable = kind !== "cost" || Boolean(item?.is_custom);
   const currentName = item?.[cfg.nameKey] ?? "";
   const currentAmount = cfg.withAmount ? Number(item?.[cfg.amountKey]) : null;
+
+  // Tahap dari template boleh dikosongkan: nama kembali ke nama template (name: null)
+  const isTemplateStep = kind === "workflow" && !item?.is_custom;
+  const templateName = item?.workflow?.name ?? "";
 
   const handleSubmit = async (v) => {
     if (!item) return;
@@ -96,7 +116,16 @@ export default function BookingEditItemModal({
 
     if (nameEditable) {
       const name = trim(v.name);
-      if (name !== currentName) changed[cfg.nameKey] = name;
+
+      if (isTemplateStep) {
+        // null = nama template. Samakan nilai sekarang dan tujuan supaya tidak mengirim
+        // perubahan kosong kalau pengguna hanya mengetik ulang nama template.
+        const target = name === "" || name === templateName ? null : name;
+        const current = currentName === templateName ? null : currentName;
+        if (target !== current) changed.name = target;
+      } else if (name !== currentName) {
+        changed[cfg.nameKey] = name;
+      }
     }
 
     if (cfg.withAmount) {
@@ -125,12 +154,14 @@ export default function BookingEditItemModal({
         await updateCost({ bookingId, costId: item.id, body: changed });
       } else if (kind === "modal") {
         await updateModalItem({ bookingId, itemId: item.id, body: changed });
-      } else {
+      } else if (kind === "checklist") {
         await updateChecklistItem({
           bookingId,
           itemId: item.id,
           body: changed,
         });
+      } else {
+        await updateStep({ bookingId, stepId: item.id, body: changed });
       }
 
       notify.success(cfg.success);
@@ -146,9 +177,13 @@ export default function BookingEditItemModal({
       ? {
           name: "name",
           label: cfg.nameLabel,
-          required: true,
+          required: !isTemplateStep,
+          placeholder: isTemplateStep ? templateName : undefined,
           defaultValue: currentName,
           validate: maxLen(cfg.nameMax),
+          hint: isTemplateStep
+            ? `Kosongkan untuk kembali ke nama template (${templateName}). Mengganti nama tahap template khusus akun trial / PRO.`
+            : undefined,
         }
       : {
           // Biaya dari master: nama terkunci

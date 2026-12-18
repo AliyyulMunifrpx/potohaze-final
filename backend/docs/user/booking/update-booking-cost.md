@@ -21,7 +21,7 @@ Body (JSON), minimal satu field:
 | --- | --- | --- |
 | `price` | number | rupiah bulat, 0–500.000.000 |
 | `note` | string / null | max 1000; kosong atau null menghapus catatan |
-| `name` | string | 1–100. **Hanya biaya custom** (`is_custom: true`); untuk biaya dari master ditolak `400 NAME_NOT_EDITABLE` (nama master diubah di pengaturan biaya) |
+| `name` | string | 1–100. **Hanya biaya custom** (`is_custom: true`, termasuk baris yang jenis master-nya sudah dihapus); untuk biaya yang masih tertaut ke master ditolak `400 NAME_NOT_EDITABLE` |
 
 ```json
 { "price": 75000 }
@@ -36,7 +36,7 @@ Body (JSON), minimal satu field:
 | Status | Code | Kapan |
 | --- | --- | --- |
 | 400 | pesan validasi | Body kosong / nggak valid |
-| 400 | `NAME_NOT_EDITABLE` | `name` dikirim untuk biaya dari master (seluruh request ditolak) |
+| 400 | `NAME_NOT_EDITABLE` | `name` dikirim untuk biaya yang masih tertaut ke master (seluruh request ditolak) |
 | 404 | `BOOKING_ADDITIONAL_COST_NOT_FOUND` | Biaya nggak ada di booking ini (atau booking bukan milik user) |
 | 400 | `TOTAL_PRICE_TOO_LARGE` | Total baru melebihi batas |
 | 403 | `PLAN_NOT_SELECTED` / `TRIAL_EXPIRED` / `PLAN_EXPIRED` | Akun nggak boleh menulis |

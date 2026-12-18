@@ -16,7 +16,7 @@ export const HELP_PAGES = [
     href: "/booking-requests",
     name: "Permintaan Booking",
   },
-  { key: "client", href: "/client", name: "Klien" },
+  { key: "customers", href: "/client", name: "Klien" },
   { key: "calendar", href: "/calendar", name: "Kalender" },
   { key: "collages", href: "/collages", name: "Kolase Instagram" },
   { key: "company-profile", href: "/company-profile", name: "Website" },
@@ -26,6 +26,11 @@ export const HELP_PAGES = [
   { key: "chat-template", href: "/chat-template", name: "Template Chat" },
   { key: "packages", href: "/packages", name: "Paket Layanan" },
   { key: "additional-cost", href: "/additional-cost", name: "Biaya Tambahan" },
+  {
+    key: "booking-requests",
+    href: "/booking-requests",
+    name: "Permintaan Booking",
+  },
   {
     key: "modal-template",
     href: "/modal-template",

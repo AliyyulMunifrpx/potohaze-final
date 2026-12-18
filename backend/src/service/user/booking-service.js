@@ -59,10 +59,9 @@ const detailSelect = {
     select: {
       id: true,
       additional_cost_id: true,
-      name: true,
+      name: true, // snapshot: nama saat biaya dicatat di booking ini (tidak ikut berubah kalau template diganti nama / dihapus)
       price: true,
       note: true,
-      additionalCost: { select: { name: true } },
     },
   },
 };
@@ -72,9 +71,9 @@ function toDetail({ additional_cost_booking, ...booking }, paid, dpPaid = 0, tot
     ...booking,
     additional_costs: additional_cost_booking.map((c) => ({
       id: c.id,
-      additional_cost_id: c.additional_cost_id, // null = biaya custom (khusus booking ini)
+      additional_cost_id: c.additional_cost_id, // null = biaya custom, ATAU template-nya sudah dihapus (sama saja: tinggal baris di booking ini)
       is_custom: c.additional_cost_id === null,
-      name: c.additionalCost?.name ?? c.name,
+      name: c.name,
       price: c.price,
       note: c.note,
     })),
@@ -140,13 +139,17 @@ async function create(user, params, { inTransaction } = {}) {
   if (new Set(costIds).size !== costIds.length) {
     throw new ResponseError(400, "DUPLICATE_ADDITIONAL_COST");
   }
+  // nama template disalin ke baris booking (snapshot), jadi ikut dibaca di sini
+  const templateNames = new Map();
   if (costIds.length > 0) {
-    const found = await prisma.additionalCost.count({
+    const found = await prisma.additionalCost.findMany({
       where: { id: { in: costIds }, user_id: user.id },
+      select: { id: true, name: true },
     });
-    if (found !== costIds.length) {
+    if (found.length !== costIds.length) {
       throw new ResponseError(404, "ADDITIONAL_COST_NOT_FOUND");
     }
+    for (const t of found) templateNames.set(t.id, t.name);
   }
 
   const total = pkg.price + costs.reduce((sum, c) => sum + c.price, 0);
@@ -156,7 +159,7 @@ async function create(user, params, { inTransaction } = {}) {
   // workflow milik user otomatis dibuatkan per booking (deadline kosong)
   const workflows = await prisma.workflow.findMany({
     where: { user_id: user.id },
-    select: { id: true },
+    select: { id: true, order: true },
   });
 
   // checklist booking = semua item template milik user + `checklist_items` tambahan dari client (kalau ada).
@@ -206,13 +209,13 @@ async function create(user, params, { inTransaction } = {}) {
         additional_cost_booking: {
           create: costs.map((c) => ({
             additional_cost_id: c.additional_cost_id ?? null,
-            name: c.name ?? null,
+            name: c.name ?? templateNames.get(c.additional_cost_id), // selalu terisi
             price: c.price,
             note: c.note || null,
           })),
         },
         workflow_booking: {
-          create: workflows.map((w) => ({ workflow_id: w.id })),
+          create: workflows.map((w) => ({ workflow_id: w.id, order: w.order })), // urutan template disalin; booking ini bisa mengubahnya sendiri
         },
         checklist_item: {
           create: checklistItems,

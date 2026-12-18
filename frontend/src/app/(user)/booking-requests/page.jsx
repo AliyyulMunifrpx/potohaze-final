@@ -123,14 +123,6 @@ export default function UserBookingRequestsPage() {
     <div className="flex min-h-full w-full flex-col gap-2 bg-surface">
       <div className="grid grid-cols-[1fr_auto] items-stretch gap-2">
         <MetricCard primary name="Menunggu Ditanggapi" value={pendingValue} />
-        <div className="flex items-center">
-          <Button
-            type="button"
-            secondary
-            label="Pengaturan Form"
-            onClick={() => setSettingsOpen(true)}
-          />
-        </div>
       </div>
 
       <TableSection
@@ -220,10 +212,6 @@ export default function UserBookingRequestsPage() {
         open={Boolean(selected)}
         request={selected}
         onClose={() => setSelected(null)}
-      />
-      <BookingFormSettingsModal
-        open={settingsOpen}
-        onClose={() => setSettingsOpen(false)}
       />
     </div>
   );

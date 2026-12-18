@@ -1,0 +1,39 @@
+// Tahap khusus per booking: baris tahap booking boleh TANPA tahap dari template (custom), punya nama sendiri
+// (untuk custom, atau mengganti nama tahap template di booking itu saja), dan punya urutan sendiri per booking.
+//
+// Ubah model `workflowBooking` yang sudah ada. Hanya baris bertanda <-- yang berubah / baru; field lain (misalnya
+// `drive_url` kalau masih ada di schema-mu) biarkan seperti di projectmu.
+
+// ---------------------------------------------------------------------------------------------------------------
+// Cara migrasi (pakai --create-only supaya SQL manualnya bisa ditulis di file migrasi yang sama):
+//
+//   npx prisma migrate dev --create-only --name booking_custom_steps
+//
+// Buka file `migration.sql` yang dihasilkan. Prisma akan menulis: ADD COLUMN "name", ADD COLUMN "order" ... DEFAULT 0,
+// DROP NOT NULL pada "workflow_id", mengganti foreign key, dan mengganti index. Tambahkan DUA blok SQL ini di
+// PALING BAWAH file itu (urutannya penting: backfill dulu):
+//
+//   -- 1) Baris lama: urutan di booking = urutan template-nya (tanpa ini semua baris lama bernilai 0 dan urutannya
+//   --    jatuh ke tie-break id, alias acak).
+//   UPDATE "workflowBooking" wb
+//   SET "order" = w."order"
+//   FROM "workflow" w
+//   WHERE wb."workflow_id" = w."id";
+//
+//   -- 2) Pengaman: tiap baris harus punya tahap dari template ATAU nama sendiri (custom).
+//   ALTER TABLE "workflowBooking"
+//     ADD CONSTRAINT "workflowBooking_template_or_name"
+//     CHECK ("workflow_id" IS NOT NULL OR "name" IS NOT NULL);
+//
+// Lalu: npx prisma migrate dev   (menerapkan migrasi + generate client)
+//
+// Catatan:
+//  - Aman untuk data lama: semua baris lama punya workflow_id terisi, jadi CHECK langsung terpenuhi.
+//  - Prisma belum mendukung CHECK di schema, makanya SQL-nya ditulis manual di migrasi. Sesuaikan nama tabel kalau
+//    kamu memakai @@map.
+//  - `@@index([booking_id])` yang lama boleh dihapus karena sudah tercakup `@@index([booking_id, order])`.
+//    Kalau Prisma tidak otomatis menghapusnya di migrasi, biarkan saja, tidak berbahaya.
+//  - `onDelete: Restrict` ditulis eksplisit karena untuk relasi opsional Prisma default-nya SetNull, dan itu
+//    berbahaya di sini: menghapus tahap template (tanpa menghapus barisnya dulu) akan mengubah baris progres jadi
+//    tahap custom tanpa nama. Kode hapus workflow menghapus barisnya lebih dulu, jadi Restrict tidak pernah
+//    kena di alur normal; ia cuma jaring pengaman.

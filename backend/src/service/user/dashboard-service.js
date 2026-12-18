@@ -41,11 +41,7 @@ async function get(user, params, now = new Date()) {
   const monthStart = localMidnight(monthFirst, tz);
   const nextMonthStart = localMidnight(nextMonthFirst(today), tz);
   const in7Days = new Date(now.getTime() + SESSIONS_WINDOW_DAYS * DAY_MS);
-  const followRanges = FOLLOW_UP_DAYS.map((n) => ({
-    n,
-    from: dayStart(n),
-    to: dayStart(n + 1),
-  }));
+  const followRanges = FOLLOW_UP_DAYS.map((n) => ({ n, from: dayStart(n), to: dayStart(n + 1) }));
 
   const [
     sessionsNext7,
@@ -61,11 +57,7 @@ async function get(user, params, now = new Date()) {
   ] = await Promise.all([
     // sesi 7 hari ke depan (rolling dari sekarang)
     prisma.booking.count({
-      where: {
-        user_id: userId,
-        status: { in: OPEN_STATUSES },
-        start_at: { gte: now, lt: in7Days },
-      },
+      where: { user_id: userId, status: { in: OPEN_STATUSES }, start_at: { gte: now, lt: in7Days } },
     }),
     // tahap workflow yang deadline-nya lewat dan belum ditandai selesai
     prisma.workflowBooking.count({
@@ -99,9 +91,7 @@ async function get(user, params, now = new Date()) {
     }),
     prisma.payment.groupBy({
       by: ["booking_id"],
-      where: {
-        booking: { user_id: userId, status: { in: RECEIVABLE_STATUSES } },
-      },
+      where: { booking: { user_id: userId, status: { in: RECEIVABLE_STATUSES } } },
       _sum: { paid: true },
     }),
     // booking bulan ini (kalender, bukan 30 hari bergulir)
@@ -114,10 +104,7 @@ async function get(user, params, now = new Date()) {
     }),
     // pembayaran masuk sejak tanggal 1 sampai sekarang
     prisma.payment.findMany({
-      where: {
-        booking: { user_id: userId },
-        payment_at: { gte: monthStart, lte: now },
-      },
+      where: { booking: { user_id: userId }, payment_at: { gte: monthStart, lte: now } },
       select: { payment_at: true, paid: true },
     }),
     // tugas hari ini: sesi pemotretan yang belum berakhir. Hanya booking CONFIRMED; INQUIRY / PENDING_DP
@@ -129,13 +116,7 @@ async function get(user, params, now = new Date()) {
         start_at: { gte: todayStart, lt: tomorrowStart },
         end_at: { gte: now },
       },
-      select: {
-        id: true,
-        name: true,
-        location: true,
-        start_at: true,
-        end_at: true,
-      },
+      select: { id: true, name: true, location: true, start_at: true, end_at: true },
     }),
     // tugas hari ini: tahap workflow yang deadline-nya hari ini dan belum selesai
     prisma.workflowBooking.findMany({
@@ -146,6 +127,7 @@ async function get(user, params, now = new Date()) {
       },
       select: {
         id: true,
+        name: true, // nama khusus booking ini (tahap custom / diganti nama); null = ikut nama template
         deadline: true,
         workflow: { select: { name: true } },
         booking: { select: { id: true, name: true, location: true } },
@@ -158,21 +140,12 @@ async function get(user, params, now = new Date()) {
         status: { in: OPEN_STATUSES },
         OR: followRanges.map((r) => ({ start_at: { gte: r.from, lt: r.to } })),
       },
-      select: {
-        id: true,
-        name: true,
-        whatsapp: true,
-        location: true,
-        start_at: true,
-        status: true,
-      },
+      select: { id: true, name: true, whatsapp: true, location: true, start_at: true, status: true },
     }),
   ]);
 
   // ---- piutang: booking belum lunas, total piutang, dan klien yang berutang ----
-  const paidMap = new Map(
-    paidRows.map((r) => [r.booking_id, r._sum.paid ?? 0]),
-  );
+  const paidMap = new Map(paidRows.map((r) => [r.booking_id, r._sum.paid ?? 0]));
   let unpaidBookings = 0;
   let totalReceivable = 0;
   const byClient = new Map();
@@ -229,24 +202,17 @@ async function get(user, params, now = new Date()) {
       _at: w.deadline,
       _rank: 1,
       type: "WORKFLOW",
-      workflow: w.workflow.name, // "Editing", "Cetak", ...
+      workflow: w.name ?? w.workflow?.name, // "Editing", "Cetak", ...
       workflow_booking_id: w.id,
       booking_id: w.booking.id,
       name: w.booking.name,
       location: w.booking.location,
       deadline: w.deadline,
     })),
-  ].sort(
-    (a, b) =>
-      a._at - b._at ||
-      a._rank - b._rank ||
-      a.booking_id.localeCompare(b.booking_id),
-  );
+  ].sort((a, b) => a._at - b._at || a._rank - b._rank || a.booking_id.localeCompare(b.booking_id));
 
   const shownTasks = tasks.slice(0, TASKS_LIMIT);
-  const sessionIds = shownTasks
-    .filter((t) => t.type === "SESSION")
-    .map((t) => t.booking_id);
+  const sessionIds = shownTasks.filter((t) => t.type === "SESSION").map((t) => t.booking_id);
   const checklistRows = sessionIds.length
     ? await prisma.bookingChecklistItem.groupBy({
         by: ["booking_id"],
@@ -254,13 +220,9 @@ async function get(user, params, now = new Date()) {
         _count: { _all: true },
       })
     : [];
-  const checklistMap = new Map(
-    checklistRows.map((r) => [r.booking_id, r._count._all]),
-  );
+  const checklistMap = new Map(checklistRows.map((r) => [r.booking_id, r._count._all]));
   const taskItems = shownTasks.map(({ _at, _rank, ...t }) =>
-    t.type === "SESSION"
-      ? { ...t, checklist_remaining: checklistMap.get(t.booking_id) ?? 0 }
-      : t,
+    t.type === "SESSION" ? { ...t, checklist_remaining: checklistMap.get(t.booking_id) ?? 0 } : t,
   );
 
   // ---- follow up: H-1 dulu, lalu H-3, lalu H-7 ----
@@ -272,9 +234,7 @@ async function get(user, params, now = new Date()) {
       location: b.location,
       status: b.status,
       start_at: b.start_at,
-      days_before: followRanges.find(
-        (r) => b.start_at >= r.from && b.start_at < r.to,
-      ).n,
+      days_before: followRanges.find((r) => b.start_at >= r.from && b.start_at < r.to).n,
     }))
     .sort((a, b) => a.days_before - b.days_before || a.start_at - b.start_at);
 
@@ -297,10 +257,7 @@ async function get(user, params, now = new Date()) {
     },
     tasks_today: { total: tasks.length, items: taskItems },
     follow_ups: { total: followUps.length, items: followUps }, // semua yang masuk kriteria, tanpa batas
-    unpaid_clients: {
-      total: unpaidClients.length,
-      items: unpaidClients.slice(0, UNPAID_CLIENTS_LIMIT),
-    },
+    unpaid_clients: { total: unpaidClients.length, items: unpaidClients.slice(0, UNPAID_CLIENTS_LIMIT) },
   };
 }
 

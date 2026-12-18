@@ -4,6 +4,7 @@ import { getAccess } from "../../lib/plan-access.js";
 import { isComproLive } from "../../lib/compro-access.js";
 import { canonicalTimeZone } from "../../lib/zoned-time.js";
 import { toPublicGallery } from "../../lib/gallery-state.js";
+import { byStepOrder, stepName } from "../../lib/workflow-steps.js";
 import { DEFAULT_TIMEZONE } from "../../config/dashboard.js";
 import {
   PUBLIC_TRACKING_REQUIRES_ACTIVE_PLAN,
@@ -30,9 +31,12 @@ async function getByToken(rawToken) {
       location: true,
       workflow_booking: {
         select: {
+          id: true,
+          name: true,
+          order: true,
           deadline: true,
           finish_at: true,
-          workflow: { select: { name: true, order: true } },
+          workflow: { select: { name: true } }, // null untuk tahap custom
         },
       },
       gallery: {
@@ -80,9 +84,7 @@ async function getByToken(rawToken) {
   // Tahap pertama yang belum selesai = sedang dikerjakan; sisanya menunggu.
   // Booking dibatalkan: nggak ada tahap "sedang dikerjakan".
   const cancelled = b.status === "CANCELLED";
-  const rows = [...b.workflow_booking].sort(
-    (x, y) => x.workflow.order - y.workflow.order,
-  );
+  const rows = [...b.workflow_booking].sort(byStepOrder); // urutan di booking ini (template + tahap custom)
   let currentTaken = cancelled;
   const steps = rows.map((r) => {
     let status = "PENDING";
@@ -92,7 +94,7 @@ async function getByToken(rawToken) {
       currentTaken = true;
     }
     return {
-      name: r.workflow.name,
+      name: stepName(r),
       status,
       deadline: r.deadline,
       finish_at: r.finish_at,
@@ -107,11 +109,7 @@ async function getByToken(rawToken) {
   const profile = b.user.company_profile;
   const comproLive =
     !!b.user.public_slug &&
-    (await isComproLive(
-      prisma,
-      profile && { ...profile, published_content: true },
-      b.user,
-    ));
+    (await isComproLive(prisma, profile && { ...profile, published_content: true }, b.user));
 
   // Sengaja TIDAK ikut: whatsapp klien, harga, pembayaran, catatan internal, nama editor, checklist.
   // whatsapp / logo di bawah adalah milik STUDIO (diisi fotografer di /business), supaya klien bisa menghubungi.

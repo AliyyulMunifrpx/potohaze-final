@@ -56,10 +56,18 @@ async function create(user, params) {
         select: { id: true },
       });
       if (bookings.length > 0) {
+        // urutan tiap booking itu sendiri (bisa sudah diurutkan ulang / punya tahap custom): tahap baru di paling akhir
+        const maxes = await tx.workflowBooking.groupBy({
+          by: ["booking_id"],
+          where: { booking_id: { in: bookings.map((b) => b.id) } },
+          _max: { order: true },
+        });
+        const next = new Map(maxes.map((m) => [m.booking_id, (m._max.order ?? 0) + 1]));
         await tx.workflowBooking.createMany({
           data: bookings.map((b) => ({
             workflow_id: workflow.id,
             booking_id: b.id,
+            order: next.get(b.id) ?? 1,
           })),
           skipDuplicates: true,
         });

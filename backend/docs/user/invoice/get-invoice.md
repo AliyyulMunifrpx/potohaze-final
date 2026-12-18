@@ -10,26 +10,26 @@ Data invoice untuk **satu pembayaran**. Backend hanya mengirim data; frontend ya
 
 Ditentukan dari `type` pembayaran itu sendiri (bukan dari input):
 
-| `invoice.type` | Invoice         |
-| -------------- | --------------- |
-| `DP`           | Invoice DP      |
-| `INSTALLMENT`  | Invoice cicilan |
-| `FULL`         | Invoice lunas   |
+| `invoice.type` | Invoice |
+| --- | --- |
+| `DP` | Invoice DP |
+| `INSTALLMENT` | Invoice cicilan |
+| `FULL` | Invoice lunas |
 
 ## Request
 
 Path:
 
-| Param       | Tipe   | Aturan                         |
-| ----------- | ------ | ------------------------------ |
-| `id`        | string | id booking (ULID, 26 karakter) |
-| `paymentId` | string | id pembayaran (uuid)           |
+| Param | Tipe | Aturan |
+| --- | --- | --- |
+| `id` | string | id booking (ULID, 26 karakter) |
+| `paymentId` | string | id pembayaran (uuid) |
 
 Query:
 
-| Param | Tipe   | Wajib | Aturan                                                                                                |
-| ----- | ------ | ----- | ----------------------------------------------------------------------------------------------------- |
-| `tz`  | string | tidak | nama zona IANA (mis. `Asia/Makassar`), menimpa zona akun. Hanya mengubah field `timezone` di response |
+| Param | Tipe | Wajib | Aturan |
+| --- | --- | --- | --- |
+| `tz` | string | tidak | nama zona IANA (mis. `Asia/Makassar`), menimpa zona akun. Hanya mengubah field `timezone` di response |
 
 ## Response sukses
 
@@ -72,18 +72,8 @@ Query:
       "location": "Kampus"
     },
     "items": [
-      {
-        "kind": "PACKAGE",
-        "name": "Wisuda Silver",
-        "price": 300000,
-        "note": null
-      },
-      {
-        "kind": "ADDITIONAL_COST",
-        "name": "Cetak foto",
-        "price": 100000,
-        "note": "2 cetak"
-      }
+      { "kind": "PACKAGE", "name": "Wisuda Silver", "price": 300000, "note": null },
+      { "kind": "ADDITIONAL_COST", "name": "Cetak foto", "price": 100000, "note": "2 cetak" }
     ],
     "payment": {
       "id": "00000000-0000-4000-8000-000000000002",
@@ -94,12 +84,7 @@ Query:
       "note": null
     },
     "previous_payments": [
-      {
-        "payment_no": "001",
-        "payment_at": "2026-12-01T03:00:00.000Z",
-        "paid": 150000,
-        "type": "DP"
-      }
+      { "payment_no": "001", "payment_at": "2026-12-01T03:00:00.000Z", "paid": 150000, "type": "DP" }
     ],
     "summary": {
       "total_price": 450000,
@@ -121,7 +106,7 @@ Query:
 - `invoice.issued_at`: sama dengan `payment.payment_at` (ISO UTC). Format ke `timezone` di frontend.
 - `business`: dari data bisnis user (`/api/business`). Semua field `null` kalau belum diisi; frontend perlu menyembunyikan baris yang kosong.
 - `client`: salinan data di booking. `email`, `instagram`, `address` hanya terisi kalau booking terhubung ke data klien (`customer`), selain itu `null`.
-- `items`: paket (snapshot nama dan harga saat booking dibuat) lalu biaya tambahan. Jumlah harganya sama dengan `summary.total_price`.
+- `items`: paket (snapshot nama dan harga saat booking dibuat) lalu biaya tambahan (dari master maupun custom, sama-sama `kind: "ADDITIONAL_COST"` dengan `name` yang tersimpan di booking itu: nggak berubah walau jenis di master diganti nama / dihapus). Jumlah harganya sama dengan `summary.total_price`.
 - `previous_payments`: pembayaran yang urutannya **sebelum** pembayaran ini (urut `payment_at`, lalu `payment_no`). Kosong untuk pembayaran pertama.
 - `summary`: dihitung **sampai pembayaran ini**:
   - `paid_before`: jumlah pembayaran sebelumnya
@@ -138,9 +123,9 @@ Query:
 
 ## Error
 
-| Status | Code                               | Kapan                                                                         |
-| ------ | ---------------------------------- | ----------------------------------------------------------------------------- |
-| 400    | pesan validasi                     | `id` bukan ULID, `paymentId` bukan uuid, atau `tz` bukan zona IANA yang valid |
-| 401    | `UNAUTHORIZED` / `SESSION_EXPIRED` | Belum login / sesi habis                                                      |
-| 404    | `BOOKING_NOT_FOUND`                | Booking nggak ada / bukan milik user                                          |
-| 404    | `PAYMENT_NOT_FOUND`                | Pembayaran nggak ada di booking itu                                           |
+| Status | Code | Kapan |
+| --- | --- | --- |
+| 400 | pesan validasi | `id` bukan ULID, `paymentId` bukan uuid, atau `tz` bukan zona IANA yang valid |
+| 401 | `UNAUTHORIZED` / `SESSION_EXPIRED` | Belum login / sesi habis |
+| 404 | `BOOKING_NOT_FOUND` | Booking nggak ada / bukan milik user |
+| 404 | `PAYMENT_NOT_FOUND` | Pembayaran nggak ada di booking itu |

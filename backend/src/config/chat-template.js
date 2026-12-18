@@ -36,6 +36,11 @@ export const CHAT_PLACEHOLDERS = Object.freeze([
   { key: "status_bayar", example: "Belum lunas", description: "Belum bayar / Belum lunas / Lunas", needs: null },
   { key: "rekening", example: "BCA 1234567890 a.n. Hann", description: "Daftar rekening (satu baris per rekening)", needs: "bank_account" },
   { key: "link_drive", example: "https://drive.google.com/...", description: "Link Google Drive gallery booking", needs: "gallery" },
+  // Placeholder tagihan level KLIEN (dipakai endpoint render klien: tombol chat di data klien / dashboard "klien belum lunas").
+  // Di render booking, ketiganya nggak terisi (placeholder dibiarkan dan masuk `missing`).
+  { key: "piutang", example: "Rp450.000", description: "Total sisa tagihan SEMUA booking klien yang belum lunas (angkanya sama dengan di dashboard). Hanya terisi di render klien", needs: "client" },
+  { key: "jumlah_booking", example: "2", description: "Jumlah booking klien yang masih punya sisa tagihan. Hanya terisi di render klien", needs: "client" },
+  { key: "rincian", example: "• Wisuda, 10 Des 2026 — sisa Rp200.000\n• Prewedding, 20 Des 2026 — sisa Rp250.000", description: "Satu baris per booking yang belum lunas (jenis sesi, tanggal sesi, sisa), urut dari sesi terlama. Hanya terisi di render klien", needs: "client" },
   { key: "no_nota", example: "INV-5YNPQD9A-002", description: "Nomor invoice pembayaran", needs: "payment" },
   { key: "judul_nota", example: "Invoice Cicilan", description: "Invoice DP / Invoice Cicilan / Invoice Lunas (sesuai jenis pembayaran)", needs: "payment" },
   { key: "label_bayar", example: "Cicilan 2", description: "DP / Cicilan N / Pelunasan", needs: "payment" },

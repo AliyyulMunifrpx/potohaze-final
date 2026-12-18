@@ -7,6 +7,7 @@ Template pesan WhatsApp ke klien. Isinya teks bebas dengan placeholder seperti `
 1. Editor template: `GET /api/chat-templates/placeholders` untuk daftar placeholder + jenis template.
 2. Tombol di detail booking: `GET /api/chat-templates?kind=DP_REQUEST` untuk template tombol itu.
 3. Tombol ditekan: `GET /api/bookings/:id/chat-templates/:templateId/render` -> tampilkan `text`, peringatkan kalau `missing` tidak kosong, lalu buka `https://wa.me/<nomor>?text=<text>`.
+4. Tombol tagih piutang di data klien / dashboard "klien belum lunas": `GET /api/chat-templates?kind=PAYMENT_REMINDER`, lalu `GET /api/customers/:id/chat-templates/:templateId/render` (id klien = `unpaid_clients[].customer_id`). Sama seperti langkah 3, tapi diisi dari piutang **semua** booking klien itu. Angka bayar (`{total}`, `{dibayar}`, `{sisa}`, ...) diisi dari semua booking klien yang belum lunas; placeholder khusus satu sesi (`{tanggal}`, `{paket}`, ...) nggak terisi (masuk `missing`).
 
 ## Aturan
 
@@ -19,20 +20,21 @@ Template pesan WhatsApp ke klien. Isinya teks bebas dengan placeholder seperti `
 
 ## Endpoint
 
-| Method | URL                                                   | Doc                                                            |
-| ------ | ----------------------------------------------------- | -------------------------------------------------------------- |
-| GET    | `/api/chat-templates/placeholders`                    | [placeholders.md](placeholders.md)                             |
-| GET    | `/api/chat-templates`                                 | [list-chat-templates.md](list-chat-templates.md)               |
-| GET    | `/api/chat-templates/:id`                             | [get-chat-template.md](get-chat-template.md)                   |
-| POST   | `/api/chat-templates`                                 | [create-chat-template.md](create-chat-template.md)             |
-| PATCH  | `/api/chat-templates/:id`                             | [update-chat-template.md](update-chat-template.md)             |
-| DELETE | `/api/chat-templates/:id`                             | [delete-chat-template.md](delete-chat-template.md)             |
-| GET    | `/api/bookings/:id/chat-templates/:templateId/render` | [render-chat-template.md](render-chat-template.md)             |
-| GET    | `/api/admin/chat-templates`                           | [admin-list-chat-templates.md](admin-list-chat-templates.md)   |
-| GET    | `/api/admin/chat-templates/:id`                       | [admin-get-chat-template.md](admin-get-chat-template.md)       |
-| POST   | `/api/admin/chat-templates`                           | [admin-create-chat-template.md](admin-create-chat-template.md) |
-| PATCH  | `/api/admin/chat-templates/:id`                       | [admin-update-chat-template.md](admin-update-chat-template.md) |
-| DELETE | `/api/admin/chat-templates/:id`                       | [admin-delete-chat-template.md](admin-delete-chat-template.md) |
+| Method | URL                                                    | Doc                                                                  |
+| ------ | ------------------------------------------------------ | -------------------------------------------------------------------- |
+| GET    | `/api/chat-templates/placeholders`                     | [placeholders.md](placeholders.md)                                   |
+| GET    | `/api/chat-templates`                                  | [list-chat-templates.md](list-chat-templates.md)                     |
+| GET    | `/api/chat-templates/:id`                              | [get-chat-template.md](get-chat-template.md)                         |
+| POST   | `/api/chat-templates`                                  | [create-chat-template.md](create-chat-template.md)                   |
+| PATCH  | `/api/chat-templates/:id`                              | [update-chat-template.md](update-chat-template.md)                   |
+| DELETE | `/api/chat-templates/:id`                              | [delete-chat-template.md](delete-chat-template.md)                   |
+| GET    | `/api/bookings/:id/chat-templates/:templateId/render`  | [render-chat-template.md](render-chat-template.md)                   |
+| GET    | `/api/customers/:id/chat-templates/:templateId/render` | [render-customer-chat-template.md](render-customer-chat-template.md) |
+| GET    | `/api/admin/chat-templates`                            | [admin-list-chat-templates.md](admin-list-chat-templates.md)         |
+| GET    | `/api/admin/chat-templates/:id`                        | [admin-get-chat-template.md](admin-get-chat-template.md)             |
+| POST   | `/api/admin/chat-templates`                            | [admin-create-chat-template.md](admin-create-chat-template.md)       |
+| PATCH  | `/api/admin/chat-templates/:id`                        | [admin-update-chat-template.md](admin-update-chat-template.md)       |
+| DELETE | `/api/admin/chat-templates/:id`                        | [admin-delete-chat-template.md](admin-delete-chat-template.md)       |
 
 Rekening untuk `{rekening}`: lihat [../bank-account/overview.md](../bank-account/overview.md). DP diminta untuk `{dp}`: lihat [../booking/dp-amount.md](../booking/dp-amount.md).
 

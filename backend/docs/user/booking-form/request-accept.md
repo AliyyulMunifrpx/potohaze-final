@@ -1,6 +1,6 @@
 # POST /api/booking-requests/:id/accept
 
-**Auth**: cookie. **Plan**: semua (tunduk pada kuota booking plan: free maks 3).
+**Auth**: cookie. **Plan**: semua (tunduk pada kuota booking plan: free maks 5).
 
 Membuat **booking sungguhan** (status `INQUIRY`) dari permintaan, lewat jalur yang sama dengan `POST /api/bookings` (semua aturan booking berlaku). Body = field booking yang **belum ada di permintaan**; field yang sama di body menggantikan isi permintaan.
 
