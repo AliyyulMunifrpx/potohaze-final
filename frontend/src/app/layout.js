@@ -84,6 +84,9 @@ export const metadata = {
     email: false,
     address: false,
   },
+  verification: {
+    google: "wT0Ml1QryzZzgy8H9ytBvTLYujvC34l9KjNj6kuk3HE",
+  },
 };
 
 export const viewport = {
