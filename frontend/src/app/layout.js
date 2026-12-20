@@ -120,6 +120,21 @@ const jsonLd = {
       operatingSystem: "Web",
       description: DESCRIPTION,
       url: SITE_URL,
+      offers: [
+        { "@type": "Offer", name: "Free", price: "0", priceCurrency: "IDR" },
+        {
+          "@type": "Offer",
+          name: "PRO 30 hari",
+          price: "20000",
+          priceCurrency: "IDR",
+        },
+        {
+          "@type": "Offer",
+          name: "PRO 365 hari",
+          price: "200000",
+          priceCurrency: "IDR",
+        },
+      ],
     },
   ],
 };
