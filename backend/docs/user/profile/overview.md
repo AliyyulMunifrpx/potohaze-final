@@ -19,7 +19,7 @@ Semua endpoint: **login (cookie)**, **tanpa cek plan** (trial / expired tetap bo
 ## Aturan ringkas
 
 - **Nama / zona waktu**: lewat PATCH biasa. Email dan password **tidak** bisa lewat PATCH `/me` (ditolak 400); keduanya punya endpoint sendiri.
-- **Email**: perlu konfirmasi di **email lama dan email baru** (Supabase "Secure email change"). Email akun baru berganti setelah keduanya dikonfirmasi. Tidak minta password. Akun Google boleh.
+- **Email**: perlu konfirmasi di **email lama dan email baru** (Supabase "Secure email change"). Email akun baru berganti setelah keduanya dikonfirmasi. Tidak minta password. Akun Google (saja atau gabungan) tidak boleh ganti email: EMAIL_MANAGED_BY_GOOGLE.
 - **Password**: kirim password lama + baru. Akun yang hanya login lewat Google tidak punya password -> `PASSWORD_NOT_SET`. Setelah berhasil, **session lain keluar, session sekarang tetap**.
 - **Foto**: diunggah lewat backend (maks 2 MB, JPEG / PNG / WebP), disimpan di bucket publik Supabase Storage.
 

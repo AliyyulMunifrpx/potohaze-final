@@ -1,7 +1,6 @@
 import { prisma } from "../../lib/database.js";
 import { ResponseError } from "../../error/response-error.js";
 import { getAccess } from "../../lib/plan-access.js";
-import { publicMidtransConfig } from "../../lib/midtrans.js";
 import { syncUserPendingOrders } from "../../lib/subscription-order-sync.js";
 import { TRIAL_DAYS } from "../../config/plan.js";
 import { SUBSCRIPTION_PLANS, SYNC_MIN_INTERVAL_MS } from "../../config/billing.js";
@@ -34,8 +33,8 @@ export async function getFresh(id) {
   return toSubscription(user);
 }
 
-// Status langganan. Kalau user punya order yang masih menunggu bayar, ditanyakan ke Midtrans (paling sering
-// sekali per 30 detik per order, kegagalan Midtrans nggak pernah membuat endpoint ini error). Ini jaring
+// Status langganan. Kalau user punya order yang masih menunggu bayar, ditanyakan ke Fintar (paling sering
+// sekali per 30 detik per order, kegagalan Fintar nggak pernah membuat endpoint ini error). Ini jaring
 // pengaman kalau webhook terlewat: user yang sudah bayar tetap jadi PRO begitu dia membuka aplikasi.
 async function getSubscription(user) {
   const changed = await syncUserPendingOrders(user.id, { minIntervalMs: SYNC_MIN_INTERVAL_MS });
@@ -43,11 +42,10 @@ async function getSubscription(user) {
   return toSubscription(user);
 }
 
-// Daftar paket + data yang dibutuhkan frontend buat membuka Snap (client key memang publik).
+// Daftar paket. Halaman bayar dibuka dengan checkout_url dari POST /checkout, jadi frontend nggak butuh key apa pun.
 async function getPlans() {
   return {
     plans: Object.values(SUBSCRIPTION_PLANS).map(({ code, name, days, price }) => ({ code, name, days, price })),
-    midtrans: publicMidtransConfig(),
   };
 }
 

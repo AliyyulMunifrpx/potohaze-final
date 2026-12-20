@@ -2,14 +2,14 @@ import { randomUUID } from "node:crypto";
 import { prisma } from "../../lib/database.js";
 import { validate } from "../../validation/validation.js";
 import { ResponseError } from "../../error/response-error.js";
-import { createSnapTransaction } from "../../lib/midtrans.js";
+import { createPayment } from "../../lib/fintar.js";
 import { syncOrder, syncUserPendingOrders } from "../../lib/subscription-order-sync.js";
 import { getFresh } from "./subscription-service.js";
 import { checkoutValidation, orderIdValidation } from "../../validation/user/subscription-validation.js";
 import {
   SUBSCRIPTION_PLANS,
   ORDER_ID_PREFIX,
-  SNAP_PAGE_EXPIRY_HOURS,
+  PAYMENT_EXPIRY_MINUTES,
   REUSE_MIN_REMAINING_MS,
   MAX_PENDING_ORDERS,
   SYNC_MIN_INTERVAL_MS,
@@ -18,6 +18,7 @@ import {
 } from "../../config/billing.js";
 
 const HOUR_MS = 60 * 60 * 1000;
+const MINUTE_MS = 60 * 1000;
 const OPEN = ["PENDING", "FAILED"];
 
 function toOrder(o) {
@@ -30,9 +31,8 @@ function toOrder(o) {
     amount: o.amount,
     status: o.status,
     payment_type: o.payment_type,
-    // token + link bayar cuma berguna selama masih menunggu bayar
-    snap_token: pending ? o.snap_token : null,
-    redirect_url: pending ? o.redirect_url : null,
+    // link bayar cuma berguna selama masih menunggu bayar
+    checkout_url: pending ? o.checkout_url : null,
     expires_at: o.expires_at,
     paid_at: o.paid_at,
     applied_ends_at: o.applied_ends_at,
@@ -60,7 +60,7 @@ async function checkout(user, params) {
       status: "PENDING",
       amount: plan.price,
       days: plan.days,
-      snap_token: { not: null },
+      checkout_url: { not: null },
       expires_at: { gt: new Date(now.getTime() + REUSE_MIN_REMAINING_MS) },
     },
     orderBy: { created_at: "desc" },
@@ -72,7 +72,7 @@ async function checkout(user, params) {
   });
   if (recentPending >= MAX_PENDING_ORDERS) throw new ResponseError(429, "TOO_MANY_PENDING_ORDERS");
 
-  // Order dicatat DULU, baru ke Midtrans: webhook nggak pernah datang untuk order yang belum ada di database.
+  // Order dicatat DULU, baru ke Fintar: webhook nggak pernah datang untuk order yang belum ada di database.
   const id = `${ORDER_ID_PREFIX}${randomUUID()}`;
   await prisma.subscription_order.create({
     data: {
@@ -82,19 +82,20 @@ async function checkout(user, params) {
       days: plan.days,
       amount: plan.price,
       status: "PENDING",
-      expires_at: new Date(now.getTime() + SNAP_PAGE_EXPIRY_HOURS * HOUR_MS),
+      expires_at: new Date(now.getTime() + PAYMENT_EXPIRY_MINUTES * MINUTE_MS),
     },
   });
 
-  let snap;
+  let payment;
   try {
-    snap = await createSnapTransaction({
+    payment = await createPayment({
       orderId: id,
       amount: plan.price,
-      itemId: plan.code,
       itemName: plan.name,
+      description: `Langganan ${plan.name}`,
       customer: { name: user.name, email: user.email },
-      expiryHours: SNAP_PAGE_EXPIRY_HOURS,
+      expiresInMinutes: PAYMENT_EXPIRY_MINUTES,
+      methods: plan.payment_methods,
     });
   } catch (e) {
     await prisma.subscription_order.updateMany({ where: { id, status: "PENDING" }, data: { status: "FAILED" } });
@@ -103,7 +104,7 @@ async function checkout(user, params) {
 
   const order = await prisma.subscription_order.update({
     where: { id },
-    data: { snap_token: snap.token, redirect_url: snap.redirect_url },
+    data: { checkout_url: payment.checkout_url, gateway_transaction_id: payment.id },
   });
   return { reused: false, order: toOrder(order) };
 }
@@ -118,8 +119,8 @@ async function listOrders(user) {
   return orders.map(toOrder);
 }
 
-// Dipanggil frontend (polling) setelah Snap bilang sukses: webhook bisa telat beberapa detik, jadi kalau order
-// masih menunggu, status ditanyakan langsung ke Midtrans. Respons membawa status langganan terbaru.
+// Dipanggil frontend (polling) setelah pembeli kembali dari halaman bayar: webhook bisa telat beberapa detik, jadi
+// kalau order masih menunggu, status ditanyakan langsung ke Fintar. Respons membawa status langganan terbaru.
 async function getOrder(user, params) {
   const req = validate(orderIdValidation, params);
 
@@ -132,7 +133,7 @@ async function getOrder(user, params) {
     try {
       order = (await syncOrder(order.id, { timeoutMs: 8000 })) ?? order;
     } catch (e) {
-      // Midtrans sedang bermasalah: kembalikan data yang ada, frontend tinggal polling lagi
+      // Fintar sedang bermasalah: kembalikan data yang ada, frontend tinggal polling lagi
       console.error(`[billing] sync order ${order.id} gagal:`, e?.message);
     }
   }

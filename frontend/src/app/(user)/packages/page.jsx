@@ -70,7 +70,12 @@ function PackageCard({ pkg, onEdit, onDelete }) {
                     item.is_active === false ? "line-through opacity-60" : ""
                   }
                 >
-                  {item.name}
+                  <span className="break-words">{item.name}</span>
+                  {item.note && (
+                    <span className="block break-words text-xs opacity-70">
+                      {item.note}
+                    </span>
+                  )}
                 </li>
               ))}
             </ul>
@@ -88,13 +93,7 @@ function PackageCard({ pkg, onEdit, onDelete }) {
           className="w-full flex-1"
           onClick={onEdit}
         />
-        <Button
-          type="button"
-          secondary
-          label="Hapus"
-          className="bg-secondary/5 text-destructive"
-          onClick={onDelete}
-        />
+        <Button type="button" cancel label="Hapus" onClick={onDelete} />
       </div>
     </li>
   );

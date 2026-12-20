@@ -4,10 +4,10 @@ Rekening bank / e-wallet milik fotografer. Dipakai untuk placeholder `{rekening}
 
 ## Aturan
 
-- Maksimal 10 rekening per user. Urut berdasarkan `sort_order` (kecil dulu), lalu waktu dibuat.
+- Maksimal 15 rekening per user. Urut berdasarkan `sort_order` (kecil dulu), lalu waktu dibuat.
 - `account_number` disimpan sebagai teks (angka 0 di depan nggak hilang), 3–34 karakter: huruf, angka, spasi, titik, strip. Nomor e-wallet (DANA, OVO, dst) juga lewat sini.
 - Hanya milik sendiri; milik user lain -> `404 BANK_ACCOUNT_NOT_FOUND`.
-- Tulis (POST / PATCH / DELETE) butuh trial atau PRO aktif. `GET` selalu boleh.
+- tidak butuh trial atau PRO aktif.
 
 ## Endpoint
 
@@ -38,5 +38,5 @@ Rekening bank / e-wallet milik fotografer. Dipakai untuk placeholder `{rekening}
 | ------ | ---------------------------------- | ------------------------------------- |
 | 401    | `UNAUTHORIZED` / `SESSION_EXPIRED` | belum login / sesi habis              |
 | 404    | `BANK_ACCOUNT_NOT_FOUND`           | rekening nggak ada / bukan milik user |
-| 400    | `BANK_ACCOUNT_LIMIT_REACHED`       | sudah 10 rekening, `details.max`      |
+| 400    | `BANK_ACCOUNT_LIMIT_REACHED`       | sudah 15 rekening, `details.max`      |
 | 400    | pesan validasi Joi                 | body / param tidak valid              |

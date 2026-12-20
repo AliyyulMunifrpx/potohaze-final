@@ -1,15 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import Button from "../button.jsx";
 import ConfirmModal from "../confirm-modal.jsx";
 import QueryState from "../query-state.jsx";
 import UniversalTag from "../tag.jsx";
 import notify from "../../lib/notify.js";
 import { normalizeApiError } from "../../lib/api/errors.js";
-import { usesProQuota } from "../../lib/settings-utils.js";
-import { useSubscription } from "../../features/user/subscription/hooks.js";
 import {
   useBookingTracking,
   useSetBookingTracking,
@@ -19,20 +16,17 @@ import { trackingUrl } from "../../features/public/tracking/utils.js";
 
 /*
   Link tracking publik satu booking (/track/[token]). Mati secara default, dinyalakan
-  fotografer per booking. Menyalakan dan mengganti link butuh trial / PRO aktif;
-  membaca tidak. Gallery dan progres klien dibuka lewat link ini.
+  fotografer per booking. Bisa dipakai semua plan (Free maupun Pro). Gallery dan
+  progres klien dibuka lewat link ini.
 */
 export default function BookingTrackingSection({ bookingId }) {
   const { data, isLoading, isFetching, refetch } =
     useBookingTracking(bookingId);
-  const { data: sub } = useSubscription();
   const setMutation = useSetBookingTracking();
   const regenerateMutation = useRegenerateBookingTracking();
 
   const [confirmRegenerate, setConfirmRegenerate] = useState(false);
 
-  // Selama status langganan belum dimuat dianggap boleh, supaya tombol tidak berkedip
-  const canWrite = !sub || usesProQuota(sub);
   const busy = setMutation.isPending || regenerateMutation.isPending;
   const origin = typeof window === "undefined" ? "" : window.location.origin;
 
@@ -124,18 +118,6 @@ export default function BookingTrackingSection({ bookingId }) {
                 </p>
               )}
 
-              {!canWrite && (
-                <p
-                  role="status"
-                  className="rounded-lg border border-accent/40 bg-accent/10 p-3 text-sm"
-                >
-                  Menyalakan atau mengganti link butuh trial atau PRO aktif.{" "}
-                  <Link href="/subscriptions" className="text-accent underline">
-                    Lihat langganan
-                  </Link>
-                </p>
-              )}
-
               <div className="flex flex-wrap items-center gap-2">
                 <Button
                   type="button"
@@ -143,7 +125,7 @@ export default function BookingTrackingSection({ bookingId }) {
                     tracking.enabled ? "bg-red-500 text-white py-2" : "py-2"
                   }
                   label={tracking.enabled ? "Matikan" : "Nyalakan"}
-                  disabled={!canWrite || busy}
+                  disabled={busy}
                   onClick={() => handleToggle(tracking.enabled)}
                 />
 
@@ -159,12 +141,10 @@ export default function BookingTrackingSection({ bookingId }) {
                     <Button
                       href={url}
                       target="_blank"
-                      label={"Buka"}
                       rel="noopener noreferrer"
+                      label="Buka"
                       className="py-2"
-                    >
-                      Buka
-                    </Button>
+                    />
                   </>
                 )}
 
@@ -174,7 +154,7 @@ export default function BookingTrackingSection({ bookingId }) {
                     secondary
                     className="bg-primary py-2"
                     label="Buat link baru"
-                    disabled={!canWrite || busy}
+                    disabled={busy}
                     onClick={() => setConfirmRegenerate(true)}
                   />
                 )}

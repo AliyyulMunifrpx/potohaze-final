@@ -14,7 +14,13 @@ export const web = express();
 web.get("/health", healthHandler);
 
 web.use(cors({ origin: getAllowedOrigins(), credentials: true }));
-web.use(express.json());
+web.use(
+  express.json({
+    verify: (req, _res, buf) => {
+      req.rawBody = buf;
+    },
+  }),
+);
 web.use(cookieParser());
 web.use(originGuard);
 web.set("trust proxy", 1);

@@ -18,6 +18,7 @@ import HelpButton from "./help/help-button.jsx";
 import BookingFormSettingsModal from "./booking-requests/booking-form-settings-modal.jsx";
 import { MdOutlineSettings } from "react-icons/md";
 import { CiSettings } from "react-icons/ci";
+import BankAccountFormModal from "./bank-account-form-modal.jsx";
 
 export default function TopbarActions({ user, compact = false }) {
   const pathname = usePathname();
@@ -25,7 +26,12 @@ export default function TopbarActions({ user, compact = false }) {
   const [openAction, setOpenAction] = useState(null);
   const closeAction = () => setOpenAction(null);
   const router = useRouter();
-  const proLabel = user.plan === "PRO" ? "Akun Pro" : "Beli Pro";
+  const proLabel =
+    user.trial_ends_at === null
+      ? "Coba Gratis"
+      : user.plan === "PRO" || user.plan === "TRIAL"
+        ? "Akun Pro"
+        : "Beli Pro";
   const url = pathname;
   const isRequests = page?.action?.key === "requests";
   return (
@@ -83,6 +89,10 @@ export default function TopbarActions({ user, compact = false }) {
         open={openAction === "chat-template"}
         onClose={closeAction}
       />
+      <BankAccountFormModal
+        open={openAction === "bank-accounts"}
+        onClose={closeAction}
+      ></BankAccountFormModal>
       <PackageModal open={openAction === "package"} onClose={closeAction} />
       <BookingFormSettingsModal
         open={openAction === "requests"}

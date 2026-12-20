@@ -11,7 +11,11 @@ const META = [
     name: "Sesi 7 hari ke depan",
     format: "number",
   },
-  { key: "editing_in_progress", name: "Editing berlangsung", format: "number" },
+  {
+    key: "editing_in_progress",
+    name: "Sedang dikerjakan",
+    format: "number",
+  },
   { key: "unpaid_bookings", name: "Booking belum lunas", format: "number" },
   {
     key: "bookings_this_month",

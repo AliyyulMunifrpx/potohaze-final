@@ -11,7 +11,7 @@ import {
   resetPasswordValidation,
   forgotPasswordValidation,
 } from "../../validation/auth/auth-validation.js";
-
+import { isGoogleOnlyEmail } from "../../lib/auth-providers.js";
 function toSession(session) {
   return {
     access_token: session.access_token,
@@ -27,7 +27,8 @@ function toSession(session) {
 // (lihat syncUser), jadi nggak ada akun setengah jadi / yatim di Postgres.
 async function register(params) {
   const req = validate(registerValidation, params);
-
+  if (await isGoogleOnlyEmail(req.email))
+    throw new ResponseError(409, "EMAIL_USES_GOOGLE");
   const { data, error } = await createAuthClient().auth.signUp({
     email: req.email,
     password: req.password,
@@ -92,6 +93,12 @@ async function login(params) {
   if (error) {
     if (error.code === "email_not_confirmed") {
       throw new ResponseError(403, "EMAIL_NOT_CONFIRMED");
+    }
+    if (
+      error.status === 400 &&
+      (await isGoogleOnlyEmail(req.email).catch(() => false))
+    ) {
+      throw new ResponseError(400, "EMAIL_USES_GOOGLE");
     }
     throw new ResponseError(401, "INCORRECT_EMAIL_OR_PASSWORD");
   }

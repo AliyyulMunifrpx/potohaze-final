@@ -71,20 +71,19 @@ export default function AdditionalCostsSection({ bookingId, costs }) {
       header: "Aksi",
       render: (row) => (
         <span className="flex items-center justify-end gap-3">
-          <button
+          <Button
             type="button"
+            label={"Ubah"}
             onClick={() => setEditingCost(row)}
-            className="cursor-pointer text-sm text-accent hover:underline"
-          >
-            Ubah
-          </button>
-          <button
+            className="p-2"
+          ></Button>
+          <Button
             type="button"
+            cancel
+            label={"Hapus"}
             onClick={() => setDeletingCost(row)}
-            className="cursor-pointer text-sm text-destructive hover:underline"
-          >
-            Hapus
-          </button>
+            className="p-2"
+          ></Button>
         </span>
       ),
     },

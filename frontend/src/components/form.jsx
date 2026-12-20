@@ -245,7 +245,7 @@ export default function Form({
         {cancelLabel && (
           <Button
             type="button"
-            secondary
+            cancel
             label={cancelLabel}
             onClick={onCancel}
             disabled={submitting}

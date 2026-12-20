@@ -158,7 +158,7 @@ export default function BookingRescheduleModal({
         <div className="flex items-center justify-end gap-2">
           <Button
             type="button"
-            secondary
+            cancel
             label="Batal"
             disabled={saving}
             onClick={onClose}

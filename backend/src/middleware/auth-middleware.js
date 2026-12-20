@@ -7,6 +7,7 @@ import {
   setAuthCookies,
   clearAuthCookies,
 } from "../lib/auth-cookies.js";
+import { authFlags, providersOf } from "../lib/auth-providers.js";
 
 // Request paralel yang bawa refresh token sama nggak boleh refresh berkali-kali
 // (refresh token Supabase dirotasi, refresh kedua bisa bikin session mati).
@@ -66,6 +67,17 @@ export async function authMiddleware(req, res, next) {
 
     req.user = user;
     req.token = accessToken; // dipakai logout
+    req.auth = await authFlags(authUser).catch((e) => {
+      console.error("auth: gagal cek password akun", e?.message);
+      const has_google = providersOf(authUser).includes("google");
+      const has_password = providersOf(authUser).includes("email");
+      return {
+        has_password,
+        has_google,
+        can_change_password: has_password,
+        can_change_email: !has_google,
+      };
+    });
     next();
   } catch (e) {
     next(e);

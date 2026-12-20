@@ -1,6 +1,6 @@
 # PUT /api/bookings/:id/tracking
 
-**Auth**: cookie. **Plan**: butuh trial / PRO aktif.
+**Auth**: cookie. **Plan**: tidak dicek (bebas, termasuk akun free).
 
 Nyalakan atau matikan link. Token dibuat saat pertama kali dinyalakan.
 
@@ -18,4 +18,4 @@ Body:
 
 Idempotent: menyalakan yang sudah menyala tidak mengganti token.
 
-Error: `400` validasi, `404 BOOKING_NOT_FOUND`, `403` plan (`PLAN_NOT_SELECTED`, `TRIAL_EXPIRED`, `PLAN_EXPIRED`).
+Error: `400` validasi, `404 BOOKING_NOT_FOUND`.

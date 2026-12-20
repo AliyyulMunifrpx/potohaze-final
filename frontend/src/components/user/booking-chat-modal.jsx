@@ -4,10 +4,9 @@ import { useEffect, useId, useState } from "react";
 import Link from "next/link";
 import ResponsiveModal from "../responsive-modal.jsx";
 import QueryState from "../query-state.jsx";
-import Button from "../button.jsx";
+import ChatMessagePanel from "./chat-message-panel.jsx";
 import { INPUT_CLASS } from "../editable-field.jsx";
-import notify from "../../lib/notify.js";
-import { formatRupiah, whatsappUrl } from "../../lib/format.js";
+import { formatRupiah } from "../../lib/format.js";
 import {
   useChatTemplates,
   useRenderChatTemplate,
@@ -16,7 +15,6 @@ import { useBookingPayments } from "../../features/user/booking/hooks.js";
 import {
   KIND_LABELS,
   kindLabel,
-  describeMissing,
 } from "../../features/user/chat-template/utils.js";
 
 const PAYMENT_TYPE = { DP: "DP", INSTALLMENT: "Cicilan", FULL: "Pelunasan" };
@@ -33,11 +31,9 @@ export default function BookingChatModal({ open, onClose, booking }) {
 
   const [templateId, setTemplateId] = useState("");
   const [paymentId, setPaymentId] = useState("");
-  const [text, setText] = useState("");
   const [kindFilter, setKindFilter] = useState("");
 
   const paymentSelectId = useId();
-  const textId = useId();
 
   const renderQuery = useRenderChatTemplate(
     bookingId,
@@ -50,15 +46,8 @@ export default function BookingChatModal({ open, onClose, booking }) {
     if (!open) return;
     setTemplateId("");
     setPaymentId("");
-    setText("");
     setKindFilter("");
   }, [open, booking?.id]);
-
-  // Teks hasil render masuk ke kotak yang bisa diedit. Tergantung teksnya
-  // (bukan objeknya), jadi refetch yang hasilnya sama tidak menghapus editan.
-  useEffect(() => {
-    if (renderQuery.data) setText(renderQuery.data.text);
-  }, [renderQuery.data?.text, templateId, paymentId]);
 
   if (!booking) return null;
 
@@ -82,10 +71,10 @@ export default function BookingChatModal({ open, onClose, booking }) {
     setKindFilter(kind);
 
     // Template yang terpilih tidak ikut jenis baru -> kosongkan pilihan
+    // (panel pesan ikut hilang, jadi kotak pesannya otomatis kosong lagi)
     if (selected && kind && selected.kind !== kind) {
       setTemplateId("");
       setPaymentId("");
-      setText("");
     }
   };
   const payments = paymentsQuery.data?.payments ?? [];
@@ -95,22 +84,6 @@ export default function BookingChatModal({ open, onClose, booking }) {
     (selected.kind === "SEND_INVOICE" ||
       NOTA_PLACEHOLDER.test(selected.body ?? ""));
   const showPaymentSelect = usesNota && payments.length > 0;
-
-  const waUrl = whatsappUrl(booking.whatsapp, text);
-
-  const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(text);
-      notify.success("Pesan disalin.");
-    } catch {
-      notify.error("Pesan tidak bisa disalin. Salin manual dari kotak pesan.");
-    }
-  };
-
-  const handleOpenWhatsapp = () => {
-    if (!waUrl) return;
-    window.open(waUrl, "_blank", "noopener,noreferrer");
-  };
 
   return (
     <ResponsiveModal
@@ -231,112 +204,19 @@ export default function BookingChatModal({ open, onClose, booking }) {
         )}
 
         {templateId && (
-          <QueryState
-            isLoading={renderQuery.isLoading}
-            data={renderQuery.data}
-            onRetry={renderQuery.refetch}
-            retrying={renderQuery.isFetching}
-            message="Pesan tidak bisa disusun."
-            skeleton={
-              <div
-                aria-busy="true"
-                className="h-40 animate-pulse rounded-xl bg-secondary/10"
-              />
+          <ChatMessagePanel
+            renderQuery={renderQuery}
+            whatsapp={booking.whatsapp}
+            resetKey={`${templateId}:${paymentId}`}
+            renderNotice={(data) =>
+              selected?.kind === "DP_REQUEST" && data.dp?.dp_is_paid_off ? (
+                <p className="rounded-lg border border-secondary/15 bg-surface p-3 text-sm">
+                  DP booking ini sudah lunas, jadi pesan minta DP mungkin tidak
+                  perlu dikirim.
+                </p>
+              ) : null
             }
-          >
-            {(data) => {
-              const missing = describeMissing(data.missing);
-
-              return (
-                <div className="flex flex-col gap-3">
-                  {selected?.kind === "DP_REQUEST" &&
-                    data.dp?.dp_is_paid_off && (
-                      <p className="rounded-lg border border-secondary/15 bg-surface p-3 text-sm">
-                        DP booking ini sudah lunas, jadi pesan minta DP mungkin
-                        tidak perlu dikirim.
-                      </p>
-                    )}
-
-                  {missing.length > 0 && (
-                    <div
-                      role="alert"
-                      className="flex flex-col gap-1 rounded-lg border border-accent/40 bg-accent/10 p-3 text-sm"
-                    >
-                      <p className="font-medium">
-                        Ada bagian yang belum bisa diisi
-                      </p>
-                      <p className="text-xs text-secondary/70">
-                        Placeholder-nya masih tertulis apa adanya di pesan. Isi
-                        datanya dulu atau hapus bagian itu dari pesan.
-                      </p>
-                      <ul className="mt-1 list-disc pl-5">
-                        {missing.map((item) => (
-                          <li key={item.id}>
-                            {item.href ? (
-                              <>
-                                {item.text}{" "}
-                                <Link
-                                  href={item.href}
-                                  className="text-accent underline"
-                                >
-                                  Buka pengaturan
-                                </Link>
-                              </>
-                            ) : (
-                              item.text
-                            )}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-
-                  <div className="flex flex-col gap-1">
-                    <label
-                      htmlFor={textId}
-                      className="text-xs text-secondary/60"
-                    >
-                      Pesan (bisa diedit sebelum dikirim)
-                    </label>
-                    <textarea
-                      id={textId}
-                      rows={8}
-                      value={text}
-                      onChange={(e) => setText(e.target.value)}
-                      className={`${INPUT_CLASS} resize-y`}
-                    />
-                  </div>
-
-                  {!booking.whatsapp && (
-                    <p className="text-xs text-destructive">
-                      Klien ini belum punya nomor WhatsApp. Salin pesan dan
-                      kirim lewat cara lain.
-                    </p>
-                  )}
-
-                  <div className="flex flex-wrap items-center justify-end gap-2">
-                    <Button
-                      type="button"
-                      secondary
-                      label="Salin"
-                      disabled={!text}
-                      onClick={handleCopy}
-                    />
-                    <Button
-                      type="button"
-                      label={
-                        missing.length > 0
-                          ? "Tetap buka WhatsApp"
-                          : "Buka WhatsApp"
-                      }
-                      disabled={!waUrl || !text.trim()}
-                      onClick={handleOpenWhatsapp}
-                    />
-                  </div>
-                </div>
-              );
-            }}
-          </QueryState>
+          />
         )}
       </div>
     </ResponsiveModal>

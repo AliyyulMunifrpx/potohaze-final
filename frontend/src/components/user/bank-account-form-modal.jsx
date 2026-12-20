@@ -98,7 +98,7 @@ export default function BankAccountFormModal({ open, onClose, account }) {
               <div className="flex border-t border-secondary/15 pt-4">
                 <Button
                   type="button"
-                  secondary
+                  cancel
                   label="Hapus rekening"
                   disabled={deleteMutation.isPending}
                   onClick={() => setConfirmDelete(true)}

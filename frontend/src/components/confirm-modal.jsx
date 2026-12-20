@@ -42,13 +42,14 @@ export default function ConfirmModal({
           type="button"
           label={busy ? busyLabel : confirmLabel}
           disabled={busy}
+          cancel
           className="w-full"
           onClick={handleConfirm}
         />
         <Button
           type="button"
           secondary
-          className="bg-primary w-full"
+          className=" w-full bg-primary"
           label="Batal"
           disabled={busy}
           onClick={onClose}

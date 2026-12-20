@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import { SettingsShell } from "../../../components/settings-ui.jsx";
 import TableSection from "../../../components/table-section.jsx";
 import DataTable from "../../../components/data-table.jsx";
@@ -10,21 +9,14 @@ import Button from "../../../components/button.jsx";
 import BankAccountFormModal from "../../../components/user/bank-account-form-modal.jsx";
 import notify from "../../../lib/notify.js";
 import { normalizeApiError } from "../../../lib/api/errors.js";
-import { usesProQuota } from "../../../lib/settings-utils.js";
 import { useBankAccounts } from "../../../features/user/bank-account/hooks.js";
-import { useSubscription } from "../../../features/user/subscription/hooks.js";
 
-// Batas dari dokumen. Kalau server memakai angka lain, kesalahannya tetap
-// muncul sebagai BANK_ACCOUNT_LIMIT_REACHED.
-const MAX_ACCOUNTS = 10;
+// Batas rekening per akun, sama untuk semua plan (termasuk free). Kalau server memakai
+// angka lain, kesalahannya tetap muncul sebagai BANK_ACCOUNT_LIMIT_REACHED.
+const MAX_ACCOUNTS = 15;
 
 export default function PaymentsPage() {
   const { data, isLoading, isFetching, error, refetch } = useBankAccounts();
-  const { data: sub } = useSubscription();
-
-  // Membaca selalu boleh; menambah, mengubah, dan menghapus butuh trial atau PRO aktif.
-  // Selama status belum dimuat dianggap boleh, supaya tombol tidak berkedip nonaktif.
-  const canWrite = !sub || usesProQuota(sub);
 
   // account = null -> tambah, terisi -> ubah
   const [form, setForm] = useState({ open: false, account: null });
@@ -49,47 +41,14 @@ export default function PaymentsPage() {
       header: "Aksi",
       actions: true,
       render: (row) => (
-        <Button
-          secondary
-          label="Ubah"
-          disabled={!canWrite}
-          onClick={() => openEdit(row)}
-        />
+        <Button secondary label="Ubah" onClick={() => openEdit(row)} />
       ),
     },
   ];
 
   return (
     <SettingsShell wide>
-      <TableSection
-        actions={[
-          {
-            label: "+ Rekening",
-            onClick: openCreate,
-            disabled: !data || isFull || !canWrite,
-          },
-        ]}
-      >
-        <p className="text-sm text-secondary/60">
-          Rekening ini muncul di pesan chat lewat placeholder {"{rekening}"},
-          satu baris per rekening.{" "}
-          {data ? `${count}/${MAX_ACCOUNTS} rekening.` : ""}
-          {isFull && " Batas tercapai, hapus satu untuk menambah."}
-        </p>
-
-        {!canWrite && (
-          <p
-            role="status"
-            className="rounded-lg border border-accent/40 bg-accent/10 p-3 text-sm"
-          >
-            Menambah, mengubah, atau menghapus rekening butuh trial atau PRO
-            aktif.{" "}
-            <Link href="/subscriptions" className="text-accent underline">
-              Lihat langganan
-            </Link>
-          </p>
-        )}
-
+      <TableSection>
         <QueryState
           isLoading={isLoading}
           data={data}

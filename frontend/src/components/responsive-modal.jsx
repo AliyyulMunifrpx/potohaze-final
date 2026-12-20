@@ -19,6 +19,7 @@ export default function ResponsiveModal({
   onClose,
   title,
   size = "md",
+  headerAction,
   children,
 }) {
   const [mounted, setMounted] = useState(open);
@@ -91,16 +92,21 @@ export default function ResponsiveModal({
               : "translate-y-full lg:translate-y-0 lg:scale-95 lg:opacity-0"
           }`}
       >
-        <div className="flex shrink-0 items-center justify-between border-b border-secondary/15 px-4 py-3 lg:px-6 lg:py-4">
-          <h2 className="truncate text-lg font-bold tracking-tight">{title}</h2>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Tutup"
-            className="cursor-pointer p-1 text-2xl text-secondary/70 transition-colors hover:text-secondary"
-          >
-            <IoCloseOutline />
-          </button>
+        <div className="flex shrink-0 items-center justify-between gap-3 border-b border-secondary/15 px-4 py-3 lg:px-6 lg:py-4">
+          <h2 className="min-w-0 truncate text-lg font-bold tracking-tight">
+            {title}
+          </h2>
+          <div className="flex shrink-0 items-center gap-2">
+            {headerAction}
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Tutup"
+              className="cursor-pointer p-1 text-2xl text-secondary/70 transition-colors hover:text-secondary"
+            >
+              <IoCloseOutline />
+            </button>
+          </div>
         </div>
 
         <div className="flex-1 overflow-y-auto p-4 lg:p-6">{children}</div>

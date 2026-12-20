@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import {
   SettingsShell,
   SettingsSection,
@@ -11,7 +12,7 @@ import notify from "../../../lib/notify.js";
 import { normalizeApiError } from "../../../lib/api/errors.js";
 import { passwordState } from "../../../lib/settings-utils.js";
 import { trim } from "../../../lib/validate.js";
-import { fieldError, toFormError } from "../../../lib/form-errors.js";
+import { fieldError } from "../../../lib/form-errors.js";
 import {
   emailFields,
   checkNewEmail,
@@ -23,9 +24,36 @@ import {
   useChangePassword,
 } from "../../../features/user/hooks.js";
 
-function EmailSection({ email }) {
+// Halaman "Lupa password" (satu-satunya cara akun Google membuat password). Sesuaikan route
+// dan cara email diteruskan ke halaman itu.
+const FORGOT_PASSWORD_PATH = "/auth/forgot-password";
+
+// Aturan akun: `auth` dari /me. can_change_email = !has_google, can_change_password = has_password.
+// Kalau backend belum mengirim `auth`, jatuh ke perilaku lama (cek password lewat passwordState)
+// dan email dianggap boleh diganti; server tetap menolak dengan EMAIL_MANAGED_BY_GOOGLE.
+function accountAbilities(user) {
+  const auth = user?.auth;
+
+  return {
+    canChangeEmail: auth ? auth.can_change_email : true,
+    canChangePassword: auth
+      ? auth.can_change_password
+      : passwordState(user) !== "not_set",
+  };
+}
+
+const GOOGLE_EMAIL_TEXT =
+  "Email akun ini terhubung dengan Google, jadi tidak bisa diganti dari sini. Kalau ingin memakai email lain, masuk dengan akun Google lain.";
+
+function EmailSection({ user }) {
+  const { email } = user;
   const changeMutation = useChangeEmail();
   const [sentTo, setSentTo] = useState(null);
+
+  // Diisi kalau server menjawab EMAIL_MANAGED_BY_GOOGLE padahal /me belum memberi tahu
+  const [managedByGoogle, setManagedByGoogle] = useState(false);
+
+  const locked = !accountAbilities(user).canChangeEmail || managedByGoogle;
 
   const handleSubmit = async (values) => {
     const same = checkNewEmail(email, values.email);
@@ -36,7 +64,17 @@ function EmailSection({ email }) {
     try {
       await changeMutation.mutateAsync(next);
     } catch (error) {
-      notify.error(normalizeApiError(error).message);
+      const apiError = normalizeApiError(error);
+
+      // Akun Google: ganti form dengan penjelasan, jangan tampilkan sebagai kegagalan
+      if (apiError.code === "EMAIL_MANAGED_BY_GOOGLE") {
+        setManagedByGoogle(true);
+        return;
+      }
+
+      // Gagal: jangan lanjut ke pesan "konfirmasi terkirim"
+      notify.error(apiError.message);
+      return false;
     }
 
     setSentTo(next);
@@ -52,65 +90,100 @@ function EmailSection({ email }) {
         <p className="break-words text-secondary/80">{email}</p>
       </div>
 
-      {sentTo && (
+      {locked ? (
         <p
           role="status"
           className="rounded-lg border border-secondary/15 bg-surface p-3 text-sm"
         >
-          Kami mengirim tautan konfirmasi ke email lama dan ke {sentTo}. Email
-          akun baru berganti setelah <strong>keduanya</strong> dikonfirmasi.
+          {GOOGLE_EMAIL_TEXT}
         </p>
-      )}
+      ) : (
+        <>
+          {sentTo && (
+            <p
+              role="status"
+              className="rounded-lg border border-secondary/15 bg-surface p-3 text-sm"
+            >
+              Kami mengirim tautan konfirmasi ke email lama dan ke {sentTo}.
+              Email akun baru berganti setelah <strong>keduanya</strong>{" "}
+              dikonfirmasi. Sebelum itu, masuk tetap memakai email lama.
+            </p>
+          )}
 
-      <Form
-        fields={emailFields()}
-        onSubmit={handleSubmit}
-        submitLabel="Kirim konfirmasi"
-        resetOnSuccess
-      />
+          <Form
+            fields={emailFields()}
+            onSubmit={handleSubmit}
+            submitLabel="Kirim konfirmasi"
+            resetOnSuccess
+          />
+        </>
+      )}
     </SettingsSection>
   );
 }
 
-const GOOGLE_ONLY_TEXT =
-  "Akun ini masuk lewat Google, jadi tidak punya kata sandi dan tidak ada yang perlu diganti di sini. Keamanan akun dikelola lewat akun Google Anda.";
-
 function PasswordSection({ user }) {
   const changeMutation = useChangePassword();
 
-  // Diisi kalau server menjawab PASSWORD_NOT_SET padahal /users/me belum memberi tahu
+  // Diisi kalau server menjawab PASSWORD_NOT_SET padahal /me belum memberi tahu
   const [noPassword, setNoPassword] = useState(false);
 
+  const canChange = accountAbilities(user).canChangePassword && !noPassword;
+
   const handleSubmit = async (values) => {
+    let result;
+
     try {
-      await changeMutation.mutateAsync({
+      result = await changeMutation.mutateAsync({
         currentPassword: values.current_password,
         newPassword: values.new_password,
       });
     } catch (error) {
-      // Akun Google: ganti form dengan penjelasan, jangan tampilkan sebagai kegagalan
-      if (normalizeApiError(error).code === "PASSWORD_NOT_SET") {
+      const apiError = normalizeApiError(error);
+
+      // Akun Google saja: ganti form dengan penjelasan, jangan tampilkan sebagai kegagalan
+      if (apiError.code === "PASSWORD_NOT_SET") {
         setNoPassword(true);
         return;
       }
 
-      // Kalau backend memakai ulang kode login untuk password lama yang salah,
-      // pesan "Email atau kata sandi salah" menyesatkan di halaman ini.
-      notify.error(normalizeApiError(error).message);
+      // Gagal (password lama salah, password baru lemah / sama, terlalu sering mencoba, dst):
+      // jangan lanjut ke toast sukses. Pesannya sudah ramah dari normalizeApiError.
+      notify.error(apiError.message);
+      return false;
     }
 
-    notify.success("Kata sandi diganti. Perangkat lain otomatis keluar.");
+    // other_sessions_signed_out: false = password berubah, tapi session lain gagal dicabut
+    const signedOut =
+      result?.other_sessions_signed_out ??
+      result?.data?.other_sessions_signed_out;
+
+    notify.success(
+      signedOut === false
+        ? "Kata sandi diganti, tetapi perangkat lain belum berhasil dikeluarkan."
+        : "Kata sandi diganti. Perangkat lain otomatis keluar.",
+    );
   };
 
-  if (passwordState(user) === "not_set" || noPassword) {
+  if (!canChange) {
     return (
       <SettingsSection title="Kata sandi">
-        <p
+        <div
           role="status"
-          className="rounded-lg border border-secondary/15 bg-surface p-3 text-sm"
+          className="flex flex-col gap-2 rounded-lg border border-secondary/15 bg-surface p-3 text-sm"
         >
-          {GOOGLE_ONLY_TEXT}
-        </p>
+          <p>
+            Akun ini masuk lewat Google dan belum punya kata sandi. Kalau ingin
+            membuatnya, gunakan Lupa password. Setelah itu Anda bisa masuk lewat
+            Google maupun dengan email dan kata sandi.
+          </p>
+          <Link
+            href={`${FORGOT_PASSWORD_PATH}?email=${encodeURIComponent(user.email)}`}
+            className="w-fit text-accent underline"
+          >
+            Buat kata sandi lewat Lupa password
+          </Link>
+        </div>
       </SettingsSection>
     );
   }
@@ -118,11 +191,18 @@ function PasswordSection({ user }) {
   return (
     <SettingsSection
       title="Kata sandi"
-      description="Hanya untuk akun yang masuk dengan email dan kata sandi. Kalau Anda masuk lewat Google, akun ini tidak punya kata sandi."
+      description="Untuk akun yang punya kata sandi (email dan kata sandi, atau gabungan dengan Google)."
     >
       <p className="text-sm text-secondary/60">
         Setelah diganti, perangkat lain otomatis keluar. Perangkat ini tetap
-        masuk.
+        masuk. Lupa kata sandi lama? Gunakan{" "}
+        <Link
+          href={`${FORGOT_PASSWORD_PATH}?email=${encodeURIComponent(user.email)}`}
+          className="text-accent underline"
+        >
+          Lupa password
+        </Link>
+        .
       </p>
 
       <Form
@@ -149,7 +229,7 @@ export default function AccountPage() {
       >
         {(user) => (
           <>
-            <EmailSection email={user.email} />
+            <EmailSection user={user} />
             <PasswordSection user={user} />
           </>
         )}

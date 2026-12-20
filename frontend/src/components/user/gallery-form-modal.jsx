@@ -12,6 +12,7 @@ import {
   diffGallery,
   galleryChanged,
 } from "../../features/user/gallery/utils.js";
+import { normalizeApiError } from "../../lib/api/errors.js";
 
 /*
   gallery = null  -> buat gallery baru (status DRAFT, klien belum melihat apa-apa)
@@ -33,13 +34,14 @@ export default function GalleryFormModal({
       throw new Error(NO_CHANGES);
 
     try {
-      // Server memeriksa folder-nya publik; bisa agak lama, Form menampilkan "Memproses..."
       await saveMutation.mutateAsync({
         bookingId,
         payload: diffGallery(gallery, values),
       });
     } catch (error) {
-      notify.error(normalizeApiError(error).message);
+      const err = normalizeApiError(error);
+      console.log(err); // Jangan ditelan: lempar lagi supaya Form menampilkannya
+      return notify.error(err.message);
     }
 
     notify.success(

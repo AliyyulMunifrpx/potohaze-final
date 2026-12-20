@@ -1,6 +1,6 @@
-// Rekonsiliasi manual: tanya Midtrans status semua order yang masih PENDING / FAILED dalam N hari terakhir
+// Rekonsiliasi manual: tanya Fintar status semua order yang masih PENDING / FAILED dalam N hari terakhir
 // dan terapkan hasilnya (idempoten, aman dijalankan berkali-kali). Jalankan setelah server mati / deploy yang
-// lama, atau kalau URL notifikasi Midtrans sempat salah:
+// lama, atau kalau URL webhook Fintar sempat salah:
 //
 //   node scripts/reconcile-subscription-orders.js        (7 hari terakhir)
 //   node scripts/reconcile-subscription-orders.js 30     (30 hari terakhir)

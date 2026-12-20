@@ -68,7 +68,9 @@ export default function BookingGallerySection({
         `Gallery dikirim. Klien bisa memilih sampai ${deadlineText(sent.select_until, timezone)}.`,
       );
     } catch (error) {
-      notify.error(normalizeApiError(error).message);
+      const err = normalizeApiError(error);
+      console.log(err);
+      return notify.error(err.message);
     } finally {
       setConfirmSend(false);
     }
@@ -150,14 +152,15 @@ export default function BookingGallerySection({
         >
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <Info label="Folder Drive">
-              <a
+              <Button
+                label={"Buka folder"}
                 href={gallery.drive_url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-accent hover:underline"
+                className="p-2"
               >
                 Buka folder
-              </a>
+              </Button>
             </Info>
             <Info label="Kuota">
               {gallery.quota === null ? "Tanpa batas" : `${gallery.quota} foto`}
@@ -187,14 +190,14 @@ export default function BookingGallerySection({
               type="button"
               secondary
               label="Ubah"
-              className="py-2"
+              className="py-2 bg-primary"
               onClick={() => setFormOpen(true)}
             />
             <Button
               type="button"
               secondary
               label="Hapus"
-              className="py-2"
+              className="py-2 bg-primary"
               disabled={deleteMutation.isPending}
               onClick={() => setConfirmDelete(true)}
             />
@@ -226,7 +229,7 @@ export default function BookingGallerySection({
                   type="button"
                   secondary
                   label="Salin daftar"
-                  className="py-2"
+                  className="py-2 bg-primary"
                   onClick={handleCopy}
                 />
               )}

@@ -17,12 +17,16 @@ Nama usaha (+ slug compro kalau sudah publish, untuk tombol "Lihat profil"), nam
 
 ## Endpoint
 
-| Method | URL                                     | Auth                | Doc                                                     |
-| ------ | --------------------------------------- | ------------------- | ------------------------------------------------------- |
-| GET    | `/api/bookings/:id/tracking`            | cookie              | [get-tracking.md](user/get-tracking.md)                 |
-| PUT    | `/api/bookings/:id/tracking`            | cookie + plan aktif | [set-tracking.md](user/set-tracking.md)                 |
-| POST   | `/api/bookings/:id/tracking/regenerate` | cookie + plan aktif | [regenerate-tracking.md](user/regenerate-tracking.md)   |
-| GET    | `/api/public/tracking/:token`           | tidak ada           | [get-public-tracking.md](public/get-public-tracking.md) |
+| Method | URL                                     | Auth      | Doc                                                     |
+| ------ | --------------------------------------- | --------- | ------------------------------------------------------- |
+| GET    | `/api/bookings/:id/tracking`            | cookie    | [get-tracking.md](user/get-tracking.md)                 |
+| PUT    | `/api/bookings/:id/tracking`            | cookie    | [set-tracking.md](user/set-tracking.md)                 |
+| POST   | `/api/bookings/:id/tracking/regenerate` | cookie    | [regenerate-tracking.md](user/regenerate-tracking.md)   |
+| GET    | `/api/public/tracking/:token`           | tidak ada | [get-public-tracking.md](public/get-public-tracking.md) |
+
+## Plan
+
+Bebas untuk semua akun, termasuk free: tidak ada cek plan dan tidak ada kuota (menyalakan, mematikan, regenerate). Kalau plan akun habis, link yang sudah menyala tetap hidup (`PUBLIC_TRACKING_REQUIRES_ACTIVE_PLAN = false`; jangan diubah ke `true`, karena akun free akan ikut dianggap tidak aktif dan link-nya jadi 404).
 
 ## Setup
 

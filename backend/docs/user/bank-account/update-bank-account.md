@@ -2,7 +2,7 @@
 
 `PATCH /api/bank-accounts/:id`
 
-Auth: Cookie sesi (login). Butuh trial / PRO aktif.
+Auth: Cookie sesi (login). tidak Butuh trial / PRO aktif.
 
 Ubah rekening. Kirim hanya field yang berubah.
 

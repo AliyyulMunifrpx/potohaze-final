@@ -17,6 +17,7 @@ export const NEEDS_LABELS = {
   bank_account: "hanya terisi kalau sudah ada rekening",
   gallery: "hanya terisi kalau booking punya link gallery",
   payment: "hanya terisi kalau booking sudah punya pembayaran",
+  client: "hanya terisi di tagih klien (gabungan semua booking klien)",
 };
 
 // Template bawaan (buatan super admin) punya source: "SYSTEM" dan is_editable: false.
@@ -94,13 +95,42 @@ const MISSING_GROUPS = {
   // catatan_nota sengaja tidak ada: kosong itu normal dan bukan "missing"
 };
 
+// Placeholder yang tidak terisi bukan karena datanya kosong, tapi karena scope-nya bukan
+// tempat ini: placeholder satu booking nggak terisi di tagih klien, dan placeholder
+// tagih klien nggak terisi di chat booking. Data tidak bisa dilengkapi, jadi pesannya beda.
+function describeOutOfScope(place, keys) {
+  const list = keys.map((key) => `{${key}}`).join(", ");
+
+  return {
+    id: `scope-${place}`,
+    outOfScope: true,
+    text:
+      place === "client"
+        ? `Khusus satu booking, tidak terisi di tagih klien: ${list}.`
+        : `Khusus tagih klien, tidak terisi di chat booking: ${list}.`,
+  };
+}
+
 // keys = data.missing dari render. Beberapa kunci bisa satu penyebab
 // (semua placeholder nota -> "belum ada pembayaran"), jadi digabung.
-export function describeMissing(keys) {
+//
+// place = "booking" | "client" (render yang sedang dipakai) dan placeholders = daftar dari
+// GET /chat-templates/placeholders (butuh field `scope`). Keduanya opsional: tanpa salah satunya
+// semua kunci dijelaskan seperti biasa.
+export function describeMissing(keys, { place, placeholders } = {}) {
+  const scopeOf = new Map((placeholders ?? []).map((p) => [p.key, p.scope]));
+  const outOfScope = [];
   const seen = new Set();
   const result = [];
 
   for (const key of keys ?? []) {
+    const scope = scopeOf.get(key);
+
+    if (place && scope && scope !== "both" && scope !== place) {
+      outOfScope.push(key);
+      continue;
+    }
+
     const group = MISSING_GROUPS[key] ?? {
       id: key,
       text: `{${key}} belum bisa diisi.`,
@@ -109,6 +139,11 @@ export function describeMissing(keys) {
     if (seen.has(group.id)) continue;
     seen.add(group.id);
     result.push(group);
+  }
+
+  // Yang tidak mungkin diisi di tempat ini ditaruh paling atas
+  if (outOfScope.length > 0) {
+    result.unshift(describeOutOfScope(place, outOfScope));
   }
 
   return result;

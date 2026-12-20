@@ -124,7 +124,6 @@ export default function RawGroupingPanel({ items, clientName }) {
       <div className="flex flex-wrap items-center gap-2">
         <Button
           type="button"
-          secondary
           className="py-2"
           label={entries ? "Ganti folder RAW" : "Pilih folder RAW"}
           disabled={busy !== null}

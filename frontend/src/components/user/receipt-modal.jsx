@@ -189,8 +189,6 @@ function ReceiptContent({ bookingId, paymentId }) {
             <div className="flex justify-end">
               <Button
                 type="button"
-                secondary
-                className="py-2"
                 label={exporting ? "Membuat PDF..." : "Unduh PDF"}
                 disabled={exporting}
                 onClick={() =>

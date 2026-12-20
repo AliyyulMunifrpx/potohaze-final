@@ -381,7 +381,7 @@ export default function BookingDetailModal({ open, onClose, bookingId }) {
                       <>
                         <Button
                           type="button"
-                          secondary
+                          cancel
                           label="Batal"
                           disabled={savingAll}
                           onClick={handleCancelEdit}
@@ -425,13 +425,14 @@ export default function BookingDetailModal({ open, onClose, bookingId }) {
                     {booking.whatsapp ? (
                       <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
                         {booking.whatsapp}
-                        <button
+                        <Button
                           type="button"
+                          label={"Kirim chat"}
                           onClick={() => setChatting(true)}
-                          className="cursor-pointer text-sm text-accent hover:underline"
+                          className="p-2"
                         >
                           Kirim chat
-                        </button>
+                        </Button>
                       </span>
                     ) : null}
                   </InfoItem>

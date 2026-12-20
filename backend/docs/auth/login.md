@@ -52,12 +52,13 @@ Body (JSON):
 
 ## Error
 
-| Status | Pesan                       | Kapan                           |
-| ------ | --------------------------- | ------------------------------- |
-| 400    | pesan Joi                   | Validasi gagal                  |
-| 401    | `Email atau password salah` | Kredensial salah                |
-| 403    | `Email belum diverifikasi`  | Akun belum klik link verifikasi |
-| 403    | `Akun dinonaktifkan`        | Di-suspend super admin          |
+| Status | Pesan                       | Kapan                                                             |
+| ------ | --------------------------- | ----------------------------------------------------------------- |
+| 400    | pesan Joi                   | Validasi gagal                                                    |
+| 401    | `Email atau password salah` | Kredensial salah                                                  |
+| 403    | `Email belum diverifikasi`  | Akun belum klik link verifikasi                                   |
+| 403    | `Akun dinonaktifkan`        | Di-suspend super admin                                            |
+| 400    | EMAIL_USES_GOOGLE           | Email itu akun yang hanya login Google, arahkan ke tombol Google. |
 
 ## Catatan frontend
 

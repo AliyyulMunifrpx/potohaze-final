@@ -29,7 +29,6 @@ import {
   useOrders,
   useOrder,
   useStartTrial,
-  useCheckout,
 } from "../../../features/user/subscription/hooks.js";
 import { loadSnap } from "../../../features/user/subscription/snap.js";
 
@@ -100,6 +99,74 @@ function Info({ label, children }) {
   );
 }
 
+/* ------------------------------- Hitung mundur ------------------------------- */
+
+const pad = (n) => String(n).padStart(2, "0");
+
+function splitRemaining(ms) {
+  const total = Math.max(0, Math.floor(ms / 1000));
+
+  return {
+    days: Math.floor(total / 86400),
+    hours: Math.floor((total % 86400) / 3600),
+    minutes: Math.floor((total % 3600) / 60),
+    seconds: total % 60,
+  };
+}
+
+function CountdownBox({ value, label }) {
+  return (
+    <div className="flex flex-col items-center gap-1 rounded-xl border border-secondary/15 bg-surface px-2 py-3">
+      <span className="text-2xl font-semibold tabular-nums sm:text-3xl">
+        {value}
+      </span>
+      <span className="text-xs text-secondary/60">{label}</span>
+    </div>
+  );
+}
+
+function Countdown({ endsAt, onExpire }) {
+  const target = new Date(endsAt).getTime();
+  // null dulu supaya render server dan client sama (tidak hydration mismatch)
+  const [now, setNow] = useState(null);
+  const expiredFor = useRef(null);
+
+  useEffect(() => {
+    setNow(Date.now());
+
+    const timer = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(timer);
+  }, []);
+
+  // Begitu waktu habis, ambil ulang status langganan (sekali per ends_at)
+  useEffect(() => {
+    if (now === null || Number.isNaN(target) || now < target) return;
+    if (expiredFor.current === endsAt) return;
+
+    expiredFor.current = endsAt;
+    onExpire?.();
+  }, [now, target, endsAt]);
+
+  if (Number.isNaN(target)) return <span>-</span>;
+
+  const { days, hours, minutes, seconds } = splitRemaining(
+    now === null ? target - Date.now() : target - now,
+  );
+
+  return (
+    <div
+      role="timer"
+      aria-label={`${days} hari ${hours} jam ${minutes} menit ${seconds} detik`}
+      className="grid grid-cols-4 gap-2 sm:gap-3"
+    >
+      <CountdownBox value={days} label="Hari" />
+      <CountdownBox value={pad(hours)} label="Jam" />
+      <CountdownBox value={pad(minutes)} label="Menit" />
+      <CountdownBox value={pad(seconds)} label="Detik" />
+    </div>
+  );
+}
+
 /* ----------------------------- Banner pembayaran ----------------------------- */
 
 function PaymentWatcher({ watch, onDismiss }) {
@@ -166,6 +233,7 @@ function PaymentWatcher({ watch, onDismiss }) {
 /* --------------------------------- Status --------------------------------- */
 
 function StatusSection({ sub, timezone }) {
+  const queryClient = useQueryClient();
   const status = subscriptionStatus(sub.status);
   const permanent = isPermanentPro(sub);
 
@@ -176,6 +244,13 @@ function StatusSection({ sub, timezone }) {
         ? "Trial"
         : "Belum ada paket";
 
+  const running = !permanent && sub.ends_at && sub.days_left != null;
+
+  const handleExpire = () => {
+    queryClient.invalidateQueries({ queryKey: ["subscription"] });
+    queryClient.invalidateQueries({ queryKey: ["me"] });
+  };
+
   return (
     <SettingsSection title="Langganan">
       <div className="flex flex-wrap items-center gap-2">
@@ -183,18 +258,20 @@ function StatusSection({ sub, timezone }) {
         <UniversalTag {...status.tone}>{status.label}</UniversalTag>
       </div>
 
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <Info label="Berlaku sampai">
-          {permanent
-            ? "Permanen"
-            : sub.ends_at
-              ? formatDateTime(sub.ends_at, timezone)
-              : null}
-        </Info>
-        <Info label="Sisa waktu">
-          {sub.days_left != null ? `${sub.days_left} hari` : null}
-        </Info>
-      </div>
+      <Info label="Berlaku sampai">
+        {permanent
+          ? "Permanen"
+          : sub.ends_at
+            ? formatDateTime(sub.ends_at, timezone)
+            : null}
+      </Info>
+
+      {running && (
+        <div className="flex flex-col gap-2">
+          <span className="text-xs text-secondary/60">Sisa waktu</span>
+          <Countdown endsAt={sub.ends_at} onExpire={handleExpire} />
+        </div>
+      )}
 
       {sub.status === "NONE" && (
         <p className="text-sm text-secondary/70">
@@ -215,6 +292,19 @@ function StatusSection({ sub, timezone }) {
 
 /* ----------------------------------- Kuota ----------------------------------- */
 
+const QUOTA_COLUMNS = [
+  {
+    header: "Kuota",
+    align: "left",
+    primary: true, // judul card di mobile
+    render: (row) => row.label,
+  },
+  {
+    header: "Batas",
+    render: (row) => row.value,
+  },
+];
+
 function QuotaSection({ sub }) {
   const rows = limitRows(sub.limits);
   if (rows.length === 0) return null;
@@ -228,28 +318,21 @@ function QuotaSection({ sub }) {
           : "Akun tanpa langganan aktif memakai kuota gratis."
       }
     >
-      <dl className="grid grid-cols-1 gap-x-6 gap-y-2 sm:grid-cols-2">
-        {rows.map((row) => (
-          <div
-            key={row.key}
-            className="flex items-center justify-between gap-3 border-b border-secondary/10 pb-2 text-sm"
-          >
-            <dt className="text-secondary/70">{row.label}</dt>
-            <dd className="font-medium">{row.value}</dd>
-          </div>
-        ))}
-      </dl>
+      <DataTable
+        accentHeader
+        columns={QUOTA_COLUMNS}
+        data={rows}
+        rowKey={(row) => row.key}
+      />
     </SettingsSection>
   );
 }
 
 /* ------------------------------ Trial dan beli PRO ------------------------------ */
 
-function PlansSection({ sub, plansQuery, pay }) {
+function PlansSection({ sub }) {
   const startTrial = useStartTrial();
-  const checkout = useCheckout();
 
-  const [buying, setBuying] = useState(null);
   const [trialUnavailable, setTrialUnavailable] = useState(false);
   const permanent = isPermanentPro(sub);
 
@@ -264,22 +347,6 @@ function PlansSection({ sub, plansQuery, pay }) {
       if (apiError.code === "TRIAL_NOT_AVAILABLE") setTrialUnavailable(true);
 
       notify.error(apiError.message);
-    }
-  };
-
-  // Menekan Beli berkali-kali aman: server mengembalikan order PENDING yang sama
-  const handleBuy = async (planCode) => {
-    if (buying) return;
-
-    setBuying(planCode);
-
-    try {
-      const result = await checkout.mutateAsync({ planCode });
-      await pay(result);
-    } catch (error) {
-      notify.error(normalizeApiError(error).message);
-    } finally {
-      setBuying(null);
     }
   };
 
@@ -310,53 +377,9 @@ function PlansSection({ sub, plansQuery, pay }) {
             Akun Anda sudah PRO permanen, tidak perlu membeli lagi.
           </p>
         ) : (
-          <QueryState
-            isLoading={plansQuery.isLoading}
-            data={plansQuery.data}
-            onRetry={plansQuery.refetch}
-            retrying={plansQuery.isFetching}
-            message="Daftar paket tidak bisa dimuat."
-          >
-            {(data) =>
-              data.plans.length === 0 ? (
-                <p className="py-4 text-center text-secondary/70">
-                  Belum ada paket yang bisa dibeli.
-                </p>
-              ) : (
-                <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                  {data.plans.map((plan) => (
-                    <li
-                      key={plan.code}
-                      className="flex flex-col gap-3 rounded-xl border border-secondary/15 bg-surface p-4"
-                    >
-                      <div className="flex flex-col gap-0.5">
-                        <span className="font-medium">
-                          {planLabel(plan.code, data.plans)}
-                        </span>
-                        {plan.days != null && (
-                          <span className="text-sm text-secondary/60">
-                            {plan.days} hari
-                          </span>
-                        )}
-                      </div>
-
-                      <span className="text-xl font-semibold">
-                        {plan.price != null ? formatRupiah(plan.price) : "-"}
-                      </span>
-
-                      <Button
-                        type="button"
-                        label={buying === plan.code ? "Membuka..." : "Beli"}
-                        className="w-full"
-                        disabled={buying !== null}
-                        onClick={() => handleBuy(plan.code)}
-                      />
-                    </li>
-                  ))}
-                </ul>
-              )
-            }
-          </QueryState>
+          <div className="flex justify-end">
+            <Button label="Lihat paket PRO" href="/pricing" />
+          </div>
         )}
       </SettingsSection>
     </>
@@ -470,7 +493,7 @@ export default function SubscriptionsPage() {
   const pay = makeSnapPay(plansQuery.data, setWatch);
 
   return (
-    <SettingsShell wide>
+    <SettingsShell>
       <QueryState
         isLoading={subQuery.isLoading}
         data={subQuery.data}
@@ -489,7 +512,7 @@ export default function SubscriptionsPage() {
             )}
 
             <StatusSection sub={sub} timezone={timezone} />
-            <PlansSection sub={sub} plansQuery={plansQuery} pay={pay} />
+            <PlansSection sub={sub} />
             <QuotaSection sub={sub} />
             <OrdersSection
               plans={plansQuery.data?.plans}

@@ -9,6 +9,7 @@ export default function Button({
   secondary,
   Icon,
   href,
+  cancel = false,
   className = "",
   disabled,
   hovered, // opsional: dikontrol dari luar (dipakai tombol Google)
@@ -58,9 +59,15 @@ export default function Button({
     },
     className: twMerge(
       `btn-curtain relative isolate inline-flex w-fit items-center justify-center overflow-hidden rounded-full px-5 py-3
-      transition-colors duration-500 ease-out
-      ${secondary ? "bg-surface text-secondary" : "bg-accent text-primary"}
-      ${interaction}`,
+  transition-colors duration-500 ease-out
+  ${
+    cancel
+      ? "bg-red-500 text-white"
+      : secondary
+        ? "bg-surface text-secondary"
+        : "bg-accent text-primary"
+  }
+  ${interaction}`,
       className,
     ),
   };

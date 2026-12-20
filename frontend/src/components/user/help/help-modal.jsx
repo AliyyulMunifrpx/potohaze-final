@@ -3,9 +3,14 @@
 // Taruh sebagai components/help/help-modal.jsx
 // Modal isi bantuan satu halaman. Isi dimuat saat modal dibuka (GET /api/help/:key) dan di-cache.
 //   <HelpModal open onClose helpKey="dashboard" title="Dashboard" />
+//
+// Tombol CS tampil di header, di sebelah kiri tombol X (lewat prop headerAction
+// di ResponsiveModal). Link CS diambil dari NEXT_PUBLIC_CS_URL; kalau kosong,
+// tombol tidak muncul.
 
 import { useEffect } from "react";
 import { useQueryClient } from "@tanstack/react-query";
+import { IoHeadsetOutline } from "react-icons/io5";
 import ResponsiveModal from "../../responsive-modal.jsx";
 import Button from "../../button.jsx";
 import HelpBlocksView from "../../help/help-blocks-view.jsx";
@@ -13,6 +18,24 @@ import { normalizeApiError } from "../../../lib/api/errors.js";
 import { formatDate } from "../../../lib/format.js";
 import { useMe } from "../../../features/auth/hooks.js";
 import { useHelpPage } from "../../../features/user/help/hooks.js";
+import { appData } from "../../../data/app.js";
+
+// Tombol CS di header: ikon saja di layar sempit, ikon + teks mulai sm.
+function CsHeaderButton() {
+  return (
+    <Button
+      href={`https://wa.me/${appData.whatsapp_chat}`}
+      rel="noopener noreferrer"
+      aria-label="Hubungi CS"
+      Icon={IoHeadsetOutline}
+      className="p-2"
+      label={"Hubungi CS"}
+    >
+      <IoHeadsetOutline className="text-lg" />
+      <span className="hidden sm:inline">Hubungi CS</span>
+    </Button>
+  );
+}
 
 function Body({ helpKey, onClose }) {
   const queryClient = useQueryClient();
@@ -72,7 +95,7 @@ function Body({ helpKey, onClose }) {
         </p>
       )}
       <div className="max-w-[160px] pt-2">
-        <Button type="button" secondary label="Tutup" onClick={onClose} />
+        <Button type="button" cancel label="Tutup" onClick={onClose} />
       </div>
     </div>
   );
@@ -80,7 +103,12 @@ function Body({ helpKey, onClose }) {
 
 export default function HelpModal({ open, onClose, helpKey, title }) {
   return (
-    <ResponsiveModal open={open} onClose={onClose} title={title || "Bantuan"}>
+    <ResponsiveModal
+      open={open}
+      onClose={onClose}
+      title={title || "Bantuan"}
+      headerAction={<CsHeaderButton />}
+    >
       {/* dirender hanya saat terbuka: isi baru diambil ketika modal dibuka */}
       {open && <Body helpKey={helpKey} onClose={onClose} />}
     </ResponsiveModal>

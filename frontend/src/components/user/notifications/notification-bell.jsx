@@ -26,6 +26,7 @@ import {
   getNotificationHref,
   relativeTime,
 } from "./notification-model.js";
+import HelpButton from "../help/help-button.jsx";
 
 function Row({ item, timeZone, onOpen }) {
   const unread = !item.is_read;
@@ -70,7 +71,7 @@ export default function NotificationBell({
   const triggerRef = useRef(null);
   const [open, setOpen] = useState(false);
   const [unreadOnly, setUnreadOnly] = useState(false);
-
+  const [helpOpen, setHelpOpen] = useState(false);
   const { data: unread } = useUnreadCount();
   const list = useNotifications({ unreadOnly, enabled: open });
   const { mutate: markRead } = useMarkNotificationRead();
@@ -79,7 +80,8 @@ export default function NotificationBell({
 
   // klik di luar / Esc menutup dropdown
   useEffect(() => {
-    if (!open) return undefined;
+    if (!open || helpOpen) return undefined;
+
     const onPointer = (e) => {
       if (rootRef.current && !rootRef.current.contains(e.target))
         setOpen(false);
@@ -96,7 +98,7 @@ export default function NotificationBell({
       document.removeEventListener("pointerdown", onPointer);
       document.removeEventListener("keydown", onKey);
     };
-  }, [open]);
+  }, [open, helpOpen]);
 
   const badge = badgeText(unread);
   const items = list.data?.pages.flatMap((p) => p.items) ?? [];
@@ -150,12 +152,19 @@ export default function NotificationBell({
         >
           <div className="flex items-center justify-between gap-2 border-b border-secondary/10 px-4 py-3">
             <p className="font-semibold text-secondary">Notifikasi</p>
-            <Button
-              type="button"
-              label={markingAll ? "Menandai..." : "Tandai semua dibaca"}
-              disabled={!hasUnread || markingAll}
-              onClick={handleMarkAll}
-            ></Button>
+            <div className="flex shrink-0 items-center gap-2">
+              <HelpButton
+                path="/notifications"
+                className="size-9 bg-primary p-0 [&>svg]:mr-0"
+                onOpenChange={setHelpOpen}
+              />
+              <Button
+                type="button"
+                label={markingAll ? "Menandai..." : "Tandai semua dibaca"}
+                disabled={!hasUnread || markingAll}
+                onClick={handleMarkAll}
+              />
+            </div>
           </div>
 
           <div className="flex gap-2 border-b border-secondary/10 px-4 py-2 text-sm">

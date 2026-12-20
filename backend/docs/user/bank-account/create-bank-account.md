@@ -2,7 +2,7 @@
 
 `POST /api/bank-accounts`
 
-Auth: Cookie sesi (login). Butuh trial / PRO aktif.
+Auth: Cookie sesi (login). tidak Butuh trial / PRO aktif.
 
 ## Request
 
@@ -28,5 +28,5 @@ Body (JSON):
 | Status | Code | Kapan |
 | --- | --- | --- |
 | 400 | pesan validasi | Body nggak valid |
-| 400 | `BANK_ACCOUNT_LIMIT_REACHED` | Sudah 10 rekening; `details.max` |
+| 400 | `BANK_ACCOUNT_LIMIT_REACHED` | Sudah 15 rekening; `details.max` |
 | 403 | `PLAN_NOT_SELECTED` / `TRIAL_EXPIRED` / `PLAN_EXPIRED` | Akun nggak boleh menulis |

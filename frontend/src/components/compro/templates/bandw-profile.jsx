@@ -177,7 +177,7 @@ function Section({ id, title, children }) {
   return (
     <section
       id={id}
-      className="mx-auto w-full max-w-6xl scroll-mt-24 px-4 py-16 md:px-6 md:py-28"
+      className="mx-auto w-full  scroll-mt-24 px-4 py-16 md:px-6 md:py-28"
     >
       <div className="mb-12 md:mb-16">
         <h2 className="sv-display sv-reveal text-4xl tracking-tight md:text-6xl">
@@ -265,7 +265,7 @@ export default function FotograferProfile({
 
       {/* KEPALA */}
       <div className="sv-bar sticky top-0 z-50">
-        <div className="sv-hdr-in mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-4 py-4 md:px-6">
+        <div className="sv-hdr-in mx-auto flex w-full  items-center justify-between gap-4 px-4 py-4 md:px-6">
           <div className="flex items-center gap-3">
             <EImage
               path="theme.logo"
@@ -310,7 +310,7 @@ export default function FotograferProfile({
       </div>
 
       {/* HERO */}
-      <header className="mx-auto w-full max-w-6xl px-4 pt-2 md:px-6 md:pt-14">
+      <header className="mx-auto w-full  px-4 pt-2 md:px-6 md:pt-14">
         <div className="relative rounded-[2rem] bg-[#ececf0] md:min-h-[33rem]">
           {/* gumpalan cahaya yang pelan-pelan bergeser */}
           <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[2rem]">
@@ -446,7 +446,7 @@ export default function FotograferProfile({
 
       {/* KLIEN: berjalan terus */}
       <ESection show={clients.length > 0}>
-        <section className="mx-auto w-full max-w-6xl px-4 py-12 md:px-6 md:py-16">
+        <section className="mx-auto w-full  px-4 py-12 md:px-6 md:py-16">
           <EBlock
             path="clients.items"
             label="Klien"
@@ -553,7 +553,7 @@ export default function FotograferProfile({
       <ESection show={hasContact}>
         <section
           id="kontak"
-          className="mx-auto w-full max-w-6xl scroll-mt-24 px-4 pb-6 pt-10 md:px-6"
+          className="mx-auto w-full  scroll-mt-24 px-4 pb-6 pt-10 md:px-6"
         >
           <div className="sv-reveal relative overflow-hidden rounded-[2rem] bg-[var(--primary)] px-6 py-16 text-[var(--on-primary)] md:px-16 md:py-24">
             <div className="sv-blob pointer-events-none absolute -right-20 -top-24 h-96 w-96 rounded-full bg-white/10 blur-3xl" />
@@ -615,7 +615,7 @@ export default function FotograferProfile({
       </ESection>
 
       {/* KAKI */}
-      <footer className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-4 py-8 text-sm text-neutral-500 md:px-6">
+      <footer className="mx-auto flex w-full  items-center justify-between gap-4 px-4 py-8 text-sm text-neutral-500 md:px-6">
         <p>
           © {new Date().getFullYear()} {title}
         </p>

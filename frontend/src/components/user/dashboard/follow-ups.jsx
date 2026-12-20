@@ -21,7 +21,15 @@ function FollowUpItem({ item, index, timeZone, templateId }) {
   // SESUAIKAN properti ini dengan response renderChatTemplate di api.js
   const message = data?.text;
 
-  const wa = message ? whatsappUrl(item.whatsapp, message) : null;
+  const defaultMessage = `Halo!
+
+Kami ingin menindaklanjuti komunikasi sebelumnya. Apakah ada perkembangan atau hal yang ingin didiskusikan lebih lanjut?
+
+Jangan ragu untuk menghubungi kami apabila ada yang ingin ditanyakan. Kami siap membantu.
+
+Terima kasih! 😊`;
+
+  const wa = whatsappUrl(item.whatsapp, message?.trim() || defaultMessage);
 
   return (
     <ListRow

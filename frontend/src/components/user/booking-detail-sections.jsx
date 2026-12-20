@@ -110,7 +110,7 @@ export function PaymentsSection({ bookingId, timezone, dpAmount }) {
         >
           <Button
             type="button"
-            secondary
+            className="p-2"
             label="Kuitansi"
             onClick={(e) => {
               e.stopPropagation();
@@ -120,6 +120,7 @@ export function PaymentsSection({ bookingId, timezone, dpAmount }) {
           <Button
             type="button"
             secondary
+            className=" p-2"
             label="Ubah"
             onClick={(e) => {
               e.stopPropagation();
@@ -236,15 +237,16 @@ export function ModalItemsSection({ bookingId }) {
             label={"Ubah"}
             type="button"
             onClick={() => setEditingItem(row)}
-            className="px-2 py-1"
+            className="p-2 "
           >
             Ubah
           </Button>
           <Button
             type="button"
             label={"Hapus"}
+            cancel
             onClick={() => setDeletingItem(row)}
-            className="bg-red-500 py-1 px-2"
+            className=" p-2"
           >
             Hapus
           </Button>
@@ -497,7 +499,7 @@ export function ChecklistSection({ bookingId, timezone }) {
                           type="button"
                           onClick={() => setEditingItem(item)}
                           label={"Ubah"}
-                          className="px-2 py-1"
+                          className="p-2"
                         >
                           Ubah
                         </Button>
@@ -505,7 +507,8 @@ export function ChecklistSection({ bookingId, timezone }) {
                           type="button"
                           onClick={() => setDeletingItem(item)}
                           label={"Hapus"}
-                          className="bg-red-500 py-1 px-2"
+                          cancel
+                          className="p-2"
                         >
                           Hapus
                         </Button>
@@ -681,22 +684,26 @@ export function WorkflowSection({ bookingId, timezone }) {
           <Button
             secondary
             label="Atur"
+            className="p-2"
             onClick={() => setSelectedId(row.id)}
           />
-          <button
+          <Button
             type="button"
             onClick={() => setRenamingStep(row)}
-            className="cursor-pointer text-sm text-accent hover:underline"
+            label={"Nama"}
+            className="p-2"
           >
             Nama
-          </button>
-          <button
+          </Button>
+          <Button
             type="button"
             onClick={() => setDeletingStep(row)}
-            className="cursor-pointer text-sm text-destructive hover:underline"
+            cancel
+            className="p-2"
+            label={"Hapus"}
           >
             Hapus
-          </button>
+          </Button>
         </span>
       ),
     },

@@ -18,12 +18,14 @@ Daftar placeholder yang bisa dipakai di isi template, jenis template, dan batas 
         "key": "panggilan",
         "example": "Andi",
         "description": "Panggilan klien = kata pertama dari nama",
+        "scope": "both",
         "needs": null
       },
       {
         "key": "dp",
         "example": "Rp150.000",
         "description": "DP yang MASIH harus dibayar = DP diminta dikurangi DP yang sudah dibayar",
+        "scope": "booking",
         "needs": "dp_amount"
       }
     ],
@@ -42,41 +44,51 @@ Daftar placeholder yang bisa dipakai di isi template, jenis template, dan batas 
 }
 ```
 
+`scope`: tempat placeholder ini bisa dipakai. Untuk FE: di editor / tombol sisip, tampilkan hanya placeholder yang cocok dengan tempat chat-nya.
+
+| scope     | Artinya                                                                      | Dipakai di                                           |
+| --------- | ---------------------------------------------------------------------------- | ---------------------------------------------------- |
+| `booking` | Data satu booking (sesi, lokasi, jumlah orang, DP, nota, link Drive)         | Chat dari detail booking                             |
+| `client`  | Tagihan semua booking klien                                                  | Chat dari data klien / dashboard "klien belum lunas" |
+| `both`    | Terisi di keduanya. Di chat klien nilainya gabungan booking yang belum lunas | Keduanya                                             |
+
+Placeholder di luar scope-nya tidak error: dibiarkan apa adanya di teks dan masuk `missing`, jadi scope hanya untuk memandu user, bukan validasi simpan.
+
 `needs`: `null` = selalu terisi; `"dp_amount"` / `"bank_account"` / `"gallery"` / `"payment"` = hanya terisi kalau datanya ada (kalau belum, placeholder masuk `missing` saat render). `"client"` = hanya terisi di [render klien](render-customer-chat-template.md) (level klien); di render booking tidak terisi.
 
 ## Daftar placeholder
 
 Tulis di template dengan kurung kurawal, mis. `{panggilan}`.
 
-| Placeholder        | Isi                                                                                                 | Contoh                                   | Syarat data                        |
-| ------------------ | --------------------------------------------------------------------------------------------------- | ---------------------------------------- | ---------------------------------- |
-| `{nama}`           | Nama klien (di booking)                                                                             | `Andi Pratama`                           | -                                  |
-| `{panggilan}`      | Panggilan klien = kata pertama dari nama                                                            | `Andi`                                   | -                                  |
-| `{paket}`          | Nama paket                                                                                          | `Wisuda Silver`                          | -                                  |
-| `{jenis_sesi}`     | Jenis sesi                                                                                          | `Wisuda`                                 | -                                  |
-| `{universitas}`    | Universitas / instansi                                                                              | `UGM`                                    | -                                  |
-| `{tanggal}`        | Tanggal sesi (hari, tanggal bulan tahun)                                                            | `Kamis, 10 Desember 2026`                | -                                  |
-| `{tanggal_pendek}` | Tanggal sesi singkat                                                                                | `10 Des 2026`                            | -                                  |
-| `{jam}`            | Jam mulai - selesai sesi + zona waktu                                                               | `09.00 - 11.00 WIB`                      | -                                  |
-| `{lokasi}`         | Lokasi sesi                                                                                         | `Kampus UGM`                             | -                                  |
-| `{jumlah_orang}`   | Jumlah orang                                                                                        | `2`                                      | -                                  |
-| `{hari_lagi}`      | Berapa hari lagi sesi (hari ini / besok / N hari lagi / N hari yang lalu)                           | `3 hari lagi`                            | -                                  |
-| `{total}`          | Total tagihan booking                                                                               | `Rp450.000`                              | -                                  |
-| `{dp}`             | DP yang MASIH harus dibayar = DP diminta dikurangi DP yang sudah dibayar                            | `Rp150.000`                              | `dp_amount` di booking diisi       |
-| `{dibayar}`        | Total yang sudah dibayar (semua pembayaran)                                                         | `Rp250.000`                              | -                                  |
-| `{sisa}`           | Sisa tagihan (total dikurangi dibayar)                                                              | `Rp200.000`                              | -                                  |
-| `{info_sisa}`      | Kalimat sisa tagihan, atau "Pembayaran sudah lunas"                                                 | `Sisa pembayaran Rp200.000`              | -                                  |
-| `{status_bayar}`   | Belum bayar / Belum lunas / Lunas                                                                   | `Belum lunas`                            | -                                  |
-| `{rekening}`       | Daftar rekening (satu baris per rekening)                                                           | `BCA 1234567890 a.n. Hann`               | minimal satu rekening              |
-| `{link_drive}`     | Link Google Drive gallery booking                                                                   | `https://drive.google.com/...`           | booking punya gallery (link Drive) |
-| `{piutang}`        | Total sisa tagihan **semua** booking klien yang belum lunas (sama dengan `receivable` di dashboard) | `Rp450.000`                              | hanya di render klien (`client`)   |
-| `{jumlah_booking}` | Jumlah booking klien yang masih punya sisa tagihan                                                  | `2`                                      | hanya di render klien (`client`)   |
-| `{rincian}`        | Satu baris per booking yang belum lunas (jenis sesi, tanggal sesi, sisa), urut dari sesi terlama    | `• Wisuda, 10 Des 2026 — sisa Rp200.000` | hanya di render klien (`client`)   |
-| `{no_nota}`        | Nomor invoice pembayaran                                                                            | `INV-5YNPQD9A-002`                       | booking punya pembayaran           |
-| `{judul_nota}`     | Invoice DP / Invoice Cicilan / Invoice Lunas (sesuai jenis pembayaran)                              | `Invoice Cicilan`                        | booking punya pembayaran           |
-| `{label_bayar}`    | DP / Cicilan N / Pelunasan                                                                          | `Cicilan 2`                              | booking punya pembayaran           |
-| `{catatan_nota}`   | Catatan pembayaran (kosong kalau tidak ada catatan)                                                 | `Transfer BCA`                           | booking punya pembayaran           |
-| `{jam_nota}`       | Jam pembayaran dicatat                                                                              | `14.05 WIB`                              | booking punya pembayaran           |
+| Placeholder        | Isi                                                                                                 | Contoh                                   | Syarat data                        | Scope     |
+| ------------------ | --------------------------------------------------------------------------------------------------- | ---------------------------------------- | ---------------------------------- | --------- |
+| `{nama}`           | Nama klien (di booking)                                                                             | `Andi Pratama`                           | -                                  | `both`    |
+| `{panggilan}`      | Panggilan klien = kata pertama dari nama                                                            | `Andi`                                   | -                                  | `both`    |
+| `{paket}`          | Nama paket                                                                                          | `Wisuda Silver`                          | -                                  | `booking` |
+| `{jenis_sesi}`     | Jenis sesi                                                                                          | `Wisuda`                                 | -                                  | `booking` |
+| `{universitas}`    | Universitas / instansi                                                                              | `UGM`                                    | -                                  | `booking` |
+| `{tanggal}`        | Tanggal sesi (hari, tanggal bulan tahun)                                                            | `Kamis, 10 Desember 2026`                | -                                  | `booking` |
+| `{tanggal_pendek}` | Tanggal sesi singkat                                                                                | `10 Des 2026`                            | -                                  | `booking` |
+| `{jam}`            | Jam mulai - selesai sesi + zona waktu                                                               | `09.00 - 11.00 WIB`                      | -                                  | `booking` |
+| `{lokasi}`         | Lokasi sesi                                                                                         | `Kampus UGM`                             | -                                  | `booking` |
+| `{jumlah_orang}`   | Jumlah orang                                                                                        | `2`                                      | -                                  | `booking` |
+| `{hari_lagi}`      | Berapa hari lagi sesi (hari ini / besok / N hari lagi / N hari yang lalu)                           | `3 hari lagi`                            | -                                  | `booking` |
+| `{total}`          | Total tagihan booking                                                                               | `Rp450.000`                              | -                                  | `both`    |
+| `{dp}`             | DP yang MASIH harus dibayar = DP diminta dikurangi DP yang sudah dibayar                            | `Rp150.000`                              | `dp_amount` di booking diisi       | `booking` |
+| `{dibayar}`        | Total yang sudah dibayar (semua pembayaran)                                                         | `Rp250.000`                              | -                                  | `both`    |
+| `{sisa}`           | Sisa tagihan (total dikurangi dibayar)                                                              | `Rp200.000`                              | -                                  | `both`    |
+| `{info_sisa}`      | Kalimat sisa tagihan, atau "Pembayaran sudah lunas"                                                 | `Sisa pembayaran Rp200.000`              | -                                  | `both`    |
+| `{status_bayar}`   | Belum bayar / Belum lunas / Lunas                                                                   | `Belum lunas`                            | -                                  | `both`    |
+| `{rekening}`       | Daftar rekening (satu baris per rekening)                                                           | `BCA 1234567890 a.n. Hann`               | minimal satu rekening              | `both`    |
+| `{link_drive}`     | Link Google Drive gallery booking                                                                   | `https://drive.google.com/...`           | booking punya gallery (link Drive) | `booking` |
+| `{piutang}`        | Total sisa tagihan **semua** booking klien yang belum lunas (sama dengan `receivable` di dashboard) | `Rp450.000`                              | hanya di render klien (`client`)   | `client`  |
+| `{jumlah_booking}` | Jumlah booking klien yang masih punya sisa tagihan                                                  | `2`                                      | hanya di render klien (`client`)   | `client`  |
+| `{rincian}`        | Satu baris per booking yang belum lunas (jenis sesi, tanggal sesi, sisa), urut dari sesi terlama    | `• Wisuda, 10 Des 2026 — sisa Rp200.000` | hanya di render klien (`client`)   | `client`  |
+| `{no_nota}`        | Nomor invoice pembayaran                                                                            | `INV-5YNPQD9A-002`                       | booking punya pembayaran           | `booking` |
+| `{judul_nota}`     | Invoice DP / Invoice Cicilan / Invoice Lunas (sesuai jenis pembayaran)                              | `Invoice Cicilan`                        | booking punya pembayaran           | `booking` |
+| `{label_bayar}`    | DP / Cicilan N / Pelunasan                                                                          | `Cicilan 2`                              | booking punya pembayaran           | `booking` |
+| `{catatan_nota}`   | Catatan pembayaran (kosong kalau tidak ada catatan)                                                 | `Transfer BCA`                           | booking punya pembayaran           | `booking` |
+| `{jam_nota}`       | Jam pembayaran dicatat                                                                              | `14.05 WIB`                              | booking punya pembayaran           | `booking` |
 
 ## Aturan isi
 

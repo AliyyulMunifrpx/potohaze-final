@@ -13,6 +13,10 @@ const isTopRightCol = (c) =>
 
 const isTagValue = (v) =>
   isValidElement(v) && (v.type === UniversalTag || v.type?.isTag);
+
+// Sel berisi tag / tombol aksi tidak boleh pecah jadi 2 baris
+const isNoWrapCell = (col, value) => isTopRightCol(col) || isTagValue(value);
+
 const ALIGN = {
   left: "text-left",
   center: "text-center",
@@ -38,7 +42,12 @@ const cellValue = (col, row, i) =>
       mobileLabel: "Telepon", // ganti label di card (default: header)
     },
   ]
-*/ function CardList({ columns, data, rowKey, emptyText, className }) {
+
+  Catatan breakpoint: card tampil di bawah lg, tabel mulai lg.
+  Sidebar desktop sudah makan 240px mulai md, jadi tabel baru dipakai
+  saat ruang konten benar-benar cukup.
+*/
+function CardList({ columns, data, rowKey, emptyText, className }) {
   const visible = columns.filter((c) => !c.hideOnMobile);
 
   const titleCol =
@@ -77,13 +86,15 @@ const cellValue = (col, row, i) =>
             className="flex flex-col gap-2 rounded-xl border border-secondary/15 bg-primary p-3 text-sm text-secondary"
           >
             {(titleCol || rightCells.length > 0) && (
-              <div className="flex items-center justify-between gap-3">
-                <div className="min-w-0 text-base font-semibold">
+              // flex-wrap: kalau judul + tag/tombol tidak muat sebaris,
+              // grup kanan turun ke baris sendiri (tidak saling tumpuk)
+              <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+                <div className="min-w-0 flex-1 basis-40 break-words text-base font-semibold">
                   {titleCol && cellValue(titleCol, row, i)}
                 </div>
 
                 {rightCells.length > 0 && (
-                  <div className="flex shrink-0 items-center gap-2">
+                  <div className="ml-auto flex max-w-full shrink-0 flex-wrap items-center justify-end gap-2 whitespace-nowrap">
                     {rightCells.map(({ col, value }, c) => (
                       <div key={col.key ?? c}>{value}</div>
                     ))}
@@ -135,14 +146,14 @@ export default function DataTable({
           data={data}
           rowKey={rowKey}
           emptyText={emptyText}
-          className="md:hidden"
+          className="lg:hidden"
         />
       )}
 
       <div
         className={twMerge(
           "h-full w-full overflow-auto",
-          mobileCards && "hidden md:block",
+          mobileCards && "hidden lg:block",
           className,
         )}
       >
@@ -154,7 +165,7 @@ export default function DataTable({
                   key={col.key ?? c}
                   scope="col"
                   className={twMerge(
-                    "sticky top-0 z-10 px-3 py-2 font-semibold text-secondary first:rounded-l-md last:rounded-r-md",
+                    "sticky top-0 z-10 whitespace-nowrap px-3 py-2 font-semibold text-secondary first:rounded-l-md last:rounded-r-md",
                     ALIGN[col.align ?? "center"],
                     accentHeader
                       ? "bg-accent text-primary"
@@ -187,18 +198,22 @@ export default function DataTable({
                     rowClassName,
                   )}
                 >
-                  {columns.map((col, c) => (
-                    <td
-                      key={col.key ?? c}
-                      className={twMerge(
-                        "px-3 py-2 first:rounded-l-md last:rounded-r-md",
-                        ALIGN[col.align ?? "center"],
-                        col.className,
-                      )}
-                    >
-                      {cellValue(col, row, i)}
-                    </td>
-                  ))}
+                  {columns.map((col, c) => {
+                    const value = cellValue(col, row, i);
+                    return (
+                      <td
+                        key={col.key ?? c}
+                        className={twMerge(
+                          "px-3 py-2 first:rounded-l-md last:rounded-r-md",
+                          ALIGN[col.align ?? "center"],
+                          isNoWrapCell(col, value) && "whitespace-nowrap",
+                          col.className,
+                        )}
+                      >
+                        {value}
+                      </td>
+                    );
+                  })}
                 </tr>
               ))
             )}

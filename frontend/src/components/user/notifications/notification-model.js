@@ -8,7 +8,7 @@ export const NOTIFICATION_ROUTES = {
   bookings: "/booking",
   booking: (id) => `/booking?booking=${encodeURIComponent(id)}`, // buka booking tertentu
   bookingRequests: "/booking-requests",
-  plan: "/pricing", // halaman langganan / upgrade
+  plan: "/subscriptions", // halaman langganan / upgrade
 };
 
 /** Tujuan saat notifikasi diklik. null = tidak ada halaman terkait (hanya ditandai dibaca). */

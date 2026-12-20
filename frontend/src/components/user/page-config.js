@@ -47,6 +47,31 @@ export const PAGES = {
     title: () => "Paket",
     action: { key: "package", label: "Paket" },
   },
+  "/payments": {
+    title: () => "Rekening Pembayaran",
+    action: { key: "bank-accounts", label: "Rekening" },
+  },
+  "/business": {
+    title: () => "Pengaturan Bisnis",
+  },
+  "/collages": {
+    title: () => "Kolase Instagram",
+  },
+  "/profile": {
+    title: () => "Profil",
+  },
+  "/account": {
+    title: () => "Pengaturan AKun",
+  },
+  "/settings": {
+    title: () => "Pengaturan",
+  },
+  "/report": {
+    title: () => "Laporan",
+  },
+  "/company-profile": {
+    title: () => "Website",
+  },
   "/admin/collage-templates": {
     title: () => "Kolase Instagram",
     action: {

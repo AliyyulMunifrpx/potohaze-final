@@ -10,7 +10,7 @@
 
 export const HELP_PAGES = [
   { key: "dashboard", href: "/dashboard", name: "Dashboard" },
-  { key: "booking", href: "/booking", name: "Booking" },
+  { key: "bookings", href: "/booking", name: "Booking" },
   {
     key: "booking-requests",
     href: "/booking-requests",
@@ -18,13 +18,19 @@ export const HELP_PAGES = [
   },
   { key: "customers", href: "/client", name: "Klien" },
   { key: "calendar", href: "/calendar", name: "Kalender" },
-  { key: "collages", href: "/collages", name: "Kolase Instagram" },
+  { key: "business", href: "/business", name: "Pengaturan bisnis" },
+  { key: "bank-accounts", href: "/payments", name: "Rekening" },
+  { key: "collage", href: "/collages", name: "Kolase Instagram" },
   { key: "company-profile", href: "/company-profile", name: "Website" },
   { key: "pipeline", href: "/pipeline", name: "Pipeline" },
   { key: "workflow", href: "/workflow", name: "Alur Kerja" },
   { key: "checklist", href: "/checklist", name: "Template Ceklis" },
-  { key: "chat-template", href: "/chat-template", name: "Template Chat" },
+  { key: "chat-templates", href: "/chat-template", name: "Template Chat" },
+  { key: "notifications", href: "/notifications", name: "Notifikasi" },
   { key: "packages", href: "/packages", name: "Paket Layanan" },
+  { key: "profile", href: "/profile", name: "Profil" },
+  { key: "account", href: "/account", name: "Akun" },
+  { key: "reports", href: "/report", name: "Laporan" },
   { key: "additional-cost", href: "/additional-cost", name: "Biaya Tambahan" },
   {
     key: "booking-requests",

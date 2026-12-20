@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
 import Image from "next/image.js";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import {
   FiChevronsLeft,
   FiChevronsRight,
@@ -36,43 +36,54 @@ import TopbarActions from "./topbar-actions.jsx"; // sesuaikan path
 import { getPage } from "./page-config.js"; // sesuaikan path
 import NotificationBell from "./notifications/notification-bell.jsx";
 import HelpButton from "./help/help-button.jsx";
-
+import { useLogout } from "../../features/auth/hooks.js";
+import Button from "../button.jsx";
 const MENU_GROUPS = [
   {
     title: "Utama",
     items: [
       { label: "Dashboard", href: "/dashboard", icon: IoHome },
-      { label: "Booking", href: "/booking", icon: IoClipboard },
+      { label: "Kalender", href: "/calendar", icon: IoCalendar },
+    ],
+  },
+  {
+    title: "Booking & Klien",
+    items: [
       {
         label: "Permintaan Booking",
         href: "/booking-requests",
         icon: HiMiniInboxArrowDown,
       },
+      { label: "Booking", href: "/booking", icon: IoClipboard },
+      { label: "Pipeline", href: "/pipeline", icon: IoFunnel },
       { label: "Klien", href: "/client", icon: IoPeople },
-      { label: "Kalender", href: "/calendar", icon: IoCalendar },
-      { label: "Kolase Instagram", href: "/collages", icon: FaInstagram },
-      { label: "Website", href: "/company-profile", icon: TbWorld },
     ],
   },
   {
-    title: "Operasional",
+    title: "Alur & Template",
     items: [
-      { label: "Pipeline", href: "/pipeline", icon: IoFunnel },
       { label: "Alur Kerja", href: "/workflow", icon: IoGitNetwork },
       { label: "Template Ceklis", href: "/checklist", icon: IoCheckbox },
       { label: "Template Chat", href: "/chat-template", icon: IoChatbubbles },
+    ],
+  },
+  {
+    title: "Layanan & Promosi",
+    items: [
       { label: "Paket Layanan", href: "/packages", icon: FaListUl },
+      { label: "Website", href: "/company-profile", icon: TbWorld },
+      { label: "Kolase Instagram", href: "/collages", icon: FaInstagram },
     ],
   },
   {
     title: "Keuangan",
     items: [
-      { label: "Biaya Tambahan", href: "/additional-cost", icon: IoCash },
       {
         label: "Modal setiap booking",
         href: "/modal-template",
         icon: IoWallet,
       },
+      { label: "Biaya Tambahan", href: "/additional-cost", icon: IoCash },
       {
         label: "Laporan Keuangan",
         href: "/report",
@@ -81,7 +92,6 @@ const MENU_GROUPS = [
     ],
   },
 ];
-
 const ITEM_BASE =
   "flex items-center gap-3 rounded-full text-sm font-medium transition-colors duration-500 ease-out";
 
@@ -210,19 +220,15 @@ function GroupHeading({ title, collapsed, first }) {
 // Satu tombol akun di dasar sidebar. Menu (Akun, Pengaturan, Keluar)
 // dirender lewat portal ke <body> supaya tidak terpotong overflow-hidden
 // milik sidebar, terutama saat sidebar sedang ciut.
-function AccountMenu({
-  user,
-  collapsed,
-  settingsActive,
-  onNavigate,
-  onLogout,
-}) {
+function AccountMenu({ user, collapsed, settingsActive, onNavigate }) {
   const pathname = usePathname();
   const triggerRef = useRef(null);
   const menuRef = useRef(null);
   const [pos, setPos] = useState(null); // null = tertutup
   const open = pos !== null;
   const isPro = user.plan !== "NONE";
+  const { mutate: logout } = useLogout();
+  const router = useRouter();
 
   // Tutup saat pindah halaman atau sidebar diciutkan/diperluas
   useEffect(() => {
@@ -282,7 +288,12 @@ function AccountMenu({
         : (i - 1 + items.length) % items.length;
     items[next].focus();
   };
-
+  const handleLogout = () => {
+    pick(); // tutup menu + drawer mobile
+    logout(undefined, {
+      onSettled: () => router.replace("/auth/login"),
+    });
+  };
   const pick = () => {
     setPos(null);
     onNavigate?.(); // menutup drawer di mobile
@@ -386,19 +397,17 @@ function AccountMenu({
               aria-hidden="true"
               className="mx-2 my-1 h-px bg-secondary/10"
             />
-
-            <button
+            <Button
               type="button"
               role="menuitem"
-              onClick={() => {
-                pick();
-                onLogout?.();
-              }}
-              className={`${MENU_ITEM} text-destructive hover:bg-destructive/10 focus-visible:bg-destructive/10`}
+              onClick={handleLogout}
+              label={"Keluar"}
+              Icon={IoLogOut}
+              cancel
+              className="w-full p-3 rounded-xl"
             >
-              <IoLogOut size={18} aria-hidden="true" />
               Keluar
-            </button>
+            </Button>
           </div>,
           document.body,
         )}

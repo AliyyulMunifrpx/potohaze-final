@@ -86,7 +86,7 @@ async function reset(req, res, next) {
 }
 async function me(req, res, next) {
   try {
-    res.json({ data: req.user });
+    res.json({ data: { ...req.user, auth: req.auth } });
   } catch (e) {
     next(e);
   }

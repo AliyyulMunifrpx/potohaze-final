@@ -74,7 +74,7 @@ function TemplateChooser({ title, currentId, busyId, onChoose, onCancel }) {
           <div className="w-full max-w-[160px]">
             <Button
               type="button"
-              secondary
+              cancel
               label="Batal"
               disabled={Boolean(busyId)}
               onClick={onCancel}

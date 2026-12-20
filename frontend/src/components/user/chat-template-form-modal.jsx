@@ -33,6 +33,38 @@ const emptyForm = {
   sortOrder: "0",
 };
 
+// Tempat template dipakai: menentukan placeholder mana yang ditawarkan di tombol sisip.
+// scope placeholder: "booking" (data satu booking), "client" (tagihan semua booking klien),
+// "both" (terisi di keduanya). Hanya memandu, bukan validasi simpan.
+const PLACES = [
+  { value: "booking", label: "Chat booking", short: "chat booking" },
+  { value: "client", label: "Tagih klien", short: "tagih klien" },
+  { value: "all", label: "Semua", short: "semua" },
+];
+const SCOPE_LABELS = {
+  booking: "chat booking",
+  client: "tagih klien",
+  both: "keduanya",
+};
+
+// Tebak tempat pakai dari isi template yang sudah ada: hanya placeholder klien -> "client",
+// campuran -> "all", selain itu "booking" (paling umum).
+function guessPlace(body, placeholders) {
+  const keys = [...String(body ?? "").matchAll(/\{(\w+)\}/g)].map((m) => m[1]);
+  const scopes = keys.map((k) => placeholders.find((p) => p.key === k)?.scope);
+
+  const hasClient = scopes.includes("client");
+  const hasBooking = scopes.includes("booking");
+
+  if (hasClient && hasBooking) return "all";
+  if (hasClient) return "client";
+  return "booking";
+}
+
+// Placeholder yang ditawarkan di tempat ini. Tanpa `scope` (API lama) dianggap cocok di mana saja.
+const fitsPlace = (p, place) =>
+  place === "all" || !p.scope || p.scope === "both" || p.scope === place;
+
 /*
   template = null    -> buat baru
   template = {...}   -> ubah / hapus template milik user
@@ -57,6 +89,9 @@ export default function ChatTemplateFormModal({
   const [saving, setSaving] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
 
+  // null = otomatis (ditebak dari isi awal template), terisi = dipilih user
+  const [pickedPlace, setPickedPlace] = useState(null);
+
   const bodyRef = useRef(null);
   const kindId = useId();
   const nameId = useId();
@@ -79,13 +114,31 @@ export default function ChatTemplateFormModal({
       isActive: template ? template.is_active !== false : true,
       sortOrder: String(template?.sort_order ?? 0),
     });
+    setPickedPlace(null);
   }, [open, template?.id, initial]);
 
   const setField = (key) => (value) =>
     setForm((prev) => ({ ...prev, [key]: value }));
 
+  // Tebakan awal memakai isi template saat dibuka (bukan yang sedang diketik), supaya
+  // pilihan tidak berpindah sendiri saat mengetik
+  const place =
+    pickedPlace ?? guessPlace((template ?? initial)?.body, placeholders);
+  const visiblePlaceholders = placeholders.filter((p) => fitsPlace(p, place));
+  const placeName = PLACES.find((p) => p.value === place)?.short;
+
   const unknown = findUnknownPlaceholders(form.body, placeholders);
   const preview = previewBody(form.body, placeholders);
+
+  // Placeholder di isi yang tidak terisi di tempat terpilih. Bukan error: dibiarkan apa
+  // adanya saat dikirim. Hanya info supaya tidak kaget.
+  const usedKeys = new Set(
+    [...form.body.matchAll(/\{(\w+)\}/g)].map((m) => m[1]),
+  );
+  const outOfScope =
+    place === "all"
+      ? []
+      : placeholders.filter((p) => usedKeys.has(p.key) && !fitsPlace(p, place));
 
   const insertPlaceholder = (key) => {
     const el = bodyRef.current;
@@ -296,10 +349,46 @@ export default function ChatTemplateFormModal({
                 {unknown.map((k) => `{${k}}`).join(", ")}
               </p>
             )}
+
+            {outOfScope.length > 0 && (
+              <p role="status" className="text-xs text-secondary/70">
+                Di {placeName}, {outOfScope.map((p) => `{${p.key}}`).join(", ")}{" "}
+                tidak terisi (hanya untuk{" "}
+                {SCOPE_LABELS[outOfScope[0].scope] ?? outOfScope[0].scope}) dan
+                akan tampil apa adanya di pesan. Tetap bisa disimpan.
+              </p>
+            )}
           </div>
 
           {/* Sisipkan placeholder di posisi kursor */}
           <div className="flex flex-col gap-1.5">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+              <span className="text-xs text-secondary/60">
+                Template ini dipakai di
+              </span>
+              <div
+                role="group"
+                aria-label="Tempat template dipakai"
+                className="flex flex-wrap gap-1.5"
+              >
+                {PLACES.map((option) => (
+                  <button
+                    key={option.value}
+                    type="button"
+                    aria-pressed={place === option.value}
+                    onClick={() => setPickedPlace(option.value)}
+                    className={`cursor-pointer rounded-full px-3 py-1 text-xs transition-colors ${
+                      place === option.value
+                        ? "bg-accent text-primary"
+                        : "bg-surface text-secondary/70 hover:text-secondary"
+                    }`}
+                  >
+                    {option.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
             <span className="text-xs text-secondary/60">
               Klik untuk menyisipkan placeholder. Garis putus-putus = hanya
               terisi kalau datanya ada.
@@ -312,7 +401,7 @@ export default function ChatTemplateFormModal({
               />
             ) : (
               <div className="flex max-h-36 flex-wrap gap-1.5 overflow-y-auto rounded-lg border border-secondary/15 bg-surface p-2">
-                {placeholders.map((p) => (
+                {visiblePlaceholders.map((p) => (
                   <button
                     key={p.key}
                     type="button"
@@ -321,6 +410,10 @@ export default function ChatTemplateFormModal({
                     onMouseDown={(e) => e.preventDefault()}
                     onClick={() => insertPlaceholder(p.key)}
                     title={`${p.description}. Contoh: ${p.example}${
+                      p.scope
+                        ? ` (dipakai di: ${SCOPE_LABELS[p.scope] ?? p.scope})`
+                        : ""
+                    }${
                       p.needs ? ` (${NEEDS_LABELS[p.needs] ?? p.needs})` : ""
                     }`}
                     className={`cursor-pointer rounded-full border bg-primary px-2.5 py-1 text-xs text-secondary transition-colors hover:bg-accent hover:text-primary disabled:opacity-50 ${
@@ -383,7 +476,7 @@ export default function ChatTemplateFormModal({
               {isEdit && (
                 <Button
                   type="button"
-                  secondary
+                  cancel
                   label="Hapus"
                   disabled={saving || deleteMutation.isPending}
                   onClick={() => setConfirmDelete(true)}
@@ -394,7 +487,7 @@ export default function ChatTemplateFormModal({
             <div className="flex items-center gap-2">
               <Button
                 type="button"
-                secondary
+                cancel
                 label="Batal"
                 disabled={saving}
                 onClick={onClose}

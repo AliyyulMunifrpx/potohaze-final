@@ -61,7 +61,7 @@ import { useChecklistTemplate } from "../../features/user/checklist/hooks.js"; /
 const KINDS = {
   cost: {
     title: "Tambah Biaya Tambahan",
-    sourceTab: "Dari daftar",
+    sourceTab: "Dari template",
     nameLabel: "Nama Biaya",
     namePlaceholder: "Contoh: Cetak foto 10R",
     nameMax: 100,
@@ -443,7 +443,7 @@ function TemplatePanel({ kind, bookingId, existing, onClose, onDone }) {
         />
         <Button
           type="button"
-          secondary
+          cancel
           label="Batal"
           disabled={isPending}
           onClick={onClose}

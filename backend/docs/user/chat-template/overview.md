@@ -12,10 +12,10 @@ Template pesan WhatsApp ke klien. Isinya teks bebas dengan placeholder seperti `
 ## Aturan
 
 - Template **milik user** (bisa diubah / dihapus) dan template **bawaan** buatan super admin (`source: "SYSTEM"`, hanya baca, muncul untuk semua user selama aktif). Mau mengubah bawaan: salin isinya jadi template baru.
-- Satu user maksimal 50 template. Isi pesan maksimal 2000 karakter.
+- **Kuota template milik user**: akun free maksimal **7**, trial / PRO maksimal **100** (batas pengaman). Template aktif maupun nonaktif dihitung, template bawaan super admin nggak. Kuota hanya dicek saat **membuat**: template yang sudah ada tetap bebas diubah, dinonaktifkan, dan dihapus (juga kalau plan turun dan jumlahnya melebihi batas; mau membuat baru = hapus dulu sampai di bawah batas). Kuota akun ada di `limits.chat_template` pada `GET /api/subscription`. Isi pesan maksimal 2000 karakter.
 - Nama dalam `{kurung}` yang tidak dikenal ditolak saat simpan (`CHAT_TEMPLATE_UNKNOWN_PLACEHOLDER`), supaya typo seperti `{nma}` ketahuan.
 - `kind`: `DP_REQUEST`, `FOLLOW_UP`, `PAYMENT_REMINDER`, `SESSION_REMINDER`, `SEND_INVOICE`, `SEND_GALLERY`, `THANK_YOU`, `GENERAL`. Daftarnya ada di `src/config/chat-template.js`; menambah jenis baru tidak butuh migration.
-- Tulis (POST / PATCH / DELETE) butuh trial atau PRO aktif. `GET` dan render selalu boleh.
+- Semua akun login boleh membuat (sampai kuota), mengubah, dan menghapus template; nggak butuh trial / PRO. `GET` dan render juga selalu boleh.
 - Render tidak menyimpan apa pun.
 
 ## Endpoint
@@ -65,5 +65,5 @@ Rekening untuk `{rekening}`: lihat [../bank-account/overview.md](../bank-account
 | 404    | `CHAT_TEMPLATE_NOT_FOUND`           | template nggak ada, bukan milik user, atau template bawaan yang nonaktif |
 | 403    | `CHAT_TEMPLATE_READONLY`            | mengubah / menghapus template bawaan                                     |
 | 400    | `CHAT_TEMPLATE_UNKNOWN_PLACEHOLDER` | ada `{nama}` yang tidak dikenal, `details.unknown` berisi daftarnya      |
-| 400    | `CHAT_TEMPLATE_LIMIT_REACHED`       | sudah 50 template, `details.max`                                         |
+| 403    | `CHAT_TEMPLATE_LIMIT_REACHED`       | kuota template habis, `details: { resource, limit, plan }`               |
 | 400    | pesan validasi Joi                  | body / param tidak valid                                                 |

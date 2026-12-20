@@ -80,7 +80,7 @@ const STATUS_COLUMNS = [
 function ReportSkeleton() {
   return (
     <div className="flex flex-col gap-2" aria-busy="true">
-      <div className="grid grid-cols-2 gap-2 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-2 lg:grid-cols-3">
         {Array.from({ length: 6 }).map((_, i) => (
           <div key={i} className="h-24 animate-pulse bg-secondary/10" />
         ))}
@@ -123,7 +123,12 @@ function BreakdownPanel({ title, group, noun, columns }) {
           Belum ada data.
         </p>
       ) : (
-        <DataTable columns={columns} data={rows} rowKey={(row) => row.key} />
+        <DataTable
+          columns={columns}
+          data={rows}
+          rowKey={(row) => row.key}
+          accentHeader
+        />
       )}
     </Panel>
   );
@@ -151,7 +156,7 @@ function ReportBody({ report }) {
         </p>
       )}
 
-      <div className="grid grid-cols-2 gap-2 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-2 lg:grid-cols-3">
         <MetricCard
           primary
           name="Uang masuk"
@@ -186,6 +191,7 @@ function ReportBody({ report }) {
             columns={COMPARISON_COLUMNS}
             data={comparisonRows(comparison)}
             rowKey={(row) => row.key}
+            accentHeader
           />
         </Panel>
 
@@ -206,6 +212,7 @@ function ReportBody({ report }) {
             columns={CASH_COLUMNS}
             data={cashRows(cash)}
             rowKey={(row) => row.key}
+            accentHeader
           />
         </Panel>
 
@@ -219,6 +226,7 @@ function ReportBody({ report }) {
             columns={STATUS_COLUMNS}
             data={statusRows(bookings)}
             rowKey={(row) => row.key}
+            accentHeader
           />
         </Panel>
 
@@ -354,12 +362,6 @@ export default function ReportPage() {
           {rangeError}
         </p>
       )}
-
-      <p className="px-1 text-xs text-secondary/60">
-        Uang masuk dihitung dari tanggal pembayaran. Penjualan, keuntungan, dan
-        rincian dihitung dari jadwal sesi booking, jadi kedua angka itu tidak
-        harus sama (mis. DP dibayar bulan lalu untuk sesi bulan ini).
-      </p>
 
       {(!rangeError || data) && (
         <QueryState

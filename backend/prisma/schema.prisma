@@ -45,10 +45,10 @@ enum BookingRequestStatus {
 enum SubscriptionOrderStatus {
   PENDING // order dibuat / menunggu bayar
   PAID // lunas, masa PRO sudah ditambahkan
-  FAILED // ditolak (deny / failure), masih bisa dicoba lagi di Snap yang sama
-  EXPIRED // kedaluwarsa tanpa bayar
+  FAILED // pembayaran gagal; masih bisa menjadi PAID kalau ternyata uangnya masuk
+  EXPIRED // kedaluwarsa tanpa bayar (tetap bisa menjadi PAID kalau dibayar belakangan)
   CANCELLED // dibatalkan
-  NEEDS_REVIEW // perlu dicek manual: nominal gateway beda dengan order, atau status berubah setelah PAID (refund dll)
+  NEEDS_REVIEW // perlu dicek manual: nominal gateway beda dengan order, atau status berubah setelah PAID
 }
 
 model user {
@@ -465,22 +465,21 @@ model bookingModalItem {
 }
 
 model subscription_order {
-  id                      String                  @id
-  user_id                 String
-  plan_code               String
-  days                    Int
-  amount                  Int
-  status                  SubscriptionOrderStatus @default(PENDING)
-  snap_token              String?
-  redirect_url            String?
-  expires_at              DateTime // batas halaman Snap (bukan batas bayar VA yang sudah terlanjur dibuat)
-  payment_type            String?
-  midtrans_transaction_id String?
-  paid_at                 DateTime?
-  applied_ends_at         DateTime? // pro_ends_at user setelah order ini dihitung; null = nggak diterapkan (akun sudah PRO permanen)
-  last_synced_at          DateTime?
-  created_at              DateTime                @default(now())
-  updated_at              DateTime                @default(now()) @updatedAt
+  id                     String                  @id
+  user_id                String
+  plan_code              String
+  days                   Int
+  amount                 Int
+  status                 SubscriptionOrderStatus @default(PENDING)
+  checkout_url           String?
+  expires_at             DateTime // batas masa bayar (bukan batas dana masuk: pembayaran yang telat tetap diproses)
+  payment_type           String? // metode yang dipakai pembeli menurut Fintar (mis. "qris")
+  gateway_transaction_id String? // id transaksi di Fintar ("payreq_..."), dipakai untuk menanyakan status
+  paid_at                DateTime?
+  applied_ends_at        DateTime? // pro_ends_at user setelah order ini dihitung; null = nggak diterapkan (akun sudah PRO permanen)
+  last_synced_at         DateTime?
+  created_at             DateTime                @default(now())
+  updated_at             DateTime                @default(now()) @updatedAt
 
   user user @relation(fields: [user_id], references: [id])
 

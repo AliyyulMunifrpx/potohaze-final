@@ -22,7 +22,7 @@ Nonce melindungi dari token curian: ID token Google hanya bisa ditukar kalau bro
 
 - **Akun baru**: dibuat di Supabase lalu di database kita (role `USER`, plan `NONE`). Alurnya sama seperti daftar email: arahkan ke pilih trial / masukkan token. Nama diambil dari Google, `business_name` kosong (`null`).
 - **Email sudah terdaftar** dengan email/password: Supabase menggabungkannya jadi satu akun (email dari Google selalu terverifikasi). Data, plan, dan booking tetap sama; user bisa login dengan dua cara.
-- User yang daftar lewat Google tidak punya password. Daftar email dengan email itu akan ditolak "email sudah terdaftar".
+- User yang daftar lewat Google tidak punya password. Daftar email dengan email itu ditolak 409 EMAIL_USES_GOOGLE; kalau akunnya gabungan (Google + password) tetap 409 Email sudah terdaftar ".
 - **Super admin**: `403 GOOGLE_LOGIN_NOT_ALLOWED`, session yang sempat dibuat langsung dicabut, tidak ada cookie yang dikirim.
 - Akun nonaktif: `403 ACCOUNT_DISABLED` (session dicabut). Turnstile tidak dipakai di jalur ini.
 - Refresh, logout, dan `/me` sama seperti login email (cookie).

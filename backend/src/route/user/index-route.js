@@ -40,7 +40,7 @@ userRouter.use("/bookings", authMiddleware, bookingRouter);
 userRouter.use("/business", authMiddleware, businessRouter);
 userRouter.use("/modal-template", authMiddleware, modalTemplateRouter);
 userRouter.use("/chat-templates", authMiddleware, chatTemplateRouter);
-userRouter.use("/bank-accounts", guard, bankAccountRouter);
+userRouter.use("/bank-accounts", authMiddleware, bankAccountRouter);
 userRouter.use("/help", authMiddleware, helpRouter);
 
 userRouter.use("/booking-form", authMiddleware, bookingFormRouter);

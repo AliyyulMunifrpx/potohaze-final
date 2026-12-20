@@ -28,6 +28,12 @@ Authorization: Bearer <access_token>
     "is_active": true,
     "business_name": "Budi Photography",
     "created_at": "2026-11-24T13:05:00.000Z"
+       "auth": {
+      "has_password": true,
+      "has_google": true,
+      "can_change_password": true,
+      "can_change_email": false
+    }
   }
 }
 ```

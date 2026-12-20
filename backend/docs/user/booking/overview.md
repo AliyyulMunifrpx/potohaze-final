@@ -3,25 +3,25 @@
 Semua endpoint butuh login (cookie).
 Error dikembalikan sebagai **error code** (nilai error-nya persis seperti di tabel di bawah).
 
-| Method | Path | Dokumen |
-| --- | --- | --- |
-| POST | `/api/bookings` | [create-booking](create-booking.md) |
-| GET | `/api/bookings` | [list-bookings](list-bookings.md) |
-| GET | `/api/bookings/:id` | [get-booking](get-booking.md) |
-| PATCH | `/api/bookings/:id` | [update-booking](update-booking.md) |
-| DELETE | `/api/bookings/:id` | [delete-booking](delete-booking.md) |
-| POST | `/api/bookings/:id/additional-costs` | [add-booking-cost](add-booking-cost.md) |
-| PATCH | `/api/bookings/:id/additional-costs/:costId` | [update-booking-cost](update-booking-cost.md) |
-| DELETE | `/api/bookings/:id/additional-costs/:costId` | [delete-booking-cost](delete-booking-cost.md) |
-| GET | `/api/packages` | [list-packages](../package/list-packages.md) |
-| POST | `/api/packages` | [create-package](../package/create-package.md) |
-| GET | `/api/packages/:id` | [get-package](../package/get-package.md) |
-| PATCH | `/api/packages/:id` | [update-package](../package/update-package.md) |
-| DELETE | `/api/packages/:id` | [delete-package](../package/delete-package.md) |
-| GET | `/api/additional-costs` | [list-additional-costs](../additional-cost/list-additional-costs.md) |
-| POST | `/api/additional-costs` | [create-additional-cost](../additional-cost/create-additional-cost.md) |
-| PATCH | `/api/additional-costs/:id` | [update-additional-cost](../additional-cost/update-additional-cost.md) |
-| DELETE | `/api/additional-costs/:id` | [delete-additional-cost](../additional-cost/delete-additional-cost.md) |
+| Method | Path                                         | Dokumen                                                                |
+| ------ | -------------------------------------------- | ---------------------------------------------------------------------- |
+| POST   | `/api/bookings`                              | [create-booking](create-booking.md)                                    |
+| GET    | `/api/bookings`                              | [list-bookings](list-bookings.md)                                      |
+| GET    | `/api/bookings/:id`                          | [get-booking](get-booking.md)                                          |
+| PATCH  | `/api/bookings/:id`                          | [update-booking](update-booking.md)                                    |
+| DELETE | `/api/bookings/:id`                          | [delete-booking](delete-booking.md)                                    |
+| POST   | `/api/bookings/:id/additional-costs`         | [add-booking-cost](add-booking-cost.md)                                |
+| PATCH  | `/api/bookings/:id/additional-costs/:costId` | [update-booking-cost](update-booking-cost.md)                          |
+| DELETE | `/api/bookings/:id/additional-costs/:costId` | [delete-booking-cost](delete-booking-cost.md)                          |
+| GET    | `/api/packages`                              | [list-packages](../package/list-packages.md)                           |
+| POST   | `/api/packages`                              | [create-package](../package/create-package.md)                         |
+| GET    | `/api/packages/:id`                          | [get-package](../package/get-package.md)                               |
+| PATCH  | `/api/packages/:id`                          | [update-package](../package/update-package.md)                         |
+| DELETE | `/api/packages/:id`                          | [delete-package](../package/delete-package.md)                         |
+| GET    | `/api/additional-costs`                      | [list-additional-costs](../additional-cost/list-additional-costs.md)   |
+| POST   | `/api/additional-costs`                      | [create-additional-cost](../additional-cost/create-additional-cost.md) |
+| PATCH  | `/api/additional-costs/:id`                  | [update-additional-cost](../additional-cost/update-additional-cost.md) |
+| DELETE | `/api/additional-costs/:id`                  | [delete-additional-cost](../additional-cost/delete-additional-cost.md) |
 
 ## Aturan penting
 
@@ -128,7 +128,12 @@ Paket:
   "created_at": "2026-11-25T07:00:00.000Z",
   "updated_at": "2026-11-25T07:00:00.000Z",
   "items": [
-    { "id": "a1b2c3d4-0000-4000-8000-000000000001", "name": "Foto 20 lembar", "note": null, "is_active": true }
+    {
+      "id": "a1b2c3d4-0000-4000-8000-000000000001",
+      "name": "Foto 20 lembar",
+      "note": null,
+      "is_active": true
+    }
   ]
 }
 ```
@@ -137,26 +142,26 @@ Biaya tambahan (master): `{ "id": "5e4d3c2b-1a0f-4e9d-8c7b-6a5f4e3d2c1b", "name"
 
 ## Daftar error code
 
-| Status | Code | Arti | Aksi frontend |
-| --- | --- | --- | --- |
-| 404 | `BOOKING_NOT_FOUND` | Booking nggak ada / bukan milik user | Kembali ke daftar |
-| 404 | `CUSTOMER_NOT_FOUND` | `customer_id` nggak ada / bukan milik user | Refresh daftar klien |
-| 400 | `CUSTOMER_INCOMPLETE` | Data klien belum punya WA / asal klien | Lengkapi data klien |
-| 404 | `PACKAGE_NOT_FOUND` | Paket nggak ada / bukan milik user | Refresh daftar paket |
-| 400 | `PACKAGE_INACTIVE` | Paket nonaktif, nggak bisa dipilih | Pilih paket lain |
-| 404 | `ADDITIONAL_COST_NOT_FOUND` | Jenis biaya tambahan nggak ada | Refresh daftar biaya |
-| 404 | `BOOKING_ADDITIONAL_COST_NOT_FOUND` | Biaya itu nggak ada di booking ini | Refresh booking |
-| 409 | `ADDITIONAL_COST_ALREADY_ADDED` | Jenis biaya (master) itu sudah ada di booking | Edit yang sudah ada |
-| 403 | `PRO_REQUIRED` | Menambah biaya custom (`name`) dari akun free | Tawarkan upgrade, atau pakai jenis dari master |
-| 400 | `TOO_MANY_ADDITIONAL_COSTS` | Booking sudah punya 50 biaya (`details.max`) | Hapus yang nggak perlu |
-| 400 | `NAME_NOT_EDITABLE` | Mengirim `name` untuk biaya yang masih tertaut ke master (`is_custom: false`) | Nama hanya bisa diubah untuk biaya custom |
-| 400 | `DUPLICATE_ADDITIONAL_COST` | Jenis biaya dobel di request create | Gabungkan |
-| 400 | `INVALID_TIME_RANGE` | Jam selesai <= jam mulai | Perbaiki form |
-| 400 | `TOTAL_PRICE_TOO_LARGE` | Total melebihi batas angka | Kurangi nominal |
-| 409 | `BOOKING_HAS_PAYMENTS` | Sudah ada pembayaran, nggak bisa dihapus | Ubah status jadi `CANCELLED` |
-| 403 | `BOOKING_LIMIT_REACHED` | Kuota booking aktif akun free habis | Ajak hapus / batalkan booking atau upgrade |
-| 403 | `CUSTOMER_LIMIT_REACHED` | Bikin booking dengan klien baru, kuota klien akun free habis | Pilih klien yang sudah ada, hapus klien, atau upgrade |
-| 400 | `INVALID_DEADLINE` | `deadline` sama dengan / sebelum `end_at` | Tandai field deadline |
-| 400 | `BOOKING_NAME_FORBIDDEN` | `name` dikirim padahal klien sudah ada | Jangan kirim `name`, tampilkan `details.customer_name` |
-| 400 | `NAME_REQUIRED` | Nomor WA baru tapi `name` kosong | Minta user mengisi nama |
-| 400 | pesan validasi | Body / query nggak valid | Tampilkan di form |
+| Status | Code                                | Arti                                                                          | Aksi frontend                                          |
+| ------ | ----------------------------------- | ----------------------------------------------------------------------------- | ------------------------------------------------------ |
+| 404    | `BOOKING_NOT_FOUND`                 | Booking nggak ada / bukan milik user                                          | Kembali ke daftar                                      |
+| 404    | `CUSTOMER_NOT_FOUND`                | `customer_id` nggak ada / bukan milik user                                    | Refresh daftar klien                                   |
+| 400    | `CUSTOMER_INCOMPLETE`               | Data klien belum punya WA / asal klien                                        | Lengkapi data klien                                    |
+| 404    | `PACKAGE_NOT_FOUND`                 | Paket nggak ada / bukan milik user                                            | Refresh daftar paket                                   |
+| 400    | `PACKAGE_INACTIVE`                  | Paket nonaktif, nggak bisa dipilih                                            | Pilih paket lain                                       |
+| 404    | `ADDITIONAL_COST_NOT_FOUND`         | Jenis biaya tambahan nggak ada                                                | Refresh daftar biaya                                   |
+| 404    | `BOOKING_ADDITIONAL_COST_NOT_FOUND` | Biaya itu nggak ada di booking ini                                            | Refresh booking                                        |
+| 409    | `ADDITIONAL_COST_ALREADY_ADDED`     | Jenis biaya (master) itu sudah ada di booking                                 | Edit yang sudah ada                                    |
+| 403    | `PRO_REQUIRED`                      | Menambah biaya custom (`name`) dari akun free                                 | Tawarkan upgrade, atau pakai jenis dari master         |
+| 400    | `TOO_MANY_ADDITIONAL_COSTS`         | Booking sudah punya 50 biaya (`details.max`)                                  | Hapus yang nggak perlu                                 |
+| 400    | `NAME_NOT_EDITABLE`                 | Mengirim `name` untuk biaya yang masih tertaut ke master (`is_custom: false`) | Nama hanya bisa diubah untuk biaya custom              |
+| 400    | `DUPLICATE_ADDITIONAL_COST`         | Jenis biaya dobel di request create                                           | Gabungkan                                              |
+| 400    | `INVALID_TIME_RANGE`                | Jam selesai <= jam mulai                                                      | Perbaiki form                                          |
+| 400    | `TOTAL_PRICE_TOO_LARGE`             | Total melebihi batas angka                                                    | Kurangi nominal                                        |
+| 409    | `BOOKING_HAS_PAYMENTS`              | Sudah ada pembayaran, nggak bisa dihapus                                      | Ubah status jadi `CANCELLED`                           |
+| 403    | `BOOKING_LIMIT_REACHED`             | Kuota booking aktif akun free habis                                           | Ajak hapus / batalkan booking atau upgrade             |
+| 403    | `CUSTOMER_LIMIT_REACHED`            | Bikin booking dengan klien baru, kuota klien akun free habis                  | Pilih klien yang sudah ada, hapus klien, atau upgrade  |
+| 400    | `INVALID_DEADLINE`                  | `deadline` sama dengan / sebelum `end_at`                                     | Tandai field deadline                                  |
+| 400    | `BOOKING_NAME_FORBIDDEN`            | `name` dikirim padahal klien sudah ada                                        | Jangan kirim `name`, tampilkan `details.customer_name` |
+| 400    | `NAME_REQUIRED`                     | Nomor WA baru tapi `name` kosong                                              | Minta user mengisi nama                                |
+| 400    | pesan validasi                      | Body / query nggak valid                                                      | Tampilkan di form                                      |

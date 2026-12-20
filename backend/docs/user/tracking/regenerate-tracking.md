@@ -1,6 +1,6 @@
 # POST /api/bookings/:id/tracking/regenerate
 
-**Auth**: cookie. **Plan**: butuh trial / PRO aktif. Tanpa body.
+**Auth**: cookie. **Plan**: tidak dicek (bebas, termasuk akun free). Tanpa body.
 
 Ganti token: link lama **langsung 404**, link baru dikembalikan. Status `enabled` tidak berubah (booking yang belum pernah dinyalakan akan punya token tapi tetap `enabled: false`).
 
@@ -10,4 +10,4 @@ Ganti token: link lama **langsung 404**, link baru dikembalikan. Status `enabled
 
 FE sebaiknya konfirmasi dulu ("link lama tidak bisa dipakai lagi").
 
-Error: `400` id bukan ULID, `404 BOOKING_NOT_FOUND`, `403` plan.
+Error: `400` id bukan ULID, `404 BOOKING_NOT_FOUND`.

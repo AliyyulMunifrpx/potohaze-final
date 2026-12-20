@@ -9,9 +9,10 @@ import BookingStatusTag from "../booking-status-tag.jsx";
 import QueryState from "../query-state.jsx";
 import EditableField, { INPUT_CLASS } from "../editable-field.jsx";
 import Button from "../button.jsx";
+import CustomerChatModal from "./customer-chat-modal.jsx";
 import notify from "../../lib/notify.js";
 import { normalizeApiError } from "../../lib/api/errors.js";
-import { formatDate, formatRupiah, whatsappUrl } from "../../lib/format.js";
+import { formatDate, formatRupiah } from "../../lib/format.js";
 import {
   useCustomer,
   useUpdateCustomer,
@@ -19,7 +20,6 @@ import {
 } from "../../features/user/customer/hooks.js";
 import { useMe } from "../../features/auth/hooks.js";
 import { FaWhatsapp } from "react-icons/fa";
-import { useRenderCustomerChatTemplate } from "../../features/user/chat-template/hooks.js";
 
 // optional: true -> kalau kosong, tampil sebagai tautan "+ Tambah ..."
 // multiline: true -> textarea dan selebar penuh
@@ -83,6 +83,7 @@ export default function CustomerDetailModal({
   const [savingAll, setSavingAll] = useState(false); // simpan semua (mode edit)
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [confirmForceDelete, setConfirmForceDelete] = useState(false);
+  const [collecting, setCollecting] = useState(false); // modal pesan tagih hutang
 
   useEffect(() => {
     if (!open || !customer) return;
@@ -90,6 +91,10 @@ export default function CustomerDetailModal({
     setDraft(toDraft(customer));
     setEditing(false);
   }, [open, customer?.id]);
+
+  useEffect(() => {
+    if (!open) setCollecting(false);
+  }, [open]);
 
   useEffect(() => {
     if (!error || !open) return;
@@ -221,41 +226,7 @@ export default function CustomerDetailModal({
       notify.error(apiError.message);
     }
   };
-  // Request render hanya jalan kalau ada tagihan (canCollect).
-  // Kalau tidak, id dikirim null supaya query tidak aktif.
-  const renderChat = useRenderCustomerChatTemplate(
-    canCollect ? customerId : null,
-    canCollect ? chatId : null,
-  );
-  // isFetching (bukan isPending): query yang nonaktif tetap berstatus pending
-  const preparing = canCollect && renderChat.isFetching;
 
-  const handleCollect = () => {
-    if (!customer || !canCollect || preparing) return;
-
-    const phone = whatsappUrl(customer.whatsapp);
-    if (!phone) {
-      notify.error("Nomor WhatsApp klien belum diisi.");
-      return;
-    }
-    if (!chatId) {
-      notify.error("Template chat penagihan belum dipilih.");
-      return;
-    }
-
-    // GET: teksnya sudah dirender oleh hook di atas
-    const text = renderChat.data?.text;
-    if (!text) {
-      notify.error("Isi template chat kosong.");
-      return;
-    }
-
-    window.open(
-      `https://wa.me/${phone}?text=${encodeURIComponent(text)}`,
-      "_blank",
-      "noopener,noreferrer",
-    );
-  };
   const columns = [
     {
       header: "Tanggal",
@@ -333,7 +304,7 @@ export default function CustomerDetailModal({
                       <>
                         <Button
                           type="button"
-                          secondary
+                          cancel
                           label="Batal"
                           disabled={savingAll}
                           onClick={handleCancelEdit}
@@ -349,13 +320,12 @@ export default function CustomerDetailModal({
                       <>
                         <Button
                           type="button"
-                          secondary
                           label="Edit"
                           onClick={() => setEditing(true)}
                         />
                         <Button
                           type="button"
-                          secondary
+                          cancel
                           label="Hapus"
                           disabled={
                             deleteMutation.isPending || savingField !== null
@@ -394,11 +364,9 @@ export default function CustomerDetailModal({
                   <SectionTitle>Ringkasan Booking</SectionTitle>
                   <Button
                     type="button"
-                    label={preparing ? "Menyiapkan..." : "Tagih hutang"}
-                    disabled={
-                      preparing || !customer.whatsapp || !chatId || !canCollect
-                    }
-                    onClick={handleCollect}
+                    label="Tagih hutang"
+                    disabled={!customer.whatsapp || !chatId || !canCollect}
+                    onClick={() => setCollecting(true)}
                   />
                 </div>
                 <div className="grid grid-cols-1 gap-2 lg:grid-cols-2">
@@ -503,6 +471,13 @@ export default function CustomerDetailModal({
         confirmLabel="Hapus Paksa"
         busyLabel="Menghapus..."
         onConfirm={() => handleDelete(true)}
+      />
+
+      <CustomerChatModal
+        open={collecting}
+        onClose={() => setCollecting(false)}
+        customer={customer}
+        chatId={chatId}
       />
     </>
   );

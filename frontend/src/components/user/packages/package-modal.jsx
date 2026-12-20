@@ -5,17 +5,20 @@
 //   <PackageModal open onClose />            -> paket baru (dipanggil dari TopbarActions)
 //   <PackageModal open onClose pkg={paket} /> -> ubah paket (dipanggil dari halaman daftar)
 //
-// Tidak memakai komponen <Form> karena ada editor "isi paket" (daftar item yang bisa ditambah, dihapus,
-// dan diurutkan) yang tidak muat di `fields`. Tanpa <form>, jadi Enter di kolom isian tidak mengirim apa pun.
+// Kolom paket (nama, harga, tag, status, tampil publik) + tombol Simpan/Batal memakai komponen <Form>.
+// Editor "isi paket" (daftar item yang bisa ditambah, dihapus, dan diurutkan) tidak muat di `fields`,
+// jadi dibuat terpisah di atas Form dan dibaca dari state saat submit.
 
 import { useMemo, useState } from "react";
 import { IoChevronDown, IoChevronUp, IoClose } from "react-icons/io5";
+import Form from "../../form.jsx";
 import Button from "../../button.jsx";
 import Input from "../../input-field.jsx";
 import ResponsiveModal from "../../responsive-modal.jsx";
 import notify from "../../../lib/notify.js";
-import { normalizeApiError } from "../../../lib/api/errors.js";
-import { formatRupiah } from "../../../lib/format.js";
+import { fieldError, toFormError } from "../../../lib/form-errors.js";
+import { formatRupiahInput, parseRupiahInput } from "../../../lib/format.js";
+import { trim, maxLen } from "../../../lib/validate.js";
 import { toList } from "../../../lib/to-list.js";
 import {
   useCreatePackage,
@@ -27,6 +30,16 @@ import { refreshCompro } from "../../../app/actions.js"; // sesuaikan path actio
 
 const MAX_PRICE = 500_000_000;
 const MAX_ITEMS = 100;
+
+const STATUS_OPTIONS = [
+  { value: "active", label: "Aktif (bisa dipilih di booking baru)" },
+  { value: "inactive", label: "Nonaktif" },
+];
+
+const PUBLIC_OPTIONS = [
+  { value: "show", label: "Tampil (form booking dan company profile)" },
+  { value: "hide", label: "Disembunyikan (paket internal)" },
+];
 
 const uid = () => Math.random().toString(36).slice(2, 10);
 const newRow = () => ({ uid: uid(), name: "", note: "", is_active: true });
@@ -49,6 +62,24 @@ const toItems = (rows) =>
       ...(r.note.trim() && { note: r.note.trim() }),
       is_active: r.is_active,
     }));
+
+// Pesan masalah pertama di daftar item, atau null kalau aman.
+const rowsProblem = (rows) => {
+  if (rows.length > MAX_ITEMS) return `Maksimal ${MAX_ITEMS} item.`;
+
+  for (let i = 0; i < rows.length; i += 1) {
+    const n = rows[i].name.trim();
+    const note = rows[i].note.trim();
+
+    if (!n && !note) continue; // baris kosong dibuang
+    if (!n) return `Item ${i + 1}: nama wajib diisi.`;
+    if (n.length > 150) return `Item ${i + 1}: nama maksimal 150 karakter.`;
+    if (note.length > 500)
+      return `Item ${i + 1}: catatan maksimal 500 karakter.`;
+  }
+
+  return null;
+};
 
 function CheckRow({ checked, onChange, disabled, children }) {
   return (
@@ -83,15 +114,17 @@ function IconButton({ label, onClick, disabled, danger, children }) {
 function PackageModalBody({ pkg, onClose }) {
   const isEdit = Boolean(pkg);
 
-  const [name, setName] = useState(pkg?.name ?? "");
-  const [price, setPrice] = useState(pkg ? String(pkg.price ?? "") : "");
-  const [tag, setTag] = useState(pkg?.tag ?? "");
-  const [isActive, setIsActive] = useState(
-    pkg ? pkg.is_active !== false : true,
-  );
-  const [showPublic, setShowPublic] = useState(
-    pkg ? pkg.show_public !== false : true,
-  );
+  // Nilai awal Form (dibaca sekali). Harga diformat "Rp 300.000"; centang jadi pilihan.
+  const [initialValues] = useState(() => ({
+    name: pkg?.name ?? "",
+    price:
+      pkg?.price == null || pkg.price === ""
+        ? ""
+        : formatRupiahInput(String(pkg.price)),
+    tag: pkg?.tag ?? "",
+    status: pkg && pkg.is_active === false ? "inactive" : "active",
+    visibility: pkg && pkg.show_public === false ? "hide" : "show",
+  }));
   const [rows, setRows] = useState(() => toRows(pkg?.items));
 
   const { mutateAsync: createPackage, isPending: creating } =
@@ -110,9 +143,6 @@ function PackageModalBody({ pkg, onClose }) {
     [listData, pkg?.id],
   );
 
-  const tagTrim = tag.trim();
-  const priceNumber = price === "" ? null : Number(price);
-
   const setRow = (key, patch) =>
     setRows((prev) =>
       prev.map((r) => (r.uid === key ? { ...r, ...patch } : r)),
@@ -124,50 +154,29 @@ function PackageModalBody({ pkg, onClose }) {
       return next;
     });
 
-  const problems = useMemo(() => {
-    const list = [];
-    if (!name.trim()) list.push("Nama paket wajib diisi.");
-    else if (name.trim().length > 100)
-      list.push("Nama paket maksimal 100 karakter.");
-    if (priceNumber === null)
-      list.push("Harga wajib diisi (isi 0 kalau gratis).");
-    else if (
-      !Number.isInteger(priceNumber) ||
-      priceNumber < 0 ||
-      priceNumber > MAX_PRICE
-    ) {
-      list.push("Harga harus bilangan bulat 0 sampai 500.000.000.");
-    }
-    if (tagTrim.length > 30) list.push("Tag maksimal 30 karakter.");
-    if (rows.length > MAX_ITEMS) list.push(`Maksimal ${MAX_ITEMS} item.`);
-    rows.forEach((r, i) => {
-      const n = r.name.trim();
-      const note = r.note.trim();
-      if (!n && !note) return; // baris kosong dibuang
-      if (!n) list.push(`Item ${i + 1}: nama wajib diisi.`);
-      if (n.length > 150)
-        list.push(`Item ${i + 1}: nama maksimal 150 karakter.`);
-      if (note.length > 500)
-        list.push(`Item ${i + 1}: catatan maksimal 500 karakter.`);
-    });
-    return list;
-  }, [name, priceNumber, tagTrim, rows]);
+  const handleSubmit = async (values) => {
+    const cleanName = trim(values.name);
+    const tagTrim = trim(values.tag);
+    const price = parseRupiahInput(values.price);
+    const isActive = values.status !== "inactive";
+    const showPublic = values.visibility !== "hide";
 
-  const handleSubmit = async () => {
-    if (isPending) return;
-    if (problems.length > 0) {
-      notify.error(problems[0]);
-      return;
-    }
+    if (!cleanName) throw fieldError("name", "Nama paket wajib diisi.");
+    if (price === null)
+      throw fieldError("price", "Harga wajib diisi (isi 0 kalau gratis).");
+    if (!Number.isInteger(price) || price < 0 || price > MAX_PRICE)
+      throw fieldError("price", "Harga harus 0 sampai Rp 500.000.000.");
+
+    const problem = rowsProblem(rows);
+    if (problem) throw new Error(problem);
 
     const items = toItems(rows);
-    const cleanName = name.trim();
 
     try {
       if (!isEdit) {
         await createPackage({
           name: cleanName,
-          price: priceNumber,
+          price,
           is_active: isActive,
           show_public: showPublic,
           items,
@@ -178,7 +187,7 @@ function PackageModalBody({ pkg, onClose }) {
         // PATCH: hanya yang berubah. Tag dikosongkan = null (lepas tag); items dikirim utuh kalau berubah.
         const patch = {};
         if (cleanName !== pkg.name) patch.name = cleanName;
-        if (priceNumber !== Number(pkg.price)) patch.price = priceNumber;
+        if (price !== Number(pkg.price)) patch.price = price;
         if (isActive !== (pkg.is_active !== false)) patch.is_active = isActive;
         if (showPublic !== (pkg.show_public !== false))
           patch.show_public = showPublic;
@@ -188,101 +197,75 @@ function PackageModalBody({ pkg, onClose }) {
         )
           patch.items = items;
 
-        if (Object.keys(patch).length === 0) {
-          notify.error("Belum ada yang diubah");
-          return;
-        }
+        if (Object.keys(patch).length === 0)
+          throw new Error("Belum ada yang diubah");
+
         await updatePackage(patch);
         notify.success("Perubahan disimpan");
       }
-      onClose();
-      // tanpa await: paket sudah tersimpan, gagal refresh jangan dianggap gagal simpan
-      if (business?.slug) refreshCompro(business.slug).catch(console.error);
-    } catch (err) {
-      notify.error(normalizeApiError(err)?.message);
+    } catch (error) {
+      // Error validasi di atas (plain Error) dilempar apa adanya; error API diubah ke bentuk error form
+      if (error?.response || error?.code) {
+        const formError = toFormError(error);
+
+        notify.error(formError.message);
+        throw formError;
+      }
+      throw error;
     }
+
+    onClose();
+    // tanpa await: paket sudah tersimpan, gagal refresh jangan dianggap gagal simpan
+    if (business?.slug) refreshCompro(business.slug).catch(console.error);
   };
+
+  const fields = [
+    {
+      name: "name",
+      label: "Nama paket",
+      placeholder: "Paket Wisuda Silver",
+      required: true,
+      validate: maxLen(100),
+    },
+    {
+      name: "price",
+      label: "Harga (rupiah)",
+      type: "text",
+      inputMode: "numeric",
+      placeholder: "Rp 300.000",
+      required: true,
+      format: formatRupiahInput,
+      hint: isEdit
+        ? "Harga baru hanya berlaku untuk booking berikutnya. Booking lama tetap memakai harga saat dibuat."
+        : "Isi 0 kalau gratis.",
+    },
+    {
+      name: "tag",
+      label: "Tag (opsional, maks 30 karakter)",
+      placeholder: "Best Seller",
+      validate: maxLen(30),
+      hint: "Cuma satu paket yang boleh bertag. Kosongkan untuk tanpa tag.",
+    },
+    {
+      name: "status",
+      label: "Status",
+      type: "select",
+      required: true,
+      options: STATUS_OPTIONS,
+    },
+    {
+      name: "visibility",
+      label: "Tampil di publik",
+      type: "select",
+      required: true,
+      options: PUBLIC_OPTIONS,
+      hint: "Paket tampil ke klien kalau aktif dan tampil di publik. Kalau semua paket publik disembunyikan, form booking publik mati sementara.",
+    },
+  ];
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="grid gap-4 md:grid-cols-2">
-        <Input
-          name="package-name"
-          label="Nama paket"
-          placeholder="Paket Wisuda Silver"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          disabled={isPending}
-        />
-        <div className="flex flex-col gap-1">
-          <Input
-            type="number"
-            name="package-price"
-            label="Harga (rupiah)"
-            placeholder="300000"
-            value={price}
-            onChange={(e) => setPrice(e.target.value)}
-            disabled={isPending}
-          />
-          {priceNumber !== null && Number.isFinite(priceNumber) && (
-            <p className="text-sm text-secondary/60">
-              {formatRupiah(priceNumber)}
-            </p>
-          )}
-        </div>
-      </div>
-      {isEdit && (
-        <p className="-mt-2 text-sm text-secondary/60">
-          Harga baru hanya berlaku untuk booking berikutnya. Booking lama tetap
-          memakai harga saat dibuat.
-        </p>
-      )}
-
-      <div className="flex flex-col gap-1">
-        <Input
-          name="package-tag"
-          label="Tag (opsional, maks 30 karakter)"
-          placeholder="Best Seller"
-          value={tag}
-          onChange={(e) => setTag(e.target.value)}
-          disabled={isPending}
-        />
-        <p className="text-sm text-secondary/60">
-          Cuma satu paket yang boleh bertag. Kosongkan untuk tanpa tag.
-        </p>
-        {tagTrim && tagHolder && (
-          <div className="rounded-xl bg-accent/10 p-3 text-sm text-secondary">
-            Tag akan dipindah dari paket{" "}
-            <span className="font-medium">{tagHolder.name}</span> (tag &quot;
-            {tagHolder.tag}&quot;). Paket itu jadi tanpa tag.
-          </div>
-        )}
-      </div>
-
-      <CheckRow
-        checked={isActive}
-        onChange={(e) => setIsActive(e.target.checked)}
-        disabled={isPending}
-      >
-        Aktif (bisa dipilih di booking baru)
-      </CheckRow>
-
-      <div className="flex flex-col gap-1">
-        <CheckRow
-          checked={showPublic}
-          onChange={(e) => setShowPublic(e.target.checked)}
-          disabled={isPending}
-        >
-          Tampil di publik (form booking dan company profile)
-        </CheckRow>
-        <p className="text-sm text-secondary/60">
-          Paket tampil ke klien kalau aktif dan tampil di publik. Matikan untuk
-          paket internal: tetap bisa dipakai di booking biasa, tapi tidak muncul
-          di form publik. Kalau semua paket publik disembunyikan, form booking
-          publik mati sementara.
-        </p>
-      </div>
-
+      {/* ITEM */}
       <section className="flex flex-col gap-3 rounded-2xl bg-primary p-3">
         <div>
           <p className="text-lg font-semibold text-secondary">Isi paket</p>
@@ -365,35 +348,24 @@ function PackageModalBody({ pkg, onClose }) {
         </div>
       </section>
 
-      {problems.length > 0 && (
-        <ul className="list-disc rounded-xl bg-accent/10 p-3 pl-8 text-sm text-secondary">
-          {problems.map((p) => (
-            <li key={p}>{p}</li>
-          ))}
-        </ul>
+      {tagHolder && (
+        <div className="rounded-xl bg-accent/10 p-3 text-sm text-secondary">
+          Tag &quot;{tagHolder.tag}&quot; sekarang dipegang paket{" "}
+          <span className="font-medium">{tagHolder.name}</span>. Kalau kolom Tag
+          di bawah diisi, tag itu pindah ke paket ini dan paket tersebut jadi
+          tanpa tag.
+        </div>
       )}
 
-      <div className="flex gap-2 pt-2">
-        <Button
-          type="button"
-          label={
-            isPending
-              ? "Menyimpan..."
-              : isEdit
-                ? "Simpan perubahan"
-                : "Simpan paket"
-          }
-          disabled={isPending}
-          onClick={handleSubmit}
-        />
-        <Button
-          type="button"
-          secondary
-          label="Batal"
-          disabled={isPending}
-          onClick={onClose}
-        />
-      </div>
+      <Form
+        columns={2}
+        fields={fields}
+        initialValues={initialValues}
+        onSubmit={handleSubmit}
+        submitLabel={isEdit ? "Simpan perubahan" : "Simpan paket"}
+        cancelLabel="Batal"
+        onCancel={onClose}
+      />
     </div>
   );
 }

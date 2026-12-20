@@ -1,0 +1,26 @@
+// ===== Perubahan schema.prisma (dari versi Midtrans) =====
+//
+// Model `subscription_order` DIGANTI dengan yang di bawah. Perbedaan dari versi Midtrans:
+//   - snap_token                -> dihapus (nggak ada popup Snap lagi)
+//   - redirect_url              -> diganti nama jadi checkout_url
+//   - midtrans_transaction_id   -> diganti nama jadi gateway_transaction_id (id transaksi di Fintar, "payreq_...")
+//
+// JANGAN langsung `prisma migrate dev`: Prisma akan menghapus kolom lama lalu membuat yang baru (data hilang).
+// Urutannya (detail di INSTALL.md):
+//   1. ganti model di schema.prisma dengan yang di bawah
+//   2. npx prisma migrate dev --create-only --name fintar_gateway
+//   3. ISI file migration.sql yang dihasilkan dengan SQL di bawah (hapus isi bawaannya)
+//   4. npx prisma migrate dev
+//
+// ---- SQL untuk migration.sql ----
+// -- Order Midtrans yang masih terbuka (PENDING / FAILED) nggak bisa ditanyakan ke Fintar: ditutup.
+// UPDATE "subscription_order" SET "status" = 'CANCELLED' WHERE "status" IN ('PENDING', 'FAILED');
+// ALTER TABLE "subscription_order" RENAME COLUMN "midtrans_transaction_id" TO "gateway_transaction_id";
+// ALTER TABLE "subscription_order" RENAME COLUMN "redirect_url" TO "checkout_url";
+// ALTER TABLE "subscription_order" DROP COLUMN "snap_token";
+// -- id dan link milik Midtrans nggak berarti apa-apa di Fintar:
+// UPDATE "subscription_order" SET "gateway_transaction_id" = NULL, "checkout_url" = NULL;
+// ---------------------------------
+
+// Satu baris = satu percobaan beli. id = external_id yang dikirim ke Fintar ("SUB-<uuid>", 40 karakter).
+// Harga dan durasi di-SNAPSHOT saat order dibuat, jadi mengubah config harga nggak mengubah order lama.

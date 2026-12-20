@@ -1,9 +1,13 @@
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
+  fetchMe,
+  forgotPassword,
   googleLogin,
   login,
+  logout,
   registerUser,
   resendVerification,
+  resetPassword,
   verifyEmail,
 } from "./api.js";
 
@@ -46,7 +50,6 @@ export function useGoogleLogin() {
     },
   });
 }
-import { forgotPassword, resetPassword } from "./api.js"; // gabungkan dengan import yang sudah ada
 
 export function useForgotPassword() {
   return useMutation({ mutationFn: forgotPassword });
@@ -55,8 +58,6 @@ export function useForgotPassword() {
 export function useResetPassword() {
   return useMutation({ mutationFn: resetPassword });
 }
-import { useQuery } from "@tanstack/react-query"; // gabungkan dengan import yang sudah ada
-import { fetchMe } from "./api.js";
 
 export function useMe() {
   return useQuery({
@@ -65,4 +66,7 @@ export function useMe() {
     staleTime: 5 * 60 * 1000,
     retry: false, // 401 tidak perlu diulang
   });
+}
+export function useLogout() {
+  return useMutation({ mutationFn: logout });
 }

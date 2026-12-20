@@ -2,14 +2,18 @@
 
 // Taruh di components/package/package-form.jsx
 // Form buat / ubah paket + editor item (isi paket). Dipakai halaman create dan edit.
-// Tidak memakai <form>, jadi Enter di kolom isian tidak mengirim apa pun; semua tombol type="button".
+// Kolom paket (nama, harga, tag, status) + tombol Simpan/Batal memakai komponen Form.
+// Editor item bentuknya daftar dinamis, jadi dibuat terpisah dan dibaca dari state saat submit.
 
 import { useMemo, useState } from "react";
 import { IoChevronDown, IoChevronUp, IoClose } from "react-icons/io5";
+import Form from "../../form.jsx";
 import Button from "../../button.jsx";
 import Input from "../../input-field.jsx";
-import notify from "../../../lib/notify.js";
 import { normalizeApiError } from "../../../lib/api/errors.js";
+import { fieldError } from "../../../lib/form-errors.js";
+import { formatRupiahInput, parseRupiahInput } from "../../../lib/format.js";
+import { trim, maxLen } from "../../../lib/validate.js";
 import { usePackages } from "../../../features/user/package/hooks.js";
 
 // GANTI kalau halaman paket di proyekmu ada di path lain (dipakai semua halaman paket untuk navigasi).
@@ -48,6 +52,24 @@ const rowsToItems = (rows) =>
     }));
 
 const serverItems = (items) => rowsToItems(itemsToRows(items));
+
+// Mengembalikan pesan masalah pertama di daftar item, atau null kalau aman.
+const rowsProblem = (rows) => {
+  if (rows.length > MAX_ITEMS) return `Maksimal ${MAX_ITEMS} item.`;
+
+  for (let i = 0; i < rows.length; i += 1) {
+    const name = rows[i].name.trim();
+    const note = rows[i].note.trim();
+
+    if (!name && !note) continue; // baris kosong dibuang
+    if (!name) return `Item ${i + 1}: nama wajib diisi.`;
+    if (name.length > 150) return `Item ${i + 1}: nama maksimal 150 karakter.`;
+    if (note.length > 500)
+      return `Item ${i + 1}: catatan maksimal 500 karakter.`;
+  }
+
+  return null;
+};
 
 /**
  * Error API -> { message, detail, upgrade } untuk kotak error di form.
@@ -99,6 +121,11 @@ function CheckRow({ checked, onChange, disabled, children }) {
 
 const EMPTY_FORM = { name: "", price: "", tag: "", isActive: true };
 
+const STATUS_OPTIONS = [
+  { value: "active", label: "Aktif (bisa dipilih di booking baru)" },
+  { value: "inactive", label: "Nonaktif" },
+];
+
 /**
  * props:
  *  - mode: "create" | "edit"
@@ -106,6 +133,7 @@ const EMPTY_FORM = { name: "", price: "", tag: "", isActive: true };
  *  - original: objek paket dari server (edit; untuk mencari field yang berubah)
  *  - isPending, serverError ({ message, detail, upgrade } | null)
  *  - onSubmit(payload): create -> body POST; edit -> body PATCH berisi field yang berubah saja
+ *    (boleh async: Form menampilkan status "menyimpan" selama promise berjalan)
  *  - onCancel, onUpgrade
  */
 export default function PackageForm({
@@ -119,10 +147,21 @@ export default function PackageForm({
   onUpgrade,
 }) {
   const isEdit = mode === "edit";
-  const [form, setForm] = useState(() => ({
-    ...EMPTY_FORM,
-    ...(initial?.form ?? {}),
-  }));
+
+  // Nilai awal Form (dibaca sekali). Harga diformat "Rp 300.000", status jadi pilihan.
+  const [initialValues] = useState(() => {
+    const f = { ...EMPTY_FORM, ...(initial?.form ?? {}) };
+
+    return {
+      name: f.name ?? "",
+      price:
+        f.price === "" || f.price == null
+          ? ""
+          : formatRupiahInput(String(f.price)),
+      tag: f.tag ?? "",
+      status: f.isActive === false ? "inactive" : "active",
+    };
+  });
   const [rows, setRows] = useState(() => initial?.items ?? []);
 
   // Tag hanya boleh dipegang satu paket: kalau ada paket LAIN yang bertag, beri tahu tag-nya akan pindah.
@@ -133,12 +172,6 @@ export default function PackageForm({
       null,
     [listData, original?.id],
   );
-
-  const setValue = (name) => (e) =>
-    setForm((prev) => ({
-      ...prev,
-      [name]: e.target.type === "checkbox" ? e.target.checked : e.target.value,
-    }));
 
   const setRow = (uidValue, patch) =>
     setRows((prev) =>
@@ -151,52 +184,28 @@ export default function PackageForm({
       return next;
     });
 
-  const tag = form.tag.trim();
-  const priceNumber = form.price === "" ? null : Number(form.price);
+  const handleSubmit = async (values) => {
+    const name = trim(values.name);
+    const tag = trim(values.tag);
+    const price = parseRupiahInput(values.price);
+    const isActive = values.status !== "inactive";
 
-  const problems = useMemo(() => {
-    const list = [];
-    if (!form.name.trim()) list.push("Nama paket wajib diisi.");
-    else if (form.name.trim().length > 100)
-      list.push("Nama paket maksimal 100 karakter.");
-    if (priceNumber === null)
-      list.push("Harga wajib diisi (isi 0 kalau gratis).");
-    else if (
-      !Number.isInteger(priceNumber) ||
-      priceNumber < 0 ||
-      priceNumber > MAX_PRICE
-    ) {
-      list.push("Harga harus bilangan bulat 0 sampai 500.000.000.");
-    }
-    if (tag.length > 30) list.push("Tag maksimal 30 karakter.");
-    if (rows.length > MAX_ITEMS) list.push(`Maksimal ${MAX_ITEMS} item.`);
-    rows.forEach((r, i) => {
-      const name = r.name.trim();
-      const note = r.note.trim();
-      if (!name && !note) return; // baris kosong dibuang
-      if (!name) list.push(`Item ${i + 1}: nama wajib diisi.`);
-      if (name.length > 150)
-        list.push(`Item ${i + 1}: nama maksimal 150 karakter.`);
-      if (note.length > 500)
-        list.push(`Item ${i + 1}: catatan maksimal 500 karakter.`);
-    });
-    return list;
-  }, [form.name, priceNumber, tag, rows]);
+    if (!name) throw fieldError("name", "Nama paket wajib diisi.");
+    if (price === null)
+      throw fieldError("price", "Harga wajib diisi (isi 0 kalau gratis).");
+    if (!Number.isInteger(price) || price < 0 || price > MAX_PRICE)
+      throw fieldError("price", "Harga harus 0 sampai Rp 500.000.000.");
 
-  const handleSubmit = () => {
-    if (isPending) return;
-    if (problems.length > 0) {
-      notify.error(problems[0]);
-      return;
-    }
-    const name = form.name.trim();
+    const problem = rowsProblem(rows);
+    if (problem) throw new Error(problem);
+
     const items = rowsToItems(rows);
 
     if (!isEdit) {
-      onSubmit({
+      await onSubmit({
         name,
-        price: priceNumber,
-        is_active: form.isActive,
+        price,
+        is_active: isActive,
         items,
         ...(tag && { tag }),
       });
@@ -206,19 +215,54 @@ export default function PackageForm({
     // PATCH: hanya yang berubah. Tag dikosongkan = null (lepas tag); items dikirim utuh kalau berubah.
     const patch = {};
     if (name !== original?.name) patch.name = name;
-    if (priceNumber !== Number(original?.price)) patch.price = priceNumber;
-    if (form.isActive !== (original?.is_active !== false))
-      patch.is_active = form.isActive;
+    if (price !== Number(original?.price)) patch.price = price;
+    if (isActive !== (original?.is_active !== false))
+      patch.is_active = isActive;
     if (tag !== (original?.tag ?? "")) patch.tag = tag || null;
     if (JSON.stringify(items) !== JSON.stringify(serverItems(original?.items)))
       patch.items = items;
 
-    if (Object.keys(patch).length === 0) {
-      notify.error("Belum ada yang diubah");
-      return;
-    }
-    onSubmit(patch);
+    if (Object.keys(patch).length === 0)
+      throw new Error("Belum ada yang diubah");
+
+    await onSubmit(patch);
   };
+
+  const fields = [
+    {
+      name: "name",
+      label: "Nama paket",
+      placeholder: "Paket Wisuda Silver",
+      required: true,
+      validate: maxLen(100),
+    },
+    {
+      name: "price",
+      label: "Harga (rupiah)",
+      type: "text",
+      inputMode: "numeric",
+      placeholder: "Rp 300.000",
+      required: true,
+      format: formatRupiahInput,
+      hint: isEdit
+        ? "Harga baru hanya berlaku untuk booking berikutnya. Booking lama tetap memakai harga saat dibuat."
+        : "Isi 0 kalau gratis.",
+    },
+    {
+      name: "tag",
+      label: "Tag (opsional, maks 30 karakter)",
+      placeholder: "Best Seller",
+      validate: maxLen(30),
+      hint: "Cuma satu paket yang boleh bertag. Kosongkan untuk tanpa tag.",
+    },
+    {
+      name: "status",
+      label: "Status",
+      type: "select",
+      required: true,
+      options: STATUS_OPTIONS,
+    },
+  ];
 
   return (
     <div className="flex min-h-full w-full max-w-2xl flex-col gap-4 bg-surface">
@@ -226,65 +270,21 @@ export default function PackageForm({
         {isEdit ? "Edit Paket" : "Buat Paket"}
       </p>
 
-      <Input
-        name="package-name"
-        label="Nama paket"
-        placeholder="Paket Wisuda Silver"
-        value={form.name}
-        onChange={setValue("name")}
-        disabled={isPending}
-      />
-      <div className="flex flex-col gap-1">
-        <Input
-          type="number"
-          name="package-price"
-          label="Harga (rupiah)"
-          placeholder="300000"
-          value={form.price}
-          onChange={setValue("price")}
-          disabled={isPending}
-        />
-        {priceNumber !== null && Number.isFinite(priceNumber) && (
-          <p className="text-sm text-secondary/60">
-            {formatRupiah(priceNumber)}
-          </p>
-        )}
-        {isEdit && (
-          <p className="text-sm text-secondary/60">
-            Harga baru hanya berlaku untuk booking berikutnya. Booking lama
-            tetap memakai harga saat dibuat.
-          </p>
-        )}
-      </div>
-
-      <div className="flex flex-col gap-1">
-        <Input
-          name="package-tag"
-          label="Tag (opsional, maks 30 karakter)"
-          placeholder="Best Seller"
-          value={form.tag}
-          onChange={setValue("tag")}
-          disabled={isPending}
-        />
-        <p className="text-sm text-secondary/60">
-          Cuma satu paket yang boleh bertag. Kosongkan untuk tanpa tag.
-        </p>
-        {tag && tagHolder && (
-          <div className="rounded-xl bg-accent/10 p-3 text-sm text-secondary">
-            Tag akan dipindah dari paket{" "}
-            <span className="font-medium">{tagHolder.name}</span> (tag &quot;
-            {tagHolder.tag}&quot;). Paket itu jadi tanpa tag.
+      {serverError && (
+        <div className="flex flex-col gap-3 rounded-xl bg-destructive/10 p-4 text-destructive">
+          <div>
+            <p className="font-medium">{serverError.message}</p>
+            {serverError.detail && (
+              <p className="mt-1 text-sm">{serverError.detail}</p>
+            )}
           </div>
-        )}
-      </div>
-
-      <CheckRow
-        checked={form.isActive}
-        onChange={setValue("isActive")}
-        disabled={isPending}
-      >
-        Aktif (bisa dipilih di booking baru)
-      </CheckRow>
+          {serverError.upgrade && onUpgrade && (
+            <div className="max-w-[200px]">
+              <Button type="button" label="Upgrade" onClick={onUpgrade} />
+            </div>
+          )}
+        </div>
+      )}
 
       {/* ITEM */}
       <section className="flex flex-col gap-3 rounded-2xl bg-primary p-4">
@@ -372,53 +372,24 @@ export default function PackageForm({
         </div>
       </section>
 
-      {problems.length > 0 && (
-        <ul className="list-disc rounded-xl bg-accent/10 p-4 pl-8 text-sm text-secondary">
-          {problems.map((p) => (
-            <li key={p}>{p}</li>
-          ))}
-        </ul>
-      )}
-
-      {serverError && (
-        <div className="flex flex-col gap-3 rounded-xl bg-destructive/10 p-4 text-destructive">
-          <div>
-            <p className="font-medium">{serverError.message}</p>
-            {serverError.detail && (
-              <p className="mt-1 text-sm">{serverError.detail}</p>
-            )}
-          </div>
-          {serverError.upgrade && onUpgrade && (
-            <div className="max-w-[200px]">
-              <Button type="button" label="Upgrade" onClick={onUpgrade} />
-            </div>
-          )}
+      {tagHolder && (
+        <div className="rounded-xl bg-accent/10 p-3 text-sm text-secondary">
+          Tag &quot;{tagHolder.tag}&quot; sekarang dipegang paket{" "}
+          <span className="font-medium">{tagHolder.name}</span>. Kalau kolom Tag
+          di bawah diisi, tag itu pindah ke paket ini dan paket tersebut jadi
+          tanpa tag.
         </div>
       )}
 
-      <div className="flex gap-3">
-        <Button
-          type="button"
-          className="w-full"
-          label={
-            isPending
-              ? "Menyimpan..."
-              : isEdit
-                ? "Simpan Perubahan"
-                : "Simpan Paket"
-          }
-          disabled={isPending}
-          onClick={handleSubmit}
-        />
-        <Button
-          type="button"
-          secondary
-          className="w-full"
-          label="Batal"
-          disabled={isPending}
-          onClick={onCancel}
-        />
-      </div>
+      <Form
+        columns={1}
+        fields={fields}
+        initialValues={initialValues}
+        onSubmit={handleSubmit}
+        submitLabel={isEdit ? "Simpan Perubahan" : "Simpan Paket"}
+        cancelLabel="Batal"
+        onCancel={onCancel}
+      />
     </div>
   );
 }

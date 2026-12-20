@@ -166,7 +166,7 @@ function Body({ initial, onClose }) {
               type="button"
               secondary
               label="Salin link"
-              className="bg-primary"
+              className="bg-surface"
               onClick={copyLink}
             />
             <Button type="button" label="Buka form" href={link} />
@@ -189,7 +189,7 @@ function Body({ initial, onClose }) {
         />
         <Button
           type="button"
-          secondary
+          cancel
           label="Batal"
           disabled={isPending}
           onClick={onClose}

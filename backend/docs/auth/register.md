@@ -51,6 +51,7 @@ Body (JSON):
 | 400    | `CAPTCHA_FAILED`        | Token salah / kadaluarsa / sudah dipakai                           |
 | 503    | `CAPTCHA_UNAVAILABLE`   | Cloudflare nggak terjangkau, suruh coba lagi                       |
 | 400    | pesan dari Supabase     | Error lain dari Supabase (mis. password ditolak, rate limit email) |
+| 409    | EMAIL_USES_GOOGLE       | Email itu akun yang hanya login Google.                            |
 
 ## Catatan frontend
 

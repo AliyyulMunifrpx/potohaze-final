@@ -85,7 +85,7 @@ export default function ImageUploader({
           {imageUrl && (
             <Button
               type="button"
-              secondary
+              cancel
               label="Hapus"
               className="py-2"
               disabled={busy}

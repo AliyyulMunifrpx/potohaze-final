@@ -2,7 +2,7 @@
 
 `DELETE /api/chat-templates/:id`
 
-Auth: Cookie sesi (login). Butuh trial / PRO aktif.
+Auth: Cookie sesi (login). Semua akun boleh (nggak butuh trial / PRO), walau jumlah template melebihi kuota plan.
 
 Hapus template milik user.
 
@@ -16,9 +16,8 @@ Path: `id` (uuid template).
 
 ## Error
 
-| Status | Code                                                   | Kapan                              |
-| ------ | ------------------------------------------------------ | ---------------------------------- |
-| 400    | pesan validasi                                         | `id` bukan uuid                    |
-| 403    | `CHAT_TEMPLATE_READONLY`                               | Template bawaan nggak bisa dihapus |
-| 404    | `CHAT_TEMPLATE_NOT_FOUND`                              | Nggak ada / milik user lain        |
-| 403    | `PLAN_NOT_SELECTED` / `TRIAL_EXPIRED` / `PLAN_EXPIRED` | Akun nggak boleh menulis           |
+| Status | Code                      | Kapan                              |
+| ------ | ------------------------- | ---------------------------------- |
+| 400    | pesan validasi            | `id` bukan uuid                    |
+| 403    | `CHAT_TEMPLATE_READONLY`  | Template bawaan nggak bisa dihapus |
+| 404    | `CHAT_TEMPLATE_NOT_FOUND` | Nggak ada / milik user lain        |

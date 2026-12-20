@@ -37,6 +37,10 @@ export async function resetPassword({ token_hash, password }) {
   const res = await api.post("/auth/reset-password", { token_hash, password });
   return res.data.data; // { message }
 }
+export async function logout() {
+  const res = await api.post("/auth/logout");
+  return res.data.data; // { message }
+}
 export async function fetchMe() {
   const res = await api.get("/users/me");
   return res.data.data;

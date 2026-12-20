@@ -30,7 +30,7 @@ export async function deleteAvatar() {
 // Konfirmasi dikirim ke email LAMA dan BARU; email akun berganti setelah keduanya
 // dikonfirmasi. Tidak minta password. Nama field body: tebakan.
 export async function changeEmail(email) {
-  const res = await api.post("/users/me/email", { email });
+  const res = await api.post("/users/me/email", { new_email: email });
   return res.data;
 }
 
