@@ -19,17 +19,21 @@ import BookingFormSettingsModal from "./booking-requests/booking-form-settings-m
 import { MdOutlineSettings } from "react-icons/md";
 import { CiSettings } from "react-icons/ci";
 import BankAccountFormModal from "./bank-account-form-modal.jsx";
-
+import { useSubscription } from "../../features/user/subscription/hooks.js";
 export default function TopbarActions({ user, compact = false }) {
   const pathname = usePathname();
   const page = getPage(pathname);
   const [openAction, setOpenAction] = useState(null);
   const closeAction = () => setOpenAction(null);
   const router = useRouter();
-  const proLabel =
-    user.trial_ends_at === null
+  const { data: sub } = useSubscription();
+
+  // NONE = belum pernah trial, TRIAL/ACTIVE = sedang aktif, EXPIRED = habis
+  const proLabel = !sub
+    ? "Pro"
+    : sub.plan === "NONE"
       ? "Coba Gratis"
-      : user.plan === "PRO" || user.plan === "TRIAL"
+      : sub.status === "TRIAL" || sub.status === "ACTIVE"
         ? "Akun Pro"
         : "Beli Pro";
   const url = pathname;

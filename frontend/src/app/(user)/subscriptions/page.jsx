@@ -308,7 +308,7 @@ const QUOTA_COLUMNS = [
 function QuotaSection({ sub }) {
   const rows = limitRows(sub.limits);
   if (rows.length === 0) return null;
-
+  console.log(rows);
   return (
     <SettingsSection
       title="Kuota"

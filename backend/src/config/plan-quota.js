@@ -19,7 +19,7 @@ export const PLAN_QUOTA = Object.freeze({
     customer: 5, // semua klien, termasuk yang dibuat lewat booking
     checklist_template: 7, // item template checklist
     booking_checklist_item: 0, // item per booking; 0 = tidak boleh nambah item (salinan template tetap ada)
-    package: PACKAGE_LIMIT_FREE, // semua paket, aktif maupun nonaktif
+    package: PACKAGE_LIMIT_FREE, // semua paket, aktif maupun nonaktif (nilai di config/package.js)
     modal_template: 7, // item template modal
     booking_modal_item: 0, // item modal per booking; 0 = tidak boleh nambah item (salinan template tetap ada)
     additional_cost: 7, // jenis biaya tambahan (master)
@@ -29,14 +29,14 @@ export const PLAN_QUOTA = Object.freeze({
   PRO: Object.freeze({
     booking: null,
     customer: null,
-    checklist_template: null,
-    booking_checklist_item: null,
-    package: PACKAGE_LIMIT_PRO,
-    modal_template: null,
-    booking_modal_item: null,
-    additional_cost: null,
-    workflow: null,
-    chat_template: 100, // batas pengaman 30 tahap tetap berlaku (workflow-service.js)
+    checklist_template: 100,
+    booking_checklist_item: 100,
+    package: PACKAGE_LIMIT_PRO, // nilai di config/package.js
+    modal_template: 100,
+    booking_modal_item: 100,
+    additional_cost: 100,
+    workflow: 30, // sama dengan batas pengaman 30 tahap di workflow-service.js
+    chat_template: 100,
   }),
 });
 

@@ -9,13 +9,11 @@ export default function PublicLayout({ children }) {
     <AnimationProvider>
       <SmoothScroll />
 
-      <div className="fixed left-0 top-0 z-10 w-full h-fit">
+      <header className="fixed left-0 top-0 z-10 w-full h-fit">
         <Navbar />
-      </div>
-      <main className="flex-1 flex flex-col">
-        {children}
-        <Footer></Footer>
-      </main>
+      </header>
+      <main className="flex-1 flex flex-col">{children}</main>
+      <Footer />
       <CustomCursor />
     </AnimationProvider>
   );

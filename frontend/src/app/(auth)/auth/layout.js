@@ -1,4 +1,5 @@
 import Image from "next/image.js";
+export const metadata = { robots: { index: false, follow: false } };
 
 export default function AuthLayout({ children }) {
   return (

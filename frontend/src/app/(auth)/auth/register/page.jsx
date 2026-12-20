@@ -20,6 +20,7 @@ export default function RegisterPage() {
   const { mutate: register, isPending } = useRegister();
   const turnstileRef = useRef(null);
   const [captchaToken, setCaptchaToken] = useState(null);
+  const [agreed, setAgreed] = useState(false);
 
   const [form, setForm] = useState({
     name: "",
@@ -35,6 +36,11 @@ export default function RegisterPage() {
     setErrors((prev) => ({ ...prev, [name]: undefined, form: undefined }));
   };
 
+  const handleAgreeChange = (e) => {
+    setAgreed(e.target.checked);
+    setErrors((prev) => ({ ...prev, agreed: undefined }));
+  };
+
   const resetCaptcha = () => {
     setCaptchaToken(null);
     turnstileRef.current?.reset();
@@ -45,6 +51,7 @@ export default function RegisterPage() {
     if (!form.name.trim()) next.name = "Nama wajib diisi";
     if (!form.email.trim()) next.email = "Email wajib diisi";
     if (form.password.length < 8) next.password = "Password minimal 8 karakter";
+    if (!agreed) next.agreed = "Kamu harus menyetujui syarat dan ketentuan";
     setErrors(next);
 
     if (!captchaToken) {
@@ -53,6 +60,7 @@ export default function RegisterPage() {
     }
     return Object.keys(next).length === 0;
   };
+
   const handleSubmit = (e) => {
     e.preventDefault();
     if (isPending || !validate()) return;
@@ -130,10 +138,37 @@ export default function RegisterPage() {
         options={{ theme: "dark", size: "flexible" }}
       />
 
+      <div className="w-full flex flex-col gap-1">
+        <label className="flex items-start gap-2 cursor-pointer text-secondary/70 text-sm">
+          <input
+            type="checkbox"
+            name="agreed"
+            checked={agreed}
+            onChange={handleAgreeChange}
+            className="mt-1 h-4 w-4 shrink-0 cursor-pointer accent-current"
+          />
+          <span>
+            Saya sudah membaca dan menyetujui{" "}
+            <Link
+              href="/privacy-policy"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-secondary underline"
+            >
+              syarat dan ketentuan
+            </Link>
+            .
+          </span>
+        </label>
+        {errors.agreed && (
+          <p className="text-red-500 text-sm">{errors.agreed}</p>
+        )}
+      </div>
+
       <Button
         type="submit"
         label={isPending ? "Memproses..." : "Coba Gratis 7 Hari"}
-        disabled={isPending || !captchaToken}
+        disabled={isPending || !captchaToken || !agreed}
         className="w-full"
       />
 

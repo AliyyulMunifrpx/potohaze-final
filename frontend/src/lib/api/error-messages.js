@@ -119,7 +119,25 @@ const ERROR_MESSAGES = {
     "Template ini masih dipakai website user, jadi tidak bisa dihapus.",
 
   // Galeri
-  DRIVE_LINK_NOT_PUBLIC: "Folder ini tidak publik",
+  DRIVE_LINK_NOT_PUBLIC:
+    "Folder Google Drive tidak dapat diakses publik. Ubah akses folder menjadi siapa saja yang memiliki link.",
+
+  // Keamanan & autentikasi
+  ORIGIN_NOT_ALLOWED: "Akses dari alamat website ini tidak diizinkan.",
+
+  ACCOUNT_DISABLED:
+    "Akun Anda sedang dinonaktifkan. Hubungi administrator jika membutuhkan bantuan.",
+
+  GOOGLE_LOGIN_NOT_ALLOWED:
+    "Login dengan Google tidak tersedia untuk akun ini. Gunakan metode login lain.",
+
+  GOOGLE_LOGIN_FAILED: "Login dengan Google gagal. Silakan coba lagi.",
+
+  GOOGLE_NONCE_MISSING:
+    "Sesi verifikasi login tidak valid atau sudah berakhir. Silakan ulangi login dengan Google.",
+
+  AUTH_PROVIDER_ERROR:
+    "Layanan autentikasi sedang bermasalah. Silakan coba lagi beberapa saat.",
 };
 /*|---|---|
 | 400 | `LOGO_FILE_REQUIRED` | tidak ada file (atau bukan multipart) |

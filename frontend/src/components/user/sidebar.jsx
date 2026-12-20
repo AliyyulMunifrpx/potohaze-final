@@ -15,7 +15,8 @@ import {
 import { TbReportAnalyticsFilled, TbWorld } from "react-icons/tb";
 import { FaInstagram, FaListUl } from "react-icons/fa";
 import { HiMiniInboxArrowDown } from "react-icons/hi2";
-
+import { useSubscription } from "../../features/user/subscription/hooks.js";
+import { usesProQuota } from "../../lib/settings-utils.js";
 import {
   IoHome,
   IoClipboard,
@@ -226,9 +227,20 @@ function AccountMenu({ user, collapsed, settingsActive, onNavigate }) {
   const menuRef = useRef(null);
   const [pos, setPos] = useState(null); // null = tertutup
   const open = pos !== null;
-  const isPro = user.plan !== "NONE";
   const { mutate: logout } = useLogout();
   const router = useRouter();
+
+  // Tag dari status langganan (sama dengan getAccess di backend):
+  // TRIAL / ACTIVE = kuota PRO, selain itu FREE. null = data belum dimuat.
+  const { data: sub } = useSubscription();
+  const isPro = usesProQuota(sub);
+  const tag = !sub
+    ? null
+    : sub.status === "TRIAL"
+      ? "Trial"
+      : isPro
+        ? "Pro"
+        : "Free";
 
   // Tutup saat pindah halaman atau sidebar diciutkan/diperluas
   useEffect(() => {
@@ -288,15 +300,17 @@ function AccountMenu({ user, collapsed, settingsActive, onNavigate }) {
         : (i - 1 + items.length) % items.length;
     items[next].focus();
   };
+
+  const pick = () => {
+    setPos(null);
+    onNavigate?.(); // menutup drawer di mobile
+  };
+
   const handleLogout = () => {
     pick(); // tutup menu + drawer mobile
     logout(undefined, {
       onSettled: () => router.replace("/auth/login"),
     });
-  };
-  const pick = () => {
-    setPos(null);
-    onNavigate?.(); // menutup drawer di mobile
   };
 
   return (
@@ -327,13 +341,15 @@ function AccountMenu({ user, collapsed, settingsActive, onNavigate }) {
           </div>
 
           {/* Tag plan menempel di foto, hanya saat sidebar ciut */}
-          <span
-            className={`absolute -right-3 -top-2 z-10 rounded-full px-1.5 py-0.5 text-[9px] font-semibold leading-none text-primary transition-opacity duration-200 ${
-              isPro ? "bg-accent" : "bg-secondary"
-            } ${collapsed ? "opacity-100" : "opacity-0"}`}
-          >
-            {isPro ? "Pro" : "Free"}
-          </span>
+          {tag && (
+            <span
+              className={`absolute -right-3 -top-2 z-10 rounded-full px-1.5 py-0.5 text-[9px] font-semibold leading-none text-primary transition-opacity duration-200 ${
+                isPro ? "bg-accent" : "bg-secondary"
+              } ${collapsed ? "opacity-100" : "opacity-0"}`}
+            >
+              {tag}
+            </span>
+          )}
         </div>
 
         <div
@@ -345,13 +361,15 @@ function AccountMenu({ user, collapsed, settingsActive, onNavigate }) {
             <p className="truncate text-sm font-semibold text-secondary">
               {user.name}
             </p>
-            <span
-              className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold leading-none text-primary ${
-                isPro ? "bg-accent" : "bg-secondary"
-              }`}
-            >
-              {isPro ? "Pro" : "Free"}
-            </span>
+            {tag && (
+              <span
+                className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold leading-none text-primary ${
+                  isPro ? "bg-accent" : "bg-secondary"
+                }`}
+              >
+                {tag}
+              </span>
+            )}
           </div>
           <p className="truncate text-xs text-secondary/60">{user.email}</p>
         </div>
