@@ -4,7 +4,7 @@
 
 Auth: cookie. Selalu boleh.
 
-Status satu order. Dipakai **polling** oleh frontend setelah user membayar di Snap: webhook Midtrans bisa tiba beberapa detik kemudian, jadi kalau order masih `PENDING` / `FAILED`, status ditanyakan langsung ke Midtrans (paling sering sekali per 3 detik per order). Kalau Midtrans sedang bermasalah, endpoint ini **tetap sukses** dengan data tersimpan, tinggal polling lagi.
+Status satu order. Dipakai **polling** oleh frontend setelah user kembali dari halaman bayar Fintar: webhook bisa tiba beberapa detik kemudian, jadi kalau order masih `PENDING` / `FAILED`, status ditanyakan langsung ke Fintar (paling sering sekali per 3 detik per order; Fintar sendiri membatasi 1 baca per detik per transaksi). Kalau Fintar sedang bermasalah, endpoint ini **tetap sukses** dengan data tersimpan, tinggal polling lagi.
 
 ## Request
 
@@ -26,9 +26,8 @@ Status satu order. Dipakai **polling** oleh frontend setelah user membayar di Sn
       "days": 30,
       "amount": 20000,
       "status": "PAID",
-      "payment_type": "bank_transfer",
-      "snap_token": null,
-      "redirect_url": null,
+      "payment_type": "qris",
+      "checkout_url": null,
       "expires_at": "2026-12-05T04:00:00.000Z",
       "paid_at": "2026-12-04T04:03:21.114Z",
       "applied_ends_at": "2027-01-03T04:03:21.114Z",
@@ -49,7 +48,7 @@ Status satu order. Dipakai **polling** oleh frontend setelah user membayar di Sn
 
 - `applied_ends_at` = `pro_ends_at` akun setelah order ini dihitung; `null` kalau order lunas tapi nggak ada yang diubah (akun sudah PRO permanen) atau belum lunas.
 - `subscription` selalu data terbaru, jadi begitu `order.status === "PAID"` frontend bisa langsung update cache.
-- Polling berhenti kalau `order.status` bukan `PENDING`. `FAILED` bisa kembali `PENDING` / `PAID` kalau user mencoba lagi di Snap yang sama.
+- Polling berhenti kalau `order.status` bukan `PENDING`. `FAILED` / `EXPIRED` masih bisa menjadi `PAID` kalau ternyata uangnya masuk belakangan; kalau user cuma gagal bayar, paling aman buat order baru lewat [checkout](checkout.md).
 
 ## Error
 

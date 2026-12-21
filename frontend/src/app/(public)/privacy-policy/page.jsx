@@ -11,7 +11,7 @@ export const metadata = {
 };
 
 // cek lagi dua nilai ini sebelum tayang
-const DIPERBARUI = "13 Desember 2026";
+const DIPERBARUI = "21 Desember 2026";
 const HARI_HAPUS = 30;
 
 export default function PrivacyPolicy() {
@@ -46,7 +46,7 @@ export default function PrivacyPolicy() {
         </p>
         <p>
           <strong>Data pembayaran langganan.</strong> Nomor pesanan, paket,
-          nominal, metode pembayaran, status, dan ID transaksi Midtrans.
+          nominal, metode pembayaran, status, dan ID transaksi dari Fintar.
         </p>
         <p>
           <strong>Data teknis dasar.</strong> Informasi yang dibutuhkan agar
@@ -54,8 +54,9 @@ export default function PrivacyPolicy() {
         </p>
         <p>
           <strong>Yang tidak kami simpan.</strong> File foto hasil sesi (hanya
-          tautan yang kamu masukkan) serta nomor kartu atau detail akun
-          pembayaranmu. Itu diproses langsung oleh Midtrans.
+          tautan yang kamu masukkan) serta detail rekening atau e-wallet yang
+          kamu pakai untuk membayar. Itu diproses langsung oleh Fintar dan bank
+          atau penyedia pembayaranmu.
         </p>
       </Bagian>
 
@@ -91,7 +92,10 @@ export default function PrivacyPolicy() {
             Supabase untuk autentikasi dan penyimpanan berkas (avatar, logo,
             gambar profil).
           </li>
-          <li>Midtrans untuk memproses pembayaran langganan.</li>
+          <li>
+            Fintar untuk memproses pembayaran langganan (kami juga menanyakan
+            status pembayaranmu ke Fintar untuk memastikan paketmu aktif).
+          </li>{" "}
           <li>Penyedia hosting dan infrastruktur yang menjalankan layanan.</li>
           <li>
             Google Drive, hanya bila kamu menautkan folder untuk seleksi foto.

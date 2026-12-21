@@ -4,7 +4,7 @@
 
 Auth: cookie. Selalu boleh.
 
-Pilihan paket + data publik Midtrans yang dibutuhkan frontend untuk membuka Snap.
+Pilihan paket. Halaman bayar dibuka dengan `checkout_url` dari [checkout](checkout.md), jadi frontend **nggak butuh** key apa pun (nggak ada lagi `midtrans.client_key` / `snap_js_url`).
 
 ## Response sukses
 
@@ -15,27 +15,15 @@ Pilihan paket + data publik Midtrans yang dibutuhkan frontend untuk membuka Snap
   "data": {
     "plans": [
       { "code": "PRO_30", "name": "PRO 30 hari", "days": 30, "price": 20000 },
-      {
-        "code": "PRO_365",
-        "name": "PRO 365 hari",
-        "days": 365,
-        "price": 200000
-      }
-    ],
-    "midtrans": {
-      "client_key": "SB-Mid-client-xxxx",
-      "snap_js_url": "https://app.sandbox.midtrans.com/snap/snap.js",
-      "is_production": false
-    }
+      { "code": "PRO_365", "name": "PRO 365 hari", "days": 365, "price": 200000 }
+    ]
   }
 }
 ```
 
-| Field                  | Arti                                                                                      |
-| ---------------------- | ----------------------------------------------------------------------------------------- |
-| `plans[].code`         | dikirim ke [checkout](checkout.md)                                                        |
-| `plans[].price`        | rupiah bulat. Harga yang dipakai saat bayar selalu dari server, angka ini cuma tampilan   |
-| `midtrans.client_key`  | client key (publik) untuk `data-client-key` di `snap.js`. `null` kalau belum diisi di env |
-| `midtrans.snap_js_url` | URL `snap.js` sesuai mode (sandbox / production)                                          |
+| Field | Arti |
+| --- | --- |
+| `plans[].code` | dikirim ke [checkout](checkout.md) |
+| `plans[].price` | rupiah bulat. Harga yang dipakai saat bayar selalu dari server, angka ini cuma tampilan |
 
-Server key **tidak pernah** dikirim ke frontend.
+Metode bayar per paket sengaja nggak ditampilkan di sini; user memilihnya di halaman bayar Fintar.

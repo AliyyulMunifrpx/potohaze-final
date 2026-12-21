@@ -6,7 +6,7 @@ Auth: cookie
 
 Status langganan akun yang sedang login. Dipakai untuk routing (onboarding / dashboard), banner masa aktif, dan kuota plan.
 
-Kalau akun punya order pembayaran yang masih `PENDING` (dibuat dalam 7 hari terakhir), statusnya ditanyakan ke Midtrans lebih dulu (paling sering sekali per 30 detik per order). Jadi pembayaran yang notifikasinya terlewat tetap membuat akun jadi PRO begitu user membuka aplikasi. Kalau Midtrans sedang bermasalah, endpoint ini **tetap sukses** dengan data tersimpan. Lihat [overview](overview.md).
+Kalau akun punya order pembayaran yang masih `PENDING` (dibuat dalam 7 hari terakhir), statusnya ditanyakan ke Fintar lebih dulu (paling sering sekali per 30 detik per order). Jadi pembayaran yang webhook-nya terlewat tetap membuat akun jadi PRO begitu user membuka aplikasi. Kalau Fintar sedang bermasalah, endpoint ini **tetap sukses** dengan data tersimpan. Lihat [overview](overview.md).
 
 ## Request
 

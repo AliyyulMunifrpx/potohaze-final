@@ -21,7 +21,7 @@ import {
   num,
 } from "./collage-editor-model.js";
 import AssetUploader from "./collage-asset-uploader.jsx";
-
+import AssetPicker from "./asset-picker.jsx";
 // Sama dengan kelas di komponen Input, untuk select / textarea
 const controlClass =
   "w-full rounded-xl border border-secondary/50 bg-transparent p-2 text-secondary outline-none focus:border-2 focus:border-secondary disabled:opacity-50";
@@ -303,7 +303,6 @@ export function ElementBody({
   const sampleAssets = assets.filter(
     (a) => String(a.name ?? "").startsWith(SAMPLE_PREFIX) || a.id === el.sample,
   );
-  const sampleUrl = assets.find((a) => a.id === el.sample)?.url;
   const sampleLabel = (a) =>
     String(a.name ?? "").startsWith(SAMPLE_PREFIX)
       ? a.name.slice(SAMPLE_PREFIX.length)
@@ -465,26 +464,12 @@ export function ElementBody({
               Foto contoh slot ini. Tampil di pratinjau selama user belum
               memasukkan foto, dan tidak ikut ke hasil unduhan.
             </p>
-            <div className="flex flex-wrap items-start gap-4">
-              {sampleUrl && (
-                <img
-                  src={sampleUrl}
-                  alt="Foto contoh"
-                  crossOrigin="anonymous"
-                  className="h-24 w-24 rounded-xl object-cover"
-                />
-              )}
-              <SelectField
-                label="Pilih dari foto contoh yang ada"
-                value={el.sample ?? ""}
-                onChange={set("sample")}
-                className="min-w-[180px] flex-1"
-                options={[
-                  ["", "-- tanpa foto contoh --"],
-                  ...sampleAssets.map((a) => [a.id, sampleLabel(a)]),
-                ]}
-              />
-            </div>
+            <AssetPicker
+              label="Pilih dari foto contoh yang ada"
+              assets={sampleAssets.map((a) => ({ ...a, name: sampleLabel(a) }))}
+              value={el.sample ?? ""}
+              onChange={set("sample")}
+            />
             <AssetUploader
               prefix={SAMPLE_PREFIX}
               maxDimension={1600}
@@ -669,15 +654,14 @@ export function ElementBody({
 
       {el.type === "image" && (
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <SelectField
-            label="Gambar dari perpustakaan"
-            value={el.asset}
-            onChange={set("asset")}
-            options={[
-              ["", "-- pilih gambar --"],
-              ...decorationAssets.map((a) => [a.id, a.name]),
-            ]}
-          />
+          <div className="sm:col-span-2">
+            <AssetPicker
+              label="Gambar dari perpustakaan"
+              assets={decorationAssets}
+              value={el.asset}
+              onChange={set("asset")}
+            />
+          </div>
           <SelectField
             label="Fit"
             value={el.fit}

@@ -13,7 +13,7 @@ export const metadata = {
 };
 
 // isi dan cek nilai-nilai ini sebelum tayang
-const DIPERBARUI = "13 Desember 2026";
+const DIPERBARUI = "21 Desember 2026";
 const RUTE_REFUND = "/payment-policy";
 
 export default function TermsAndConditions() {
@@ -63,36 +63,55 @@ export default function TermsAndConditions() {
 
       <Bagian judul="3. Paket dan batas penggunaan">
         <p>
-          Kami menyediakan paket Free, Pro bulanan, dan Pro tahunan. Fitur serta
-          batas tiap paket (misalnya jumlah booking, jenis layanan, klien, dan
-          template) mengikuti yang tertera di halaman harga. Kami dapat mengubah
-          fitur, batas, atau harga dengan pemberitahuan di website. Perubahan
-          harga tidak berlaku untuk periode yang sudah kamu bayar.
+          Kami menyediakan paket Free dan Pro. Paket Pro tersedia dengan masa
+          aktif 30 hari atau 365 hari. Fitur serta batas tiap paket (misalnya
+          jumlah booking, klien, paket layanan, dan checklist) mengikuti yang
+          tertera di halaman harga. Kami dapat mengubah fitur, batas, atau harga
+          dengan pemberitahuan di website. Perubahan harga tidak berlaku untuk
+          periode yang sudah kamu bayar.
+        </p>
+        <p>
+          Bila masa Pro atau masa percobaanmu berakhir, akunmu kembali mengikuti
+          batas paket Free. Data kamu tetap tersimpan dan tetap bisa dibaca,
+          tetapi fitur di luar batas paket Free hanya bisa dilihat sampai kamu
+          memperpanjang.
         </p>
       </Bagian>
 
       <Bagian judul="4. Masa percobaan">
         <p>
           Bila tersedia, masa percobaan (trial) berlaku selama 7 hari dan hanya
-          satu kali untuk setiap pengguna. Setelah masa percobaan berakhir, akun
-          mengikuti batas paket yang aktif. Data kamu tidak dihapus hanya karena
-          masa percobaan berakhir.
+          satu kali untuk setiap pengguna. Selama trial, kamu mendapat batas
+          yang sama dengan paket Pro. Setelah trial berakhir, akun mengikuti
+          batas paket Free. Data kamu tidak dihapus hanya karena masa percobaan
+          berakhir. Bila kamu membeli Pro saat trial masih berjalan, sisa trial
+          tetap dihitung dan tidak hangus.
         </p>
       </Bagian>
 
       <Bagian judul="5. Pembayaran dan masa langganan">
         <Daftar>
           <li>
-            Pembayaran dilakukan dalam Rupiah melalui Midtrans sebagai penyedia
-            payment gateway.
+            Pembayaran dilakukan dalam Rupiah melalui Fintar sebagai penyedia
+            payment gateway, lewat QRIS atau Virtual Account. Metode yang
+            tersedia bisa berbeda untuk tiap paket dan akan ditampilkan saat
+            kamu membayar.
           </li>
           <li>
-            Paket Pro bulanan berlaku 30 hari dan Pro tahunan berlaku 365 hari,
-            dihitung sejak pembayaran berhasil.
+            Paket Pro berlaku 30 hari atau 365 hari, dihitung dalam hari penuh
+            sejak pembayaran dikonfirmasi lunas. Contoh: bila lunas pukul 01:00,
+            masa aktif berakhir pada pukul 01:00 di hari ke-30 atau ke-365.
           </li>
           <li>
-            Langganan tidak diperpanjang otomatis. Kamu membayar kembali bila
-            ingin melanjutkan.
+            Setiap pembelian dibayar sekali dan tidak diperpanjang otomatis.
+            Kamu membayar kembali bila ingin melanjutkan. Bila kamu membayar
+            saat Pro masih aktif, masa barunya ditambahkan setelah sisa masa
+            yang ada.
+          </li>
+          <li>
+            Akses Pro diberikan setelah Fintar mengonfirmasi pembayaranmu lunas.
+            Kembali ke website setelah membayar belum dianggap sebagai bukti
+            bayar, jadi mungkin butuh beberapa saat sebelum paketmu aktif.
           </li>
           <li>
             Dengan membayar, kamu menyetujui{" "}
