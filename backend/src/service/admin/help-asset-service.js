@@ -3,7 +3,8 @@ import { prisma } from "../../lib/database.js";
 import { validate } from "../../validation/validation.js";
 import { ResponseError } from "../../error/response-error.js";
 import { HELP_ASSET_MAX_BYTES } from "../../config/help.js";
-import { ALLOWED_IMAGE_TYPES, sniffImage } from "../../lib/image-type.js";
+import { ALLOWED_IMAGE_TYPES } from "../../lib/image-type.js";
+import { processImage } from "../../lib/image-process.js";
 import { uploadObject, removeObject, publicUrl } from "../../lib/help-storage.js";
 import {
   uploadHelpAssetValidation,
@@ -43,15 +44,15 @@ async function upload(body, file) {
   if (file.size > HELP_ASSET_MAX_BYTES) {
     throw new ResponseError(413, "HELP_ASSET_TOO_LARGE", { max_bytes: HELP_ASSET_MAX_BYTES });
   }
-  const kind = sniffImage(file.buffer);
-  if (!kind) throw new ResponseError(400, "HELP_ASSET_INVALID_TYPE", { allowed: ALLOWED_IMAGE_TYPES });
+  const img = await processImage(file.buffer, "help"); // JPEG/PNG/WebP saja; dikecilkan + jadi WebP
+  if (!img) throw new ResponseError(400, "HELP_ASSET_INVALID_TYPE", { allowed: ALLOWED_IMAGE_TYPES });
 
-  const path = `assets/${randomUUID()}.${kind.ext}`;
-  await uploadObject(path, file.buffer, kind.type);
+  const path = `assets/${randomUUID()}.${img.ext}`;
+  await uploadObject(path, img.buffer, img.type);
 
   try {
     const row = await prisma.helpAsset.create({
-      data: { name: req.name, path, mime: kind.type, size: file.size },
+      data: { name: req.name, path, mime: img.type, size: img.size },
       select,
     });
     return present(row);

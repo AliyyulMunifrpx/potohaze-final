@@ -7,7 +7,8 @@ Unggah foto profil (mengganti yang lama). **Auth**: cookie. **Plan**: tidak dice
 | Aturan | Nilai |
 |---|---|
 | Tipe | JPEG, PNG, WebP. Ditentukan dari **isi file**, bukan nama / header (SVG, GIF, PDF ditolak) |
-| Ukuran | maks **2 MB** |
+| Ukuran | maks **2 MB** (file yang dikirim) |
+| Hasil | dikecilkan ke dalam 512 × 512 px (tanpa crop, tidak diperbesar), diubah ke **WebP**, metadata (EXIF / lokasi GPS) dibuang |
 
 ```js
 const fd = new FormData();
@@ -18,7 +19,7 @@ await api.put("/users/me/avatar", fd); // jangan set Content-Type manual, biarka
 ## Response 200
 
 ```json
-{ "data": { "avatar_url": "https://<project>.supabase.co/storage/v1/object/public/profile-images/avatars/<user-id>/<uuid>.jpg" } }
+{ "data": { "avatar_url": "https://<project>.supabase.co/storage/v1/object/public/profile-images/avatars/<user-id>/<uuid>.webp" } }
 ```
 
 - URL **berubah setiap upload** (nama file unik), jadi cache browser / CDN tidak menampilkan foto lama.
@@ -39,4 +40,4 @@ await api.put("/users/me/avatar", fd); // jangan set Content-Type manual, biarka
 ## Catatan FE
 
 - Cek ukuran (2 MB) dan tipe di sisi client sebelum mengirim supaya errornya cepat; server tetap memeriksa ulang.
-- Gambar tidak diubah ukurannya di server. Kecilkan / crop dulu di FE kalau fotonya besar (mis. 512x512) supaya hemat bandwidth.
+- Server mengecilkan ke 512 px sisi terpanjang tanpa crop. Kalau mau avatar persegi, crop di FE sebelum kirim (tampilkan dengan `object-fit: cover`).

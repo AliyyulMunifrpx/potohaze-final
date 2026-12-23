@@ -13,12 +13,14 @@ const { data } = await api.post("/company-profile/assets", fd); // jangan set Co
 ```
 
 - Format: JPEG, PNG, WebP (dicek dari isi file). SVG / GIF ditolak.
-- Maks 5 MB, maks 100 foto per user. Disarankan kompres di FE dulu (lebar maks ~2000 px).
+- Maks 5 MB (file yang dikirim), maks 100 foto per user. Gambar diproses di server: dikecilkan ke dalam kotak 2000 × 2000 px (tanpa crop, tidak pernah diperbesar), diubah ke **WebP**, dan metadata (EXIF, termasuk lokasi GPS) dibuang. Tidak perlu kompres di FE.
 
 ## Response 201
 
+`content_type` selalu `image/webp`, `size` = ukuran **setelah** dikompres, dan `url` berakhiran `.webp`.
+
 ```json
-{ "data": { "id": "uuid", "url": "https://...", "content_type": "image/png", "size": 183204, "created_at": "..." } }
+{ "data": { "id": "uuid", "url": "https://...", "content_type": "image/webp", "size": 183204, "created_at": "..." } }
 ```
 
 ## Error

@@ -4,7 +4,8 @@ import { validate } from "../../validation/validation.js";
 import { ResponseError } from "../../error/response-error.js";
 import { MAX_LOGO_BYTES } from "../../config/business.js";
 import { RESERVED_SLUGS } from "../../config/compro.js";
-import { ALLOWED_IMAGE_TYPES, sniffImage } from "../../lib/image-type.js";
+import { ALLOWED_IMAGE_TYPES } from "../../lib/image-type.js";
+import { processImage } from "../../lib/image-process.js";
 import { uploadObject, removeObject, publicUrl } from "../../lib/profile-storage.js";
 import { updateBusinessValidation } from "../../validation/user/business-validation.js";
 
@@ -95,16 +96,16 @@ async function uploadLogo(user, file) {
   if (file.size > MAX_LOGO_BYTES) {
     throw new ResponseError(413, "LOGO_TOO_LARGE", { max_bytes: MAX_LOGO_BYTES });
   }
-  const kind = sniffImage(file.buffer);
-  if (!kind) throw new ResponseError(400, "LOGO_INVALID_TYPE", { allowed: ALLOWED_IMAGE_TYPES });
+  const img = await processImage(file.buffer, "logo"); // JPEG/PNG/WebP saja; dikecilkan + jadi WebP
+  if (!img) throw new ResponseError(400, "LOGO_INVALID_TYPE", { allowed: ALLOWED_IMAGE_TYPES });
 
   const old = await prisma.business.findUnique({
     where: { user_id: user.id },
     select: { logo_path: true },
   });
 
-  const path = `logos/${user.id}/${randomUUID()}.${kind.ext}`;
-  await uploadObject(path, file.buffer, kind.type);
+  const path = `logos/${user.id}/${randomUUID()}.${img.ext}`;
+  await uploadObject(path, img.buffer, img.type);
 
   let row;
   try {

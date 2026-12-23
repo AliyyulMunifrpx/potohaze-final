@@ -9,7 +9,8 @@ Upload / ganti logo usaha. Dikirim lewat backend (`multipart/form-data`), bukan 
 `Content-Type: multipart/form-data`, satu file di field **`file`**.
 
 - Tipe: JPG, PNG, atau WebP. Tipe ditentukan dari **isi file**, bukan dari nama / header, jadi file yang cuma diganti ekstensinya ditolak. GIF dan SVG ditolak.
-- Ukuran maks **2 MB**.
+- Ukuran maks **2 MB** (file yang dikirim).
+- Gambar diproses di server: dikecilkan ke dalam kotak 1000 × 1000 px (tanpa crop, tidak pernah diperbesar), diubah ke **WebP**, dan metadata (EXIF, termasuk lokasi GPS) dibuang. Logo transparan tetap transparan. Tidak di-crop, jadi logo panjang tetap utuh.
 
 ```js
 const fd = new FormData();
@@ -21,7 +22,7 @@ await fetch("/api/business/logo", { method: "PUT", body: fd, credentials: "inclu
 ## Response 200
 
 ```json
-{ "data": { "logo_url": "https://xxxx.supabase.co/storage/v1/object/public/profile-images/logos/<user>/<uuid>.png" } }
+{ "data": { "logo_url": "https://xxxx.supabase.co/storage/v1/object/public/profile-images/logos/<user>/<uuid>.webp" } }
 ```
 
 Nama file selalu baru (uuid), jadi URL berubah setiap ganti logo. Pakai nilai terbaru dari response, jangan di-cache di FE.

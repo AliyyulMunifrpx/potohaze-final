@@ -3,7 +3,8 @@ import { prisma } from "../../lib/database.js";
 import { validate } from "../../validation/validation.js";
 import { ResponseError } from "../../error/response-error.js";
 import { MAX_ASSET_BYTES, MAX_ASSETS_PER_USER } from "../../config/compro.js";
-import { ALLOWED_IMAGE_TYPES, sniffImage } from "../../lib/image-type.js";
+import { ALLOWED_IMAGE_TYPES } from "../../lib/image-type.js";
+import { processImage } from "../../lib/image-process.js";
 import { uploadObject, removeObject, publicUrl } from "../../lib/compro-storage.js";
 import { assetIdValidation } from "../../validation/user/company-profile-validation.js";
 
@@ -33,8 +34,8 @@ async function upload(user, file) {
     throw new ResponseError(413, "ASSET_TOO_LARGE", { max_bytes: MAX_ASSET_BYTES });
   }
 
-  const kind = sniffImage(file.buffer);
-  if (!kind) {
+  const img = await processImage(file.buffer, "compro"); // JPEG/PNG/WebP saja; dikecilkan + jadi WebP
+  if (!img) {
     throw new ResponseError(400, "ASSET_INVALID_TYPE", { allowed: ALLOWED_IMAGE_TYPES });
   }
 
@@ -44,13 +45,13 @@ async function upload(user, file) {
   }
 
   const id = randomUUID();
-  const path = `${user.id}/${id}.${kind.ext}`;
+  const path = `${user.id}/${id}.${img.ext}`;
 
-  await uploadObject(path, file.buffer, kind.type);
+  await uploadObject(path, img.buffer, img.type);
 
   try {
     const row = await prisma.comproAsset.create({
-      data: { id, user_id: user.id, path, content_type: kind.type, size: file.size },
+      data: { id, user_id: user.id, path, content_type: img.type, size: img.size },
       select,
     });
     return present(row);
